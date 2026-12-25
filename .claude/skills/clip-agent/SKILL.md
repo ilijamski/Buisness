@@ -124,8 +124,11 @@ Sonst nichts aendern. Dem Nutzer nur schreiben, wenn sich etwas geaendert hat od
 Auch pruefen, ob heute Beitraege mit Status `error` dabei sind.
 
 ## Kommentare
-**Pausiert (25.12.2026):** Buffer lehnt den Schluessel ab, der Nutzer moechte es vorerst lassen. In den Laeufen ueberspringen und nicht
-danach fragen. Erst wieder aufnehmen, wenn der Nutzer es anspricht.
+**Wartet auf Zugang (25.12.2026):** Der Nutzer will, dass Kommentare beantwortet werden, sobald es ohne sein Zutun geht. Im Mittagslauf
+still pruefen: 1. `python3 comments.py liste` (401 heisst weiter gesperrt), 2. ob die Buffer-Verbindung inzwischen ein Werkzeug fuer
+Kommentare hat (ToolSearch `+buffer comment reply engagement`). Klappt eins davon, sofort nach den Regeln unten loslegen, diesen Absatz
+entfernen und es dem Nutzer sagen. Klappt nichts, nicht erwaehnen und ihn um nichts bitten. Keine anderen Wege: kein Login bei TikTok
+oder Buffer im Browser, keine fremden Dienste, keine Zugangsdaten suchen.
 
 Auftrag des Nutzers vom 25.12.2026, ohne Rueckfrage. In jedem Lauf `python3 comments.py liste`, dann passende einzeln beantworten:
 `python3 comments.py antworten <id> "<Text>"`, rund 20 Sekunden Abstand, hoechstens 25 je Lauf.
