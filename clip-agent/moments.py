@@ -1,43 +1,53 @@
 #!/usr/bin/env python3
-"""Findet die staerksten Stellen eines Kick-Streams anhand des Chats.
+"""Findet die staerksten Stellen in Streams anhand des Chats, auf Kick und Twitch.
 
 Wenn der Chat ploetzlich ausrastet, ist gerade etwas passiert. Das findet auch
-Stellen, die noch niemand geclippt hat.
+Stellen, die noch niemand geclippt hat. Haben Zuschauer dieselbe Stelle schon
+geclippt, zaehlt das als Beweis obendrauf.
 
-Aufruf:  python3 moments.py --kanal-id 1227772 --start 2026-12-23T14:33:18Z --dauer 9704 --out m.json
-(Werte stehen je VOD in scout.json unter "vods".)
+Taeglich:  python3 moments.py --scout scout.json --out m.json
+           nimmt von jedem Streamer das neueste VOD und stellt alle in eine Rangliste.
+Einzeln:   python3 moments.py --scout scout.json --nur N3on --out m.json
 """
-import argparse, json, re, statistics
+import argparse, json, math, re, statistics, sys, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from state import load
 
 HYPE = re.compile(r"\b(l+m+f*a+o+|lol+|o+m+g+|wtf|no+ way|na+h+|clip|holy|crazy|bro+|yo+|what+|w+|l+)\b|kekw|omegalul|sadge|pog|emojidead|💀|😭|😂|🔥|\?{2,}", re.I)
 CAP = 25  # die Schnittstelle liefert hoechstens 25 Nachrichten je Abfrage
 
 
-def sample(channel, start, offset):
+def messages(vod, offset):
+    """[(zeit in Sekunden, text)] ab dieser Stelle, oder None, wenn die Abfrage scheitert."""
     from curl_cffi import requests
-    t = (start + timedelta(seconds=offset)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    for _ in range(3):
+    from scout import gql
+    for wait in (0, 1, 4):
+        time.sleep(wait)
         try:
-            r = requests.get(f"https://web.kick.com/api/v1/chat/{channel}/history?start_time={t}", impersonate="chrome", timeout=15)
+            if vod["plattform"] == "twitch":
+                v = gql('{video(id:"%s"){comments(contentOffsetSeconds:%d){edges{node{contentOffsetSeconds message{fragments{text}}}}}}}' % (vod["id"], offset))["video"]
+                return [(e["node"]["contentOffsetSeconds"], "".join(f["text"] for f in e["node"]["message"]["fragments"])) for e in v["comments"]["edges"]]
+            t = (datetime.fromisoformat(vod["start"].replace("Z", "+00:00")) + timedelta(seconds=offset)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            r = requests.get(f"https://web.kick.com/api/v1/chat/{vod['kanal_id']}/history?start_time={t}", impersonate="chrome", timeout=15)
             if r.status_code == 200:
-                return offset, r.json()["data"]["messages"] or []
+                return [(datetime.fromisoformat(m["created_at"].replace("Z", "+00:00")).timestamp(), re.sub(r"\[emote:\d+:(\w+)\]", r"\1", m["content"]))
+                        for m in r.json()["data"]["messages"] or []]
         except Exception:
             pass
-    return offset, None
+    return None
 
 
-def rate(msgs):
-    """Nachrichten pro Sekunde. Bei vollen Antworten zaehlt die wirklich abgedeckte Zeitspanne."""
+def rate(msgs, full):
+    """Nachrichten pro Sekunde. Ist die Antwort voll, zaehlt die wirklich abgedeckte Zeitspanne."""
     if not msgs:
         return 0.0
-    if len(msgs) < CAP:
+    if len(msgs) < full:
         return len(msgs) / 5
-    ts = [datetime.fromisoformat(m["created_at"].replace("Z", "+00:00")) for m in msgs]
-    return len(msgs) / max(1.0, (max(ts) - min(ts)).total_seconds())
+    return len(msgs) / max(1.0, max(t for t, _ in msgs) - min(t for t, _ in msgs))
 
 
 def find_peaks(points, count, gap=75, window=300):
@@ -57,31 +67,88 @@ def find_peaks(points, count, gap=75, window=300):
     return picked
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--kanal-id", required=True)
-    ap.add_argument("--start", required=True)
-    ap.add_argument("--dauer", type=int, required=True)
-    ap.add_argument("--anzahl", type=int, default=12)
-    ap.add_argument("--out", required=True)
-    a = ap.parse_args()
-    start = datetime.fromisoformat(a.start.replace("Z", "+00:00"))
-    step = 10 if a.dauer <= 7200 else 15 if a.dauer <= 14400 else max(20, a.dauer // 900)
+def newest(streamer, blocked, now):
+    """Das neueste VOD mit genug Material aus den letzten drei Tagen, laufende Streams eingeschlossen."""
+    for v in sorted(streamer["vods"], key=lambda v: v["start"], reverse=True):
+        age = (now - datetime.fromisoformat(v["start"].replace("Z", "+00:00"))).total_seconds()
+        length = v["dauer"] or (age if v["live"] else 0)
+        if age - length < 3 * 86400 and length > 900 and not set(v["kategorien"]) & set(blocked):
+            return {**v, "dauer": int(length)}
+
+
+def analyse(vod, clips, count):
+    """Staerkste Stellen eines VODs. Sehr lange Streams werden nur in den letzten zehn Stunden durchsucht."""
+    begin = max(0, vod["dauer"] - 36000)
+    step = max(10, (vod["dauer"] - begin) // 700)
     with ThreadPoolExecutor(6) as pool:
-        got = list(pool.map(lambda o: sample(a.kanal_id, start, o), range(0, a.dauer, step)))
+        got = list(pool.map(lambda o: (o, messages(vod, o)), range(begin, vod["dauer"], step)))
     ok = {o: m for o, m in got if m is not None}
     if len(ok) < 0.8 * len(got):
-        raise SystemExit(f"Nur {len(ok)} von {len(got)} Chat-Abfragen haben geklappt, Ergebnis waere unzuverlaessig.")
-    points = [(o, rate(m), sum(bool(HYPE.search(x["content"])) for x in m) / max(1, len(m))) for o, m in sorted(ok.items())]
-    out = []
-    for score, t, r, h in find_peaks(points, a.anzahl):
-        words = Counter(re.sub(r"\[emote:\d+:(\w+)\]", r"\1", x["content"])[:60] for x in ok[t])
-        out.append({"wert": score, "sekunde": t, "zeit": str(timedelta(seconds=t)), "fenster": [max(0, t - 60), t + 25],
-                    "chat_pro_sekunde": round(r, 1), "hype": round(h, 2), "chat": [w for w, _ in words.most_common(8)]})
-    Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print(f"{len(ok)} Messpunkte alle {step} s, Median {statistics.median(p[1] for p in points):.1f} Nachrichten/s")
-    for m in out:
-        print(f"{m['wert']:>5}  {m['zeit']}  {m['chat_pro_sekunde']}/s hype {m['hype']}  {' | '.join(m['chat'][:6])[:150]}")
+        raise RuntimeError(f"nur {len(ok)} von {len(got)} Chat-Abfragen haben geklappt")
+    full = CAP if vod["plattform"] == "kick" else 1  # Twitch liefert immer einen ganzen Block mit Zeitangaben
+    points = [(o, rate(m, full), sum(bool(HYPE.search(x)) for _, x in m) / max(1, len(m))) for o, m in sorted(ok.items())]
+    marks = [c for c in clips if c.get("vod_id") == vod["id"] and c.get("vod_sekunde") is not None]
+    out, used = [], set()
+    for score, t, r, h in find_peaks(points, count):
+        near = [c for c in marks if t - 75 <= c["vod_sekunde"] <= t + 15]
+        used |= {c["id"] for c in near}
+        out.append(moment(vod, t, score, near, r, h, [x[:60] for x, _ in Counter(x for _, x in ok[t]).most_common(8)]))
+    # Stellen, die mehrere Zuschauer geclippt haben, auch wenn der Chat dort nicht auffaellt.
+    for c in sorted(marks, key=lambda c: -c["views"]):
+        if c["id"] not in used:
+            near = [x for x in marks if abs(x["vod_sekunde"] - c["vod_sekunde"]) <= 60 and x["id"] not in used]
+            used |= {x["id"] for x in near}
+            if len(near) > 1 or c["views"] >= 500:
+                out.append(moment(vod, c["vod_sekunde"] + 20, 1.0, near, None, None, []))
+    return out
+
+
+def moment(vod, t, score, near, r, h, chat):
+    views = sum(c["views"] for c in near)
+    return {"wert": round(min(score, 12) + 2 * min(len(near), 4) + math.log10(1 + views) * 1.5, 1), "sekunde": t, "zeit": str(timedelta(seconds=t)),
+            "fenster": [max(0, t - 75), t + 45], "vod": vod["url"], "vod_id": vod["id"], "live": vod["live"], "plattform": vod["plattform"], "chat_faktor": score,
+            "chat_pro_sekunde": r and round(r, 1), "hype": h and round(h, 2), "chat": chat,
+            "clips": [{"titel": c["titel"], "views": c["views"], "ab": c["vod_sekunde"], "id": c["id"]} for c in near]}
+
+
+def already_used(m, posts):
+    """Liegt die Stelle naeher als zwei Minuten an etwas schon Gepostetem oder enthaelt sie einen benutzten Clip?"""
+    ids = {p["quelle_id"] for p in posts}
+    spots = [int(i.rsplit("_", 1)[1]) for i in ids if i.startswith(f"vod_{m['vod_id']}_")]
+    return any(abs(s - m["sekunde"]) < 120 for s in spots) or any(c["id"] in ids for c in m["clips"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scout", required=True)
+    ap.add_argument("--nur", help="nur dieser Streamer")
+    ap.add_argument("--anzahl", type=int, default=8, help="Stellen je VOD")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    data = json.loads(Path(a.scout).read_text())
+    blocked = json.loads((Path(__file__).parent / "config.json").read_text())["gesperrte_kategorien"]
+    now = datetime.now(timezone.utc)
+    jobs = [(s, v) for s in data["streamer"] if s["freigabe"] != "nein" and (not a.nur or s["name"] == a.nur) and (v := newest(s, blocked, now))]
+
+    def side(platform):
+        """Eine Plattform nach der anderen Anfrage fuer Anfrage, damit niemand mit 429 antwortet."""
+        found = []
+        for s, v in jobs:
+            if v["plattform"] == platform:
+                try:
+                    found += [{"streamer": s["name"], **m} for m in analyse(v, s["alle_clips"], a.anzahl)]
+                except Exception as e:
+                    print(f"! {s['name']}: {str(e)[:160]}", file=sys.stderr)
+        return found
+
+    posts = load()
+    with ThreadPoolExecutor(2) as pool:
+        rows = sorted((m for part in pool.map(side, ("kick", "twitch")) for m in part if not already_used(m, posts)), key=lambda m: -m["wert"])
+    Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+    print("Durchsucht: " + ", ".join(f"{s['name']} ({v['dauer'] / 3600:.1f} h{', live' if v['live'] else ''})" for s, v in jobs))
+    for m in rows[:30]:
+        what = " | ".join(f"{c['titel'][:40]} ({c['views']})" for c in m["clips"][:2]) or "chat: " + " | ".join(m["chat"][:4])[:90]
+        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'LIVE ' if m['live'] else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
 
 
 if __name__ == "__main__":

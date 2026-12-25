@@ -27,6 +27,16 @@ def get_json(url):
     return r.json()
 
 
+def gql(query):
+    """Twitchs oeffentliche Webschnittstelle, mit der Kennung der Webseite, ohne Anmeldung."""
+    from curl_cffi import requests
+    r = requests.post("https://gql.twitch.tv/gql", json={"query": query}, impersonate="chrome", timeout=20,
+                      headers={"Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko"})
+    if r.status_code != 200 or not r.json().get("data"):
+        raise RuntimeError(f"Twitch HTTP {r.status_code}: {r.text[:120]}")
+    return r.json()["data"]
+
+
 def ytdlp(url, n):
     """Liest nur Metadaten einer Liste, laedt nichts herunter."""
     p = subprocess.run(["yt-dlp", "--flat-playlist", "--playlist-end", str(n), "-j",
@@ -54,10 +64,12 @@ def kick_clip(c):
 
 
 def twitch_clip(c, slug):
-    return {"id": f"twitch_{c['id']}", "plattform": "twitch", "streamer": slug, "titel": (c.get("title") or "").strip(),
-            "views": c.get("view_count") or 0, "dauer": c.get("duration") or 0,
-            "erstellt": datetime.fromtimestamp(c.get("timestamp") or 0, timezone.utc).isoformat(),
-            "kategorie": "", "mature": False, "url": c["url"]}
+    """vod_sekunde sagt, wo der Moment im VOD liegt: so laesst er sich laenger als 60 s schneiden."""
+    return {"id": f"twitch_{c['slug']}", "plattform": "twitch", "streamer": slug, "titel": (c["title"] or "").strip(),
+            "views": c["viewCount"], "dauer": c["durationSeconds"], "erstellt": c["createdAt"],
+            "kategorie": (c.get("game") or {}).get("name") or "", "mature": False,
+            "vod_id": (c.get("video") or {}).get("id"), "vod_sekunde": c.get("videoOffsetSeconds"),
+            "url": f"https://www.twitch.tv/{slug}/clip/{c['slug']}"}
 
 
 def scan(s, now):
@@ -81,18 +93,25 @@ def scan(s, now):
         vods = get_json(f"https://kick.com/api/v2/channels/{s['kick']}/videos")
         fresh = [v for v in vods if now - aware(parse_time(v["created_at"])) < timedelta(days=7)]
         for v in fresh:
-            out["vods"].append({"kanal_id": cid, "slug": s["kick"], "titel": v.get("session_title"), "views": v.get("views") or 0,
+            out["vods"].append({"plattform": "kick", "id": (v.get("video") or {}).get("uuid"), "live": bool(v.get("is_live")), "kanal_id": cid, "slug": s["kick"], "titel": v.get("session_title"), "views": v.get("views") or 0,
                                 "start": aware(parse_time(v["start_time"])).isoformat(), "dauer": round((v.get("duration") or 0) / 1000),
                                 "kategorien": [c["name"] for c in v.get("categories") or []],
                                 "url": f"https://kick.com/{s['kick']}/videos/{(v.get('video') or {}).get('uuid')}"})
-        out["roh"]["vod"] = max([v["views"] for v in out["vods"]], default=0)
+        out["roh"]["vod"] = max([v["views"] for v in out["vods"] if v["plattform"] == "kick"], default=0)
 
     def twitch():
-        rows = {}
-        for span in ("24hr", "7d"):
-            for c in ytdlp(f"https://www.twitch.tv/{s['twitch']}/clips?filter=clips&range={span}", 20):
-                rows[c["id"]] = twitch_clip(c, s["twitch"])
+        clip = "edges{node{slug title viewCount durationSeconds videoOffsetSeconds createdAt game{name} video{id}}}"
+        u = gql('{user(login:"%s"){stream{viewersCount} videos(first:3,type:ARCHIVE,sort:TIME){edges{node{id title lengthSeconds createdAt viewCount game{name}}}}'
+                'tag:clips(first:30,criteria:{period:LAST_DAY,sort:VIEWS_DESC}){%s} woche:clips(first:30,criteria:{period:LAST_WEEK,sort:VIEWS_DESC}){%s}}}' % (s["twitch"], clip, clip))["user"]
+        if not u:
+            raise RuntimeError("Kanal nicht gefunden")
+        rows = {e["node"]["slug"]: twitch_clip(e["node"], s["twitch"]) for k in ("tag", "woche") for e in u[k]["edges"]}
         out["clips"] += rows.values()
+        for n, v in enumerate(e["node"] for e in u["videos"]["edges"]):
+            if now - parse_time(v["createdAt"]) < timedelta(days=7):
+                out["vods"].append({"plattform": "twitch", "id": v["id"], "titel": v["title"], "views": v["viewCount"] or 0, "start": v["createdAt"],
+                                    "dauer": v["lengthSeconds"], "kategorien": [(v.get("game") or {}).get("name") or ""], "live": bool(u["stream"]) and n == 0,
+                                    "url": f"https://www.twitch.tv/videos/{v['id']}"})
 
     def tiktok():
         rows = [r for r in ytdlp(f"https://www.tiktok.com/@{s['tiktok']}", 12) if r.get("view_count")]
@@ -160,11 +179,33 @@ def discover(known, blocked):
             k = kick_clip(c)
             if k["streamer"] not in known and latin(k["titel"]) and k["kategorie"] not in blocked:
                 found.setdefault(k["streamer"], {"slug": k["streamer"], "clips": []})["clips"].append(k)
+    talk = ("IRL", "Just Chatting")
     for l in get_json(f"{KICK}/livestreams?limit=40&sort=viewer_count_desc&language=en")["data"]["livestreams"]:
         slug, cat = l["channel"]["slug"], (l.get("category") or {}).get("name", "")
-        if slug not in known and cat in ("IRL", "Just Chatting"):
+        if slug not in known and cat in talk:
             found.setdefault(slug, {"slug": slug, "clips": []})["live_zuschauer"] = l["viewer_count"]
+    for e in gql("{streams(first:30,options:{languages:[EN],sort:VIEWER_COUNT}){edges{node{viewersCount broadcaster{login} game{name}}}}}")["streams"]["edges"]:
+        n = e["node"]
+        if n["broadcaster"]["login"] not in known and (n["game"] or {}).get("name") in talk:
+            found.setdefault(n["broadcaster"]["login"], {"slug": n["broadcaster"]["login"], "clips": []}).update(plattform="twitch", live_zuschauer=n["viewersCount"])
     return sorted(found.values(), key=lambda f: -(f.get("live_zuschauer", 0) + sum(c["views"] for c in f["clips"])))[:12]
+
+
+def trends(cfg):
+    """Was gerade geclippt wird und zieht: Clip-Videos dieser Woche auf YouTube. TikToks eigene Suche ist
+    ohne Anmeldung nicht lesbar, dort dienen die Profile der Streamer (tiktok_top) als Signal."""
+    seen = {}
+    with ThreadPoolExecutor(4) as pool:
+        for rows in pool.map(lambda q: ytdlp(f"https://www.youtube.com/results?search_query={q.replace(' ', '+')}&sp=EgIIAw%3D%3D", 30), cfg["trend_suchen"]):
+            seen.update({r["id"]: r for r in rows if r.get("view_count") and latin(r.get("title") or "")})
+    rows = sorted(seen.values(), key=lambda r: -r["view_count"])
+    named = {s["name"]: [r["view_count"] for r in rows if s["suche"] in (r["title"] or "").lower()] for s in cfg["streamer"]}
+    makers = {}
+    for r in rows:
+        makers.setdefault(r.get("channel") or "?", []).append(r["view_count"])
+    return {"videos": [{"text": r["title"][:140], "views": r["view_count"], "kanal": r.get("channel"), "dauer": r.get("duration"), "url": r["url"]} for r in rows[:25]],
+            "streamer": sorted(({"name": k, "videos": len(v), "views": sum(v)} for k, v in named.items() if v), key=lambda x: -x["views"]),
+            "clip_kanaele": sorted(({"kanal": k, "videos": len(v), "median": round(statistics.median(v))} for k, v in makers.items() if len(v) > 1), key=lambda x: -x["median"])[:10]}
 
 
 def load_history(path, today):
@@ -210,12 +251,17 @@ def main():
     clips = [c for c in clips if per.setdefault(c["name"], []).append(1) or len(per[c["name"]]) <= 5]
 
     try:
-        fresh = discover({s.get("kick") for s in cfg["streamer"]}, cfg["gesperrte_kategorien"])
+        fresh = discover({s.get(k) for s in cfg["streamer"] for k in ("kick", "twitch")}, cfg["gesperrte_kategorien"])
     except Exception as e:
         fresh = [{"fehler": str(e)[:160]}]
 
-    Path(a.out).write_text(json.dumps({"stand": now.isoformat(), "streamer": [{k: v for k, v in r.items() if k != "clips"} for r in rows],
-                                       "clips": clips[:a.top], "entdeckungen": fresh}, ensure_ascii=False, indent=1))
+    try:
+        trend = trends(cfg)
+    except Exception as e:
+        trend = {"fehler": str(e)[:160], "videos": [], "streamer": []}
+
+    Path(a.out).write_text(json.dumps({"stand": now.isoformat(), "streamer": [{("alle_clips" if k == "clips" else k): v for k, v in r.items()} for r in rows],
+                                       "clips": clips[:a.top], "entdeckungen": fresh, "trends": trend}, ensure_ascii=False, indent=1))
     # Ein zweiter Lauf am selben Tag ersetzt die Zeile, statt den Trend zu verfaelschen.
     lines = [l for l in hist.read_text().splitlines() if json.loads(l)["datum"] != today] if hist.exists() else []
     lines.append(json.dumps({"datum": today, "werte": {r["name"]: r["wert"] for r in rows}}, ensure_ascii=False))
@@ -230,6 +276,9 @@ def main():
     print(f"\nTOP-CLIPS ({dropped} aussortiert: Kategorie, 18+ oder schon benutzt)")
     for c in clips[:20]:
         print(f"{c['wert']:>6} {c['name']:<14}{c['views']:>7} Views {c['dauer']:>4.0f}s {c['erstellt'][:16]} {c['titel'][:55]}  [{c['id']}]")
+    print("\nWIRD GERADE GECLIPPT: " + ", ".join(f"{t['name']} {t['views']} ({t['videos']} Videos)" for t in trend["streamer"][:8]))
+    for t in trend["videos"][:12]:
+        print(f"{t['views']:>10}  {t['text'][:90]}  [{t['kanal']}]")
     print("\nNEU AUFGEFALLEN: " + ", ".join(f"{f.get('slug', f.get('fehler'))}({f.get('live_zuschauer', 0)} live)" for f in fresh))
 
 

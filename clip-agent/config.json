@@ -1,31 +1,61 @@
 {
   "tiktok": {
     "buffer_organization_id": "6b2acc4af449ab8239edfb21",
-    "channel_id": null,
+    "channel_id": "6b2ea11f01be4a856cf650c6",
     "verbotene_kanaele": {
       "6b2acd7101be4a856cb7ddea": "storiesmovie2: Kanal fuer KI-Geschichten, hat einen eigenen Tagesplan"
-    }
+    },
+    "name": "iko.381"
   },
-  "autopost": false,
-  "clips_pro_tag": 3,
+  "autopost": true,
+  "clips_pro_tag": 5,
   "max_pro_streamer_und_tag": 2,
-  "dauer_sekunden": [61, 80],
-  "zeitplan_deutsche_zeit": ["19:00", "22:00", "01:00"],
-  "ziel": { "follower": 10000, "aufrufe_30_tage": 100000 },
-  "gesperrte_kategorien": ["Slots & Casino", "Pools, Hot Tubs & Bikinis", "KICK Bounties"],
+  "dauer_sekunden": [
+    61,
+    72
+  ],
+  "zeitplan_deutsche_zeit": [
+    "18:30",
+    "21:00",
+    "23:30",
+    "01:30",
+    "03:30"
+  ],
+  "ziel": {
+    "follower": 10000,
+    "aufrufe_30_tage": 100000
+  },
+  "gesperrte_kategorien": [
+    "Slots & Casino",
+    "Pools, Hot Tubs & Bikinis",
+    "KICK Bounties"
+  ],
   "streamer": [
-    { "name": "N3on", "kick": "n3on", "tiktok": "n3on", "suche": "n3on", "freigabe": "offen", "hinweis": "Bezahlt laut Business Insider (April 2026) eigene Clipper. Casino-Streams auslassen." },
-    { "name": "Clavicular", "kick": "clavicular", "tiktok": "clavicular", "suche": "clavicular", "freigabe": "offen", "hinweis": "Kampagne auf Content Rewards endete am 12.12.2026. Auf eine neue achten." },
-    { "name": "Togi", "kick": "togi", "suche": "togi", "freigabe": "offen", "hinweis": "Fast nur Casino und Trading, davon ist wenig fuer TikTok brauchbar." },
-    { "name": "Lacy", "twitch": "lacy", "tiktok": "lacy", "suche": "lacy", "youtube_suche": "faze lacy streamer", "freigabe": "offen", "hinweis": "Mit Lazy war vermutlich Lacy gemeint, noch nicht bestaetigt." },
-    { "name": "Adin Ross", "kick": "adinross", "tiktok": "adinross", "suche": "adin ross", "freigabe": "offen" },
-    { "name": "DeenTheGreat", "kick": "deenthegreat", "tiktok": "deenthegreat", "suche": "deenthegreat", "freigabe": "offen" },
-    { "name": "Kai Cenat", "twitch": "kaicenat", "tiktok": "kaicenat", "suche": "kai cenat", "youtube_suche": "kai cenat stream", "freigabe": "offen" },
-    { "name": "Jasontheween", "twitch": "jasontheween", "tiktok": "jasontheween", "suche": "jasontheween", "youtube_suche": "jasontheween", "freigabe": "offen" },
-    { "name": "StableRonaldo", "twitch": "stableronaldo", "suche": "stable ronaldo", "freigabe": "offen" },
-    { "name": "CaseOh", "twitch": "caseoh_", "tiktok": "caseoh_", "suche": "caseoh", "freigabe": "offen" },
-    { "name": "xQc", "kick": "xqc", "twitch": "xqc", "suche": "xqc", "freigabe": "offen" },
-    { "name": "Konvy", "kick": "konvy", "suche": "konvy", "freigabe": "offen" },
-    { "name": "Cuffem", "kick": "cuffem", "suche": "cuffem", "freigabe": "offen" }
+    {"name": "N3on", "kick": "n3on", "tiktok": "n3on", "suche": "n3on", "freigabe": "offen", "hinweis": "Bezahlt laut Business Insider (April 2026) eigene Clipper. Casino-Streams auslassen."},
+    {"name": "Clavicular", "kick": "clavicular", "tiktok": "clavicular", "suche": "clavicular", "freigabe": "offen", "hinweis": "Kampagne auf Content Rewards endete am 12.12.2026. Auf eine neue achten."},
+    {"name": "Togi", "kick": "togi", "suche": "togi", "freigabe": "offen", "hinweis": "Fast nur Casino und Trading, davon ist wenig fuer TikTok brauchbar."},
+    {"name": "Lacy", "twitch": "lacy", "tiktok": "lacy", "suche": "lacy", "youtube_suche": "faze lacy streamer", "freigabe": "ja", "hinweis": "Laesst offiziell clippen (Reach und Content Rewards, Stand 25.12.2026). Regeln: Name im Text, #Lacy in der Caption, er muss im Mittelpunkt stehen, nichts Negatives ueber ihn, keine Logos."},
+    {"name": "Adin Ross", "kick": "adinross", "tiktok": "adinross", "suche": "adin ross", "freigabe": "offen"},
+    {"name": "DeenTheGreat", "kick": "deenthegreat", "tiktok": "deenthegreat", "suche": "deenthegreat", "freigabe": "offen"},
+    {"name": "Kai Cenat", "twitch": "kaicenat", "tiktok": "kaicenat", "suche": "kai cenat", "youtube_suche": "kai cenat stream", "freigabe": "offen"},
+    {"name": "Jasontheween", "twitch": "jasontheween", "tiktok": "jasontheween", "suche": "jasontheween", "youtube_suche": "jasontheween", "freigabe": "offen"},
+    {"name": "StableRonaldo", "twitch": "stableronaldo", "suche": "stable ronaldo", "freigabe": "offen"},
+    {"name": "CaseOh", "twitch": "caseoh_", "tiktok": "caseoh_", "suche": "caseoh", "freigabe": "offen"},
+    {"name": "xQc", "kick": "xqc", "twitch": "xqc", "suche": "xqc", "freigabe": "offen"},
+    {"name": "Konvy", "kick": "konvy", "suche": "konvy", "freigabe": "offen"},
+    {"name": "Cuffem", "kick": "cuffem", "suche": "cuffem", "freigabe": "offen"},
+    {"name": "IShowSpeed", "twitch": "ishowspeed", "tiktok": "ishowspeed", "suche": "ishowspeed", "freigabe": "offen", "hinweis": "Streamt vor allem auf YouTube, auf Twitch liegt nicht alles."},
+    {"name": "PlaqueBoyMax", "twitch": "plaqueboymax", "suche": "plaqueboymax", "freigabe": "offen", "hinweis": "Viel Musik: Stellen mit laufenden Songs auslassen."},
+    {"name": "Marlon", "twitch": "marlon", "suche": "marlon", "youtube_suche": "marlon streamer clip", "freigabe": "offen"}
+  ],
+  "trend_suchen": [
+    "streamer clips",
+    "twitch clips",
+    "kick streamer clips",
+    "kai cenat clip",
+    "ishowspeed clip",
+    "n3on clip",
+    "caseoh clip",
+    "streamer funny moments"
   ]
 }

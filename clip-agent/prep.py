@@ -2,11 +2,13 @@
 """Holt das Material, schreibt mit und legt Standbilder an, damit der Agent auswaehlen kann.
 
 Clip:        python3 prep.py --url CLIP_URL --dir ORDNER
-VOD-Stelle:  python3 prep.py --url VOD_URL --von 4210 --bis 4330 --dir ORDNER
+VOD-Stelle:  python3 prep.py --url VOD_URL_ODER_DATEI --von 4210 --bis 4330 --dir ORDNER
 Ergebnis: source.mp4, words.json (Woerter mit Zeiten), sheet.jpg (Standbilder mit Zeitstempel).
 """
-import argparse, json, subprocess, time
+import argparse, json, re, subprocess, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import urljoin
 
 
 # Immer die beste Fassung, aber nie Twitchs eigenen Hochkant-Zuschnitt: der schneidet Leute ab.
@@ -34,6 +36,32 @@ def sheet(video, out, cols=5, rows=4, width=384):
         "-frames:v", "1", "-q:v", "4", out)
 
 
+def pick_segments(playlist, base, start, end):
+    """Kopfdatei, Stuecke und Beginn des ersten Stuecks, die [start, end] abdecken."""
+    init, picked, first, t, dur = None, [], None, 0.0, 0.0
+    for line in playlist.splitlines():
+        if line.startswith("#EXT-X-MAP:"):
+            init = urljoin(base, re.search(r'URI="([^"]+)"', line)[1])
+        elif line.startswith("#EXTINF:"):
+            dur = float(line[8:].split(",")[0])
+        elif line and not line.startswith("#"):
+            if t + dur > start and t < end:
+                first = t if first is None else first
+                picked.append(urljoin(base, line))
+            t += dur
+    return init, picked, first
+
+
+def grab(url):
+    from curl_cffi import requests
+    for wait in (0, 2, 6):
+        time.sleep(wait)
+        r = requests.get(url, impersonate="chrome", timeout=30)
+        if r.status_code == 200:
+            return r.content
+    raise SystemExit(f"HTTP {r.status_code} bei {url[:120]}")
+
+
 def fetch_section(url, start, end, out, cache):
     """VOD-Stelle direkt aus dem Stream schneiden. Die Stream-Adresse wird gemerkt, weil Kick
     haeufige Abfragen mit 429 beantwortet."""
@@ -48,8 +76,17 @@ def fetch_section(url, start, end, out, cache):
             raise SystemExit(f"Stream-Adresse nicht abrufbar:\n{p.stderr[-400:]}")
         known[url] = p.stdout.strip().splitlines()
         cache.write_text(json.dumps(known))
-    inputs = [x for u in known[url] for x in ("-ss", str(start), "-i", u)]
-    run("ffmpeg", "-y", "-v", "error", *inputs, "-t", str(end - start), "-c", "copy", out, timeout=300)
+    # Nur die noetigen Stuecke laden: ffmpeg kann in Twitchs fMP4-Streams nicht springen.
+    stream = known[url][0]
+    init, parts, first = pick_segments(grab(stream).decode(), stream, start, end)
+    if not parts:
+        raise SystemExit(f"Der Stream hat bei {start} bis {end} s kein Material.")
+    raw = out.with_suffix(".raw")
+    with ThreadPoolExecutor(6) as pool, raw.open("wb") as f:
+        for blob in pool.map(grab, ([init] if init else []) + parts):
+            f.write(blob)
+    run("ffmpeg", "-y", "-v", "error", "-ss", max(0, start - first), "-i", raw, "-t", end - start, "-map", "0:v:0", "-map", "0:a:0", "-c", "copy", out, timeout=120)
+    raw.unlink()
 
 
 def main():
@@ -64,7 +101,9 @@ def main():
     d.mkdir(parents=True, exist_ok=True)
     src = d / "source.mp4"
     if not src.exists():
-        if a.von is not None:
+        if a.von is not None and Path(a.url).exists():
+            run("ffmpeg", "-y", "-v", "error", "-ss", a.von, "-i", a.url, "-t", a.bis - a.von, "-c", "copy", src)
+        elif a.von is not None:
             fetch_section(a.url, a.von, a.bis, src, d.parent / "vod_urls.json")
         else:
             run("yt-dlp", "-q", "--no-warnings", *BEST, "--remux-video", "mp4", "-N", "4", "-o", src, a.url, timeout=300)

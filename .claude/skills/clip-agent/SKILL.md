@@ -7,10 +7,16 @@ description: Taeglicher Streamer-Clip-Agent. Findet die gerade staerksten Stream
 
 Ziel: 10.000 Follower und 100.000 Aufrufe in 30 Tagen. Das ist zugleich die Eintrittsschwelle des
 TikTok Creator Rewards Program. Das Programm verlangt Videos ueber einer Minute und eigene Leistung.
-Daher: jeder Clip 61 bis 80 Sekunden und sichtbar bearbeitet, nie ein blosser Re-Upload.
+Daher: jeder Clip 61 bis 72 Sekunden (mindestens eine Minute, aber nicht viel laenger) und sichtbar bearbeitet, nie ein blosser Re-Upload.
 
 Antworten auf Deutsch, Clips auf Englisch. Einstellungen: `clip-agent/config.json`.
 Arbeitsordner: `$W = <Scratchpad>/clips/<Datum>`, nichts davon ins Repo.
+
+Auftrag des Nutzers (25.12.2026): fuenf Clips am Tag, ohne Rueckfrage auf `iko.381` hochladen, nie mehrere gleichzeitig,
+zu guten Uhrzeiten. Quelle ist das neueste VOD jedes Streamers, laufende Streams kommen dazu.
+
+**Zwei Laeufe am Tag.** Mittagslauf: Schritte 0 bis 7, plant alle fuenf Zeiten von heute 18:30 bis morgen 03:30.
+Abendlauf (22:40): siehe unten, tauscht hoechstens die beiden spaeten Plaetze gegen etwas Frischeres.
 
 ## Tageslauf
 
@@ -26,17 +32,26 @@ Unter fuenf Beitraegen je Gruppe ist es ein Hinweis, kein Befund. Immer nur eine
 
 ### 2. Markt lesen
 `python3 scout.py --out $W/scout.json`. Danach selbst denken, nicht nur die Tabelle uebernehmen:
+- `trends`: Wer wird gerade geclippt, welche Clip-Videos und Kanaele ziehen, wie sind ihre Titel gebaut? Muster notieren, nicht abschreiben.
+- Eine Websuche (`standard`) nach dem groessten Streamer-Thema der letzten 24 Stunden. Passt ein Moment aus den VODs dazu
+  (Beispiel 25.12.: KSI gegen Jake Paul, StableRonaldo hatte Deji am Telefon), hat er Vorrang und kommt frueh am Tag.
 - Wer steigt gegenueber gestern (`trend`)? Welche Themen und Hooks stehen in `tiktok_top` und `youtube_top` oben?
 - `entdeckungen`: Wer dort an drei Tagen auffaellt, englisch streamt und sich clippen laesst, kommt in die Config.
   Wer zwei Wochen unter Wert 30 liegt, fliegt raus. Aenderungen im Tagesbericht nennen.
 - `fehler` lesen. Faellt eine Quelle zwei Tage aus, reparieren oder melden.
 
 ### 3. Momente finden
-Beste Quelle sind VODs der letzten 48 Stunden, weil dort noch ungeclippte Stellen liegen:
-`python3 moments.py --kanal-id … --start … --dauer … --out $W/m.json` (Werte aus `vods` im Scout).
-Casino-Streams ueberspringen. Der Chat reagiert rund 5 bis 15 Sekunden nach dem Ereignis.
-Dazu die besten fertigen Clips aus `scout.json`. Insgesamt 6 bis 8 Kandidaten vorbereiten, nacheinander:
-`python3 prep.py --url … --von … --bis … --dir $W/<name>` (bei VODs etwa 120 Sekunden um die Spitze).
+`python3 moments.py --scout $W/scout.json --out $W/m.json` (rund zwei Minuten): durchsucht von jedem Streamer das neueste VOD
+der letzten drei Tage und stellt alle Stellen in eine gemeinsame Rangliste. `clips` nennt, was Zuschauer dort schon geclippt haben:
+mehrere Clips an derselben Stelle sind der beste Beweis. Kick zeigt meist nur Chat-Spitzen, das ist dort normal.
+Frage-Runden (`yes`, `no`, `1`, `W`) sind oft nur Abstimmungen und selten ein Clip.
+Dann 8 bis 10 Kandidaten holen, hoechstens zwei gleichzeitig:
+`python3 prep.py --url <vod> --von … --bis … --dir $W/<name>` mit etwa 120 Sekunden um die Stelle. Der Chat reagiert 5 bis 15 Sekunden spaeter.
+Twitch-Clips sind hoechstens 60 Sekunden lang, deshalb immer ueber `vod_sekunde` aus dem VOD schneiden.
+Gibt es das VOD nicht mehr, die Clip-Adresse ohne `--von` nehmen.
+
+**Live:** Laufende Twitch-Streams sind im VOD schon enthalten. Bei Kick `python3 live.py --kick <slug> --minuten 25 --dir $W/live` im
+Hintergrund, danach `prep.py` mit `live.ts` als `--url`. Nur wenn ein Streamer aus der Config gerade live ist und nicht im Casino.
 
 ### 4. Auswaehlen
 Der Nutzer will virale Clips. Vorrang haben Momente, die schon bewiesen haben, dass sie ziehen: Clips weit ueber
@@ -56,7 +71,8 @@ Nicht nehmen, auch wenn es viele Aufrufe hat: Gluecksspiel und Promo-Codes, Nack
 Hass oder Spott wegen Herkunft, Religion, Koerper oder Behinderung, Drogen, Verletzte, Minderjaehrige,
 Blossstellen von Privatpersonen, aus dem Zusammenhang Gerissenes, laengere Musikstuecke (werden stummgeschaltet).
 
-Hoechstens zwei Clips je Streamer und Tag. Lieber ein starker Clip als drei mittelmaessige.
+Hoechstens zwei Clips je Streamer und Tag. Ziel sind fuenf am Tag. Reichen die guten nicht, zuerst weitere Stellen und
+starke Clips der letzten Woche pruefen. Findet sich dann immer noch nichts ab 7 Punkten, weniger posten und es sagen.
 
 ### 5. Schneiden
 `spec.json` schreiben (Felder stehen im Kopf von `render.py`), dann `python3 render.py $W/<name>/spec.json`.
@@ -71,19 +87,26 @@ Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.
   Verdeckt er ein Gesicht (etwa bei `split`), mit `hook_sekunden` auf rund 5 Sekunden begrenzen.
 - `credit` immer setzen, etwa `N3on on Kick`.
+- Fehlt im Transkript etwas, das man hoert (Telefon, Schreien, Rauschen): Stelle ohne VAD und mit `dynaudnorm` neu transkribieren,
+  Woerter in `words_fix.json` ergaenzen. Nur was zwei Durchlaeufe gleich verstehen.
 - Untertitel gegenlesen: Namen mit `ersetzen` korrigieren, Unverstaendliches mit `ohne_untertitel` ausblenden.
 
 Danach die Standbilder des fertigen Clips ansehen. Kopf abgeschnitten, Text ueber einem Gesicht, falscher
 Untertitel: korrigieren und neu rendern.
 
 ### 6. Veroeffentlichen
-Nur wenn in der Config `autopost` wahr ist, `tiktok.channel_id` gesetzt ist und die `freigabe` des Streamers `ja` ist.
-Nie in einen Kanal aus `verbotene_kanaele`. Sonst die fertigen Clips dem Nutzer schicken, mit Caption zum Kopieren.
+**Nicht vorher fragen.** Der Nutzer hat am 25.12.2026 dauerhaft erlaubt, auf `iko.381` zu posten.
+Nur wenn in der Config `autopost` wahr ist und nur in `tiktok.channel_id`. Nie in einen Kanal aus `verbotene_kanaele`.
+`freigabe`: `ja` heisst, der Streamer laesst nachweislich clippen. `offen` heisst nur, dass nichts bekannt ist: posten, weil der Nutzer
+es nach dem Hinweis auf das Risiko so beauftragt hat, bei gleicher Staerke aber `ja` bevorzugen. `nein` heisst nie posten.
+Die Regeln im `hinweis` des Streamers einhalten.
 1. Buffer `upload_asset` mit Dateiname und genauer Bytezahl (steht in der Ausgabe von `render.py`), dann die Datei per `curl -X PUT` hochladen.
-2. `create_post`: `customScheduled`, `automatic`, Zeiten aus `zeitplan_deutsche_zeit`. Der staerkste Clip bekommt 01:00 (19:00 New York).
+2. `create_post`: `customScheduled`, `automatic`, je Zeit aus `zeitplan_deutsche_zeit` genau ein Clip,
+   nie zwei mit weniger als zwei Stunden Abstand. Der staerkste bekommt 01:30 (19:30 New York), Aktuelles den fruehesten freien Platz.
+   Vorher mit `list_posts` (`scheduled`) nachsehen, welche Zeiten schon belegt sind. Zwei Clips desselben Streamers nicht hintereinander.
    Bei bezahlten Kampagnen `isBrandedContent` auf wahr.
    Buffer fasst zehn geplante Beitraege je Kanal. Passt nichts mehr hinein, nichts loeschen, sondern melden.
-3. Sofort `python3 state.py add '{...}'` mit `quelle_id` (Clip-ID oder `vod_<uuid>_<sekunde>`), sonst droht ein Doppelpost.
+3. Sofort `python3 state.py add '{...}'` mit `quelle_id` (Clip-ID oder `vod_<vod_id>_<sekunde>`, ganze Sekunde aus `m.json`), sonst droht ein Doppelpost.
 
 Caption: ein kurzer Satz, der zum Kommentieren bringt, Nennung des Streamers, 3 bis 5 Hashtags
 (Streamer, Plattform, Thema). Keine erfundenen Behauptungen, kein "part 2" ohne Teil 2.
@@ -92,6 +115,18 @@ Caption: ein kurzer Satz, der zum Kommentieren bringt, Nennung des Streamers, 3 
 Nur `clip-agent/state/` und noetige Config-Aenderungen committen und auf den Arbeitsbranch pushen.
 Dann eine kurze Nachricht: was geplant oder geliefert ist, warum genau diese Clips, Zahlen von gestern,
 Stand zum Ziel, was sich deshalb aendert. Keine Versprechen ueber Viralitaet.
+
+## Abendlauf (22:40)
+Kurz halten. `scout.py` und `moments.py` neu laufen lassen, bei Kick-Streamern der Config, die live sind, 25 Minuten mitschneiden.
+Findet sich ein Moment, der klar staerker ist als der Clip auf 01:30 oder 03:30: schneiden, den alten Beitrag mit `edit_post`
+auf den fruehesten freien Platz am naechsten Tag schieben (nicht loeschen) und den neuen an seine Stelle setzen.
+Sonst nichts aendern. Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging.
+Auch pruefen, ob heute Beitraege mit Status `error` dabei sind.
+
+## Lernen
+Je Beitrag in `state.py add` auch `thema` (etwa irl, prank, news, gaming) und `quelle` (vod, live, clip) festhalten.
+Sonntags zusaetzlich: `state.py bericht` lesen, je Gruppe (Streamer, Thema, Uhrzeit, Layout) die beste und schlechteste nennen
+und genau eine Einstellung fuer die neue Woche aendern. Wiedergabezeit zaehlt mehr als Likes: unter 25 % der Laenge ist der Anfang zu schwach.
 
 ## Grenzen
 - Kein Geld ausgeben. Keine gekauften Follower, Aufrufe oder Likes, kein Follow-Unfollow.

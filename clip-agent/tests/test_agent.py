@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-import moments, render, scout, state
+import moments, prep, render, scout, state
 
 NOW = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
 W = lambda w, s, e, seg=0: {"w": w, "s": s, "e": e, "seg": seg}
@@ -27,8 +27,19 @@ class Scout(unittest.TestCase):
 
 class Moments(unittest.TestCase):
     def test_full_page_uses_real_time_span(self):
-        msgs = [{"created_at": "2026-12-25T02:40:0%dZ" % (i % 2)} for i in range(25)]
-        self.assertEqual(moments.rate(msgs), 25)
+        self.assertEqual(moments.rate([(i % 2, "x") for i in range(25)], 25), 25)
+        self.assertEqual(moments.rate([(0, "x")] * 5, 25), 1)
+
+    def test_clipped_by_viewers_beats_chat_alone(self):
+        vod = {"url": "u", "id": "1", "live": False, "plattform": "twitch"}
+        near = [{"titel": "a", "views": 700, "vod_sekunde": 90, "id": str(i)} for i in range(3)]
+        self.assertGreater(moments.moment(vod, 100, 4, near, 1, 0, [])["wert"], moments.moment(vod, 100, 8, [], 1, 0, [])["wert"])
+
+    def test_newest_vod_skips_blocked_and_old(self):
+        now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+        vod = lambda day, cat, n: {"start": f"2026-12-{day}T10:00:00Z", "dauer": n, "kategorien": [cat], "live": False}
+        got = moments.newest({"vods": [vod(24, "Slots & Casino", 9000), vod(23, "IRL", 9000), vod(24, "IRL", 60), vod(10, "IRL", 9000)]}, ["Slots & Casino"], now)
+        self.assertEqual(got["start"][:10], "2026-12-23")
 
     def test_peak_found_and_spaced(self):
         pts = [(t, 2.0, 0.0) for t in range(0, 1000, 10)]
@@ -36,6 +47,19 @@ class Moments(unittest.TestCase):
         got = [p[1] for p in moments.find_peaks(pts, 2)]
         self.assertEqual(got[0], 500)
         self.assertGreaterEqual(abs(got[1] - 500), 75)
+
+
+    def test_posted_spot_is_not_offered_again(self):
+        posts = [{"quelle_id": "vod_77_8163"}, {"quelle_id": "twitch_abc"}]
+        m = lambda vod, t, clips=(): {"vod_id": vod, "sekunde": t, "clips": [{"id": c} for c in clips]}
+        self.assertEqual([moments.already_used(x, posts) for x in (m("77", 8190), m("77", 9000), m("78", 8190), m("78", 5, ["twitch_abc"]))], [True, False, False, True])
+
+
+class Prep(unittest.TestCase):
+    def test_only_needed_segments(self):
+        pl = '#EXTM3U\n#EXT-X-MAP:URI="i.mp4"\n' + "".join(f"#EXTINF:10.0,\n{n}.mp4\n" for n in range(9))
+        init, parts, first = prep.pick_segments(pl, "https://h/a/x.m3u8", 25, 41)
+        self.assertEqual((init, [p[-5] for p in parts], first), ("https://h/a/i.mp4", ["2", "3", "4"], 20.0))
 
 
 class Render(unittest.TestCase):

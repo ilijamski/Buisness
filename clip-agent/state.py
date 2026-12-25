@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gedaechtnis des Agenten: was wurde gepostet, wie lief es, wie weit ist das Ziel.
 
-  python3 state.py add  '{"quelle_id": "...", "streamer": "N3on", "hook": "...", "caption": "...", "layout": "blur", "buffer_id": "...", "geplant": "2026-12-26T19:00:00+01:00"}'
-  python3 state.py zahlen '{"buffer_id": "...", "aufrufe": 1200, "likes": 80, "kommentare": 4, "geteilt": 9}'
+  python3 state.py add  '{"quelle_id": "...", "streamer": "N3on", "hook": "...", "caption": "...", "layout": "blur", "thema": "irl", "quelle": "vod", "buffer_id": "...", "geplant": "2026-12-26T19:00:00+01:00"}'
+  python3 state.py zahlen '{"buffer_id": "...", "aufrufe": 1200, "likes": 80, "kommentare": 4, "geteilt": 9, "sekunden_im_schnitt": 21}'
   python3 state.py bericht [--follower 120]
 """
 import json, statistics, sys
@@ -49,7 +49,9 @@ def report(posts, now, goal, followers=None):
         out.append(f"Follower: {followers} von {goal['follower']}")
     if not live:
         return "\n".join(out + ["Noch keine auswertbaren Beitraege (mindestens 24 Stunden alt)."])
-    for field in ("streamer", "layout"):
+    for p in live:
+        p.setdefault("uhrzeit", p["geplant"][11:16])
+    for field in ("streamer", "thema", "uhrzeit", "quelle", "layout"):
         groups = defaultdict(list)
         for p in live:
             groups[p.get(field) or "?"].append(p["zahlen"]["aufrufe"])
