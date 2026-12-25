@@ -6,27 +6,26 @@ Aufruf:  python3 render.py spec.json
 spec.json:
 {
   "source": "source.mp4", "words": "words.json", "out": "clip.mp4",
-  "hook": "HE DID NOT EXPECT THIS",        Text oben, erste Sekunden
-  "hook_sekunden": 4,
+  "hook": "HE DID NOT EXPECT THIS",        Text oben, steht den ganzen Clip
+  "hook_sekunden": 5,                       optional: nur so lange, etwa wenn er ein Gesicht verdeckt
   "credit": "N3on on Kick",                 bleibt klein stehen
   "segments": [                              Reihenfolge = Reihenfolge im Clip
     {"von": 41.0, "bis": 44.5, "layout": "crop", "x": 0.5},
     {"von": 3.0,  "bis": 40.0, "layout": "blur", "zoom": 1.35, "label": "2 minutes earlier"},
     {"von": 40.0, "bis": 60.0, "layout": "split", "oben": [0,0,0.3,0.4], "unten": [0.2,0,0.6,1]}
   ],
-  "voice": [{"bei": 0.2, "text": "Own commentary, spoken"}],
   "ersetzen": {"clap": "Clav"},             Hoerfehler in den Untertiteln
   "ohne_untertitel": [[59.0, 70.0]]          Stellen der Quelle, deren Text nicht stimmt
 }
-Zeiten bei segments beziehen sich auf die Quelle, bei voice auf den fertigen Clip.
+Zeiten beziehen sich auf die Quelle. Der Ton ist immer der Originalton, keine Sprecherstimme.
 """
-import json, os, re, sys
+import json, re, sys
 from pathlib import Path
 
 from prep import probe, run, sheet
 
-W, H, FPS = 1080, 1920, 30
-CACHE = Path(os.environ.get("CLIP_AGENT_CACHE", Path.home() / ".cache/clip-agent"))
+W, H = 1080, 1920
+MAX_MB = 95  # Buffer nimmt hoechstens 100 MB
 # Hassrede wird stummgeschaltet und im Text verdeckt; Fluchen nur im Text entschaerft.
 SLURS = re.compile(r"^(n[i1]gg\w*|f[a@]gg?\w*|r[e3]tard\w*|k[i1]ke\w*|tr[a@]nn\w*|ch[i1]nk\w*|sp[i1]c|sp[i1]cs)$", re.I)
 SWEARS = re.compile(r"^(\w*fuck\w*|\w*shit\w*|bitch\w*|pussy|dick\w*|cunt\w*|whore\w*|slut\w*)$", re.I)
@@ -39,6 +38,18 @@ def bare(w):
 def mask(w):
     b = bare(w)
     return w.replace(b, b[0] + "*" * (len(b) - 1)) if b and (SLURS.match(b) or SWEARS.match(b)) else w
+
+
+def frame_rate(video):
+    """Bildrate der Quelle behalten, hoechstens 60 (mehr nimmt TikTok nicht)."""
+    r = run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", video).strip().strip(",")
+    a, b = map(int, r.split("/"))
+    return r if 23 <= a / b <= 60 else "60"
+
+
+def bitrate(total):
+    """Hoechste Videorate in kbit/s, die in MAX_MB passt; ueber 16 Mbit bringt es nichts mehr."""
+    return min(16000, int(MAX_MB * 8000 / total) - 300)
 
 
 def box(b):
@@ -116,24 +127,20 @@ def seam(segments, t):
     return 0
 
 
-def subtitles(spec, words, voice, total):
+def subtitles(spec, words, total):
     ev = []
     add = lambda layer, s, e, style, text, mv=0: ev.append(f"Dialogue: {layer},{stamp(s)},{stamp(e)},{style},,0,0,{mv},,{text}")
-    busy = [(v["s"], v["e"]) for v in voice]
-    groups = [(g, "Cap") for g in group([w for w in words if not any(s < (w["s"] + w["e"]) / 2 < e for s, e in busy)])]
-    groups += [(g, "Voice") for v in voice for g in group(v["words"])]
-    groups.sort(key=lambda x: x[0][0]["s"])
-    shots = [(w, g, i, style) for g, style in groups for i, w in enumerate(g)]
-    for n, (w, g, i, style) in enumerate(shots):
+    shots = [(w, g, i) for g in group(words) for i, w in enumerate(g)]
+    for n, (w, g, i) in enumerate(shots):
         # Endet spaetestens, wenn das naechste Wort kommt: sonst stapelt libass zwei Zeilen uebereinander.
         nxt = shots[n + 1][0]["s"] if n + 1 < len(shots) else total
         end = min(nxt, total) if i + 1 < len(g) else min(w["e"] + 0.35, nxt, total)
         if end - w["s"] < 0.02:
             continue
         line = " ".join((r"{\c&H00E5FF&}" + clean(mask(x["w"])).upper() + r"{\c&HFFFFFF&}") if k == i else clean(mask(x["w"])).upper() for k, x in enumerate(g))
-        add(2, w["s"], end, style, line, seam(spec["segments"], w["s"]))
+        add(2, w["s"], end, "Cap", line, seam(spec["segments"], w["s"]))
     if spec.get("hook"):
-        add(3, 0, min(float(spec.get("hook_sekunden", 4)), total), "Hook", clean(spec["hook"]))
+        add(3, 0, min(float(spec.get("hook_sekunden", total)), total), "Hook", clean(spec["hook"]))
     if spec.get("credit"):
         add(1, 0, total, "Credit", clean(spec["credit"]))
     t = 0.0
@@ -147,33 +154,11 @@ def subtitles(spec, words, voice, total):
     return "\n".join([
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        style("Cap", 88, "&H00FFFFFF", 8, 1, 2, 90, 150, 520), style("Voice", 80, "&H00FFFFFF", 8, 1, 2, 90, 150, 520),
+        style("Cap", 88, "&H00FFFFFF", 8, 1, 2, 90, 150, 520),
         style("Hook", 66, "&H00111111", 20, 3, 8, 90, 130, 250, "&H00FFFFFF"),
         style("Label", 50, "&H00FFFFFF", 16, 3, 8, 90, 130, 470, "&H30000000"),
         style("Credit", 34, "&H30FFFFFF", 3, 1, 7, 60, 60, 170),
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text", *ev, ""])
-
-
-def speak(items, work, voice_name="am_michael"):
-    """Eigener Kommentar per Kokoro. Wortzeiten werden nach Laenge verteilt."""
-    if not items:
-        return []
-    import soundfile
-    from kokoro_onnx import Kokoro
-    k, out = Kokoro(str(CACHE / "kokoro.onnx"), str(CACHE / "voices.bin")), []
-    for n, v in enumerate(items):
-        audio, sr = k.create(v["text"], voice=v.get("stimme", voice_name), speed=float(v.get("tempo", 1.12)), lang="en-us")
-        path = work / f"voice{n}.wav"
-        soundfile.write(path, audio, sr)
-        s, dur = float(v["bei"]), len(audio) / sr
-        parts = v["text"].split()
-        size, t, ws = sum(len(p) + 2 for p in parts), s, []
-        for p in parts:
-            d = dur * (len(p) + 2) / size
-            ws.append({"w": p, "s": t, "e": t + d, "seg": 0})
-            t += d
-        out.append({"path": path, "s": s, "e": s + dur, "words": ws})
-    return out
 
 
 def main():
@@ -192,34 +177,25 @@ def main():
     lo, hi = cfg["dauer_sekunden"]
     if not lo <= total <= hi and not spec.get("dauer_egal"):
         raise SystemExit(f"Clip waere {total:.1f}s lang, erlaubt sind {lo} bis {hi}s.")
-    voice = speak(spec.get("voice", []), base)
-    if any(v["e"] > total for v in voice):
-        raise SystemExit("Der eigene Kommentar laeuft laenger als der Clip.")
-    (base / "subs.ass").write_text(subtitles(spec, words, voice, total))
+    (base / "subs.ass").write_text(subtitles(spec, words, total))
 
     n, fc = len(segs), []
+    fps, peak = frame_rate(src), bitrate(total)
     # Jedes Segment ist ein eigener Eingang mit Sprungmarke: ffmpeg dekodiert nur, was gebraucht wird.
     for i, s in enumerate(segs):
         d = s["bis"] - s["von"]
-        fc.append(f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[{i}:v]fps={fps},setpts=PTS-STARTPTS[v{i}]")
         fc.append(layout(s, i, sw, sh))
         fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={d - 0.03:.3f}:d=0.03[p{i}]")
     fc.append("".join(f"[o{i}][p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]")
     fc.append("[vc]ass=subs.ass,format=yuv420p[vout]")
     mute = "+".join(f"between(t,{w['s'] - 0.06:.2f},{w['e'] + 0.06:.2f})" for w in words if SLURS.match(bare(w["w"])))
-    duck = "+".join(f"between(t,{v['s'] - 0.1:.2f},{v['e'] + 0.1:.2f})" for v in voice)
     chain = [f"volume=0:enable='{mute}'"] if mute else []
-    # Erst den Clip-Ton angleichen, dann absenken: sonst zieht loudnorm die Absenkung wieder hoch.
-    chain += ["loudnorm=I=-15:TP=-1.5:LRA=9", "aresample=48000"] + ([f"volume=0.22:enable='{duck}'"] if duck else [])
-    fc.append(f"[ac]{','.join(chain)}[a0]")
-    for i, v in enumerate(voice):
-        ms = int(v["s"] * 1000)
-        fc.append(f"[{n + i}:a]aresample=48000,volume=1.6,aformat=channel_layouts=stereo,adelay={ms}|{ms}[w{i}]")
-    fc.append("[a0]" + "".join(f"[w{i}]" for i in range(len(voice))) + f"amix=inputs={len(voice) + 1}:duration=first:normalize=0,alimiter=limit=0.9[aout]")
+    fc.append(f"[ac]{','.join(chain + ['loudnorm=I=-15:TP=-1.5:LRA=9', 'aresample=48000'])}[aout]")
     cuts = [x for s in segs for x in ("-ss", str(s["von"]), "-t", f"{s['bis'] - s['von']:.3f}", "-i", src)]
-    run("ffmpeg", "-y", "-v", "error", *cuts, *[x for v in voice for x in ("-i", v["path"])], "-filter_complex", ";".join(fc),
-        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-g", "60", "-maxrate", "9M", "-bufsize", "18M",
-        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", out, cwd=base)
+    run("ffmpeg", "-y", "-v", "error", *cuts, "-filter_complex", ";".join(fc),
+        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-g", "120", "-maxrate", f"{peak}k", "-bufsize", f"{peak}k",
+        "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{total:.3f}", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out, cwd=base)
 
     real, w, h, audio = probe(out)
     mb = out.stat().st_size / 1e6

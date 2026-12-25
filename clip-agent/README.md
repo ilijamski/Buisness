@@ -8,7 +8,7 @@ Unabhaengig vom Fuhrpark-Manager in diesem Repo.
 | `scout.py` | Rangliste der Streamer und Clips aus Kick, Twitch, TikTok und YouTube, dazu Neuentdeckungen |
 | `moments.py` | Findet Chat-Ausraster in einem Kick-VOD |
 | `prep.py` | Laedt die Stelle, transkribiert, macht Standbilder |
-| `render.py` | Schneidet auf 1080x1920 mit Hook, Untertiteln, Nennung und eigenem Kommentar |
+| `render.py` | Schneidet auf 1080x1920 mit Text oben, Untertiteln und Nennung, Originalton |
 | `state.py` | Merkt sich Beitraege und Zahlen, verhindert Doppelposts |
 | `config.json` | Streamer, Freigaben, Zeitplan, Ziel |
 

@@ -9,6 +9,10 @@ import argparse, json, subprocess, time
 from pathlib import Path
 
 
+# Immer die beste Fassung, aber nie Twitchs eigenen Hochkant-Zuschnitt: der schneidet Leute ab.
+BEST = ["-f", "bv*[format_id!*=portrait]+ba/b[format_id!*=portrait]/b", "-S", "res,fps,vbr"]
+
+
 def run(*cmd, **kw):
     p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
     if p.returncode:
@@ -37,7 +41,7 @@ def fetch_section(url, start, end, out, cache):
     if url not in known:
         for wait in (0, 10, 25):
             time.sleep(wait)
-            p = subprocess.run(["yt-dlp", "-q", "--no-warnings", "-S", "res:1080", "-g", url], capture_output=True, text=True, timeout=60)
+            p = subprocess.run(["yt-dlp", "-q", "--no-warnings", *BEST, "-g", url], capture_output=True, text=True, timeout=60)
             if p.returncode == 0:
                 break
         else:
@@ -63,7 +67,7 @@ def main():
         if a.von is not None:
             fetch_section(a.url, a.von, a.bis, src, d.parent / "vod_urls.json")
         else:
-            run("yt-dlp", "-q", "--no-warnings", "-S", "res:1080", "--remux-video", "mp4", "-N", "4", "-o", src, a.url, timeout=300)
+            run("yt-dlp", "-q", "--no-warnings", *BEST, "--remux-video", "mp4", "-N", "4", "-o", src, a.url, timeout=300)
     dur, w, h, audio = probe(src)
     if not audio:
         raise SystemExit("Quelle hat keinen Ton.")

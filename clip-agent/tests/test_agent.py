@@ -47,9 +47,18 @@ class Render(unittest.TestCase):
     def test_captions_never_overlap(self):
         words = [W("a", 1, 1), W("b", 1, 1.2), W("c", 1.02, 1.5), W("d", 1.4, 1.6), W("e", 3, 3.2)]
         spec = {"segments": [{"von": 0, "bis": 5}]}
-        lines = [l.split(",")[1:3] for l in render.subtitles(spec, words, [], 5).splitlines() if l.startswith("Dialogue: 2")]
+        lines = [l.split(",")[1:3] for l in render.subtitles(spec, words, 5).splitlines() if l.startswith("Dialogue: 2")]
         self.assertTrue(lines)
         self.assertTrue(all(a[1] <= b[0] for a, b in zip(lines, lines[1:])), lines)
+
+    def test_hook_stays_unless_limited(self):
+        end = lambda spec: next(l for l in render.subtitles(spec, [], 5).splitlines() if ",Hook,," in l).split(",")[2]
+        spec = {"hook": "X", "segments": [{"von": 0, "bis": 5}]}
+        self.assertEqual((end(spec), end({**spec, "hook_sekunden": 2})), ("0:00:05.00", "0:00:02.00"))
+
+    def test_bitrate_fits_upload_limit(self):
+        for sec in (61, 70, 80):
+            self.assertLess((render.bitrate(sec) + 256) * sec / 8000, 100)
 
     def test_slurs_and_swears_masked(self):
         self.assertEqual(render.mask("Shit,"), "S***,")

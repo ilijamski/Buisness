@@ -39,6 +39,9 @@ Dazu die besten fertigen Clips aus `scout.json`. Insgesamt 6 bis 8 Kandidaten vo
 `python3 prep.py --url … --von … --bis … --dir $W/<name>` (bei VODs etwa 120 Sekunden um die Spitze).
 
 ### 4. Auswaehlen
+Der Nutzer will virale Clips. Vorrang haben Momente, die schon bewiesen haben, dass sie ziehen: Clips weit ueber
+dem Schnitt ihres Kanals, Themen aus `tiktok_top` und `youtube_top`, VOD-Stellen mit den hoechsten Chat-Spitzen.
+
 Transkript lesen und `sheet.jpg` ansehen. Punkte von 0 bis 2 je Frage, unter 7 von 10 wird nichts daraus:
 1. Passiert in den ersten zwei Sekunden etwas, das man sehen oder hoeren muss?
 2. Versteht es jemand, der den Streamer nicht kennt?
@@ -57,13 +60,16 @@ Hoechstens zwei Clips je Streamer und Tag. Lieber ein starker Clip als drei mitt
 
 ### 5. Schneiden
 `spec.json` schreiben (Felder stehen im Kopf von `render.py`), dann `python3 render.py $W/<name>/spec.json`.
-Rund eine Minute je Clip. Nacheinander rendern.
+Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
+- **Beste Qualitaet** (Wunsch des Nutzers): 1080x1920, Bildrate der Quelle bis 60, hoechste Rate unter 100 MB. Nicht fuer Tempo senken.
+  Quellen unter 1080p nur nehmen, wenn der Moment es wert ist.
 - Teaser zuerst: der staerkste Satz als 2 bis 3 Sekunden vorweg, ohne die Pointe zu verraten.
 - Leerlauf herausschneiden. Alle paar Sekunden ein neuer Ausschnitt.
 - Layout: `crop` fuer eine Person, `split` fuer zwei weit auseinander, `blur` mit `zoom` 1.5 bis 1.75 fuer Gruppen.
 - Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden.
-- `voice`: ein bis zwei kurze eigene Saetze, die Zusammenhang geben oder Spannung aufbauen. Nie ueber die Pointe.
-  Nur sagen, was belegt ist.
+- **Keine Sprecherstimme.** Der Nutzer will nur den Stream mit Originalton und Text (25.12.2026).
+- `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.
+  Verdeckt er ein Gesicht (etwa bei `split`), mit `hook_sekunden` auf rund 5 Sekunden begrenzen.
 - `credit` immer setzen, etwa `N3on on Kick`.
 - Untertitel gegenlesen: Namen mit `ersetzen` korrigieren, Unverstaendliches mit `ohne_untertitel` ausblenden.
 
@@ -75,7 +81,7 @@ Nur wenn in der Config `autopost` wahr ist, `tiktok.channel_id` gesetzt ist und 
 Nie in einen Kanal aus `verbotene_kanaele`. Sonst die fertigen Clips dem Nutzer schicken, mit Caption zum Kopieren.
 1. Buffer `upload_asset` mit Dateiname und genauer Bytezahl (steht in der Ausgabe von `render.py`), dann die Datei per `curl -X PUT` hochladen.
 2. `create_post`: `customScheduled`, `automatic`, Zeiten aus `zeitplan_deutsche_zeit`. Der staerkste Clip bekommt 01:00 (19:00 New York).
-   Enthaelt der Clip eine KI-Stimme, `isAiGenerated` auf wahr. Bei bezahlten Kampagnen `isBrandedContent` auf wahr.
+   Bei bezahlten Kampagnen `isBrandedContent` auf wahr.
    Buffer fasst zehn geplante Beitraege je Kanal. Passt nichts mehr hinein, nichts loeschen, sondern melden.
 3. Sofort `python3 state.py add '{...}'` mit `quelle_id` (Clip-ID oder `vod_<uuid>_<sekunde>`), sonst droht ein Doppelpost.
 
