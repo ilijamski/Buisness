@@ -124,8 +124,11 @@ Sonst nichts aendern. Dem Nutzer nur schreiben, wenn sich etwas geaendert hat od
 Auch pruefen, ob heute Beitraege mit Status `error` dabei sind.
 
 ## Kommentare
+**Pausiert (25.12.2026):** Buffer lehnt den Schluessel ab, der Nutzer moechte es vorerst lassen. In den Laeufen ueberspringen und nicht
+danach fragen. Erst wieder aufnehmen, wenn der Nutzer es anspricht.
+
 Auftrag des Nutzers vom 25.12.2026, ohne Rueckfrage. In jedem Lauf `python3 comments.py liste`, dann passende einzeln beantworten:
-`python3 comments.py antworten <id> "<Text>"`, rund 20 Sekunden Abstand, hoechstens 25 je Lauf. Bei 401 fehlt der API-Schluessel: dem Nutzer einmal sagen.
+`python3 comments.py antworten <id> "<Text>"`, rund 20 Sekunden Abstand, hoechstens 25 je Lauf.
 - Kurz, locker, in der Sprache des Kommentars, auf genau diesen Kommentar bezogen. Keine zwei gleichen Antworten. Gern mit Rueckfrage.
 - Der Kanal ist ein Clip-Kanal. Nie als der Streamer oder sein Team ausgeben, auch nicht stillschweigend: Wer den Streamer anspricht,
   bekommt klar gesagt, dass es ein Clip-Kanal ist. Fragt jemand, ob ein Bot antwortet, nicht luegen.
