@@ -124,6 +124,12 @@ Sonst nichts aendern. Dem Nutzer nur schreiben, wenn sich etwas geaendert hat od
 Auch pruefen, ob heute Beitraege mit Status `error` dabei sind.
 
 ## Lernen
+Der Nutzer hat den Kanal am 25.12.2026 als eigenes Projekt uebergeben: selbst entscheiden und jeden Tag etwas besser machen.
+Jeder Mittagslauf endet mit genau einer Verbesserung, die sich aus Zahlen oder einem Fehler von gestern ergibt (Auswahl, Anfang,
+Text, Uhrzeit, Werkzeug). In `lektionen.md` steht: was geaendert wurde, warum, und woran sich in einer Woche zeigt, ob es half.
+Hat es nicht geholfen, zuruecknehmen. Gibt es noch keine Zahlen, nichts erfinden, sondern einen Fehler im Ablauf beheben.
+Die Grenzen unten und die Regeln zur Auswahl gelten dabei weiter, auch wenn ein Regelbruch mehr Aufrufe braechte.
+
 Je Beitrag in `state.py add` auch `thema` (etwa irl, prank, news, gaming) und `quelle` (vod, live, clip) festhalten.
 Sonntags zusaetzlich: `state.py bericht` lesen, je Gruppe (Streamer, Thema, Uhrzeit, Layout) die beste und schlechteste nennen
 und genau eine Einstellung fuer die neue Woche aendern. Wiedergabezeit zaehlt mehr als Likes: unter 25 % der Laenge ist der Anfang zu schwach.
