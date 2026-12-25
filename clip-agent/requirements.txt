@@ -1,0 +1,5 @@
+yt-dlp[default,curl-cffi]
+faster-whisper
+kokoro-onnx
+soundfile
+numpy
