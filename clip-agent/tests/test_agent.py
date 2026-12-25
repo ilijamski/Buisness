@@ -55,6 +55,13 @@ class Moments(unittest.TestCase):
         self.assertEqual([moments.already_used(x, posts) for x in (m("77", 8190), m("77", 9000), m("78", 8190), m("78", 5, ["twitch_abc"]))], [True, False, False, True])
 
 
+class Comments(unittest.TestCase):
+    def test_only_harmless_replies_pass(self):
+        import comments
+        ok = [comments.problem(t) is None for t in ("nah he folded instantly 😭", "", "x" * 151, "check www.foo.bar", "go to kick.com", "@n3on look")]
+        self.assertEqual(ok, [True, False, False, False, False, False])
+
+
 class Prep(unittest.TestCase):
     def test_only_needed_segments(self):
         pl = '#EXTM3U\n#EXT-X-MAP:URI="i.mp4"\n' + "".join(f"#EXTINF:10.0,\n{n}.mp4\n" for n in range(9))
