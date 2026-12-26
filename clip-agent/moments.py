@@ -111,14 +111,18 @@ def moment(vod, t, score, near, r, h, chat):
             "clips": [{"titel": c["titel"], "views": c["views"], "ab": c["vod_sekunde"], "id": c["id"]} for c in near]}
 
 
-def classics(login, minimum=3000):
+def classics(login, minimum=1000):
     """Fuer Streamer ohne frisches VOD (IShowSpeed streamt meist auf YouTube): die meistgesehenen Zuschauer-Clips
-    des Monats, zusammengefasst je Stelle im alten Twitch-VOD."""
+    des Monats und aller Zeiten, zusammengefasst je Stelle im alten Twitch-VOD. Clips geloeschter VODs fallen weg."""
     from scout import gql
-    user = gql('{user(login:"%s"){clips(first:60,criteria:{period:LAST_MONTH,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id}}}}}}' % login)["user"]
-    marks = [{"id": "twitch_" + n["slug"], "titel": n["title"], "views": n["viewCount"], "vod_sekunde": n["videoOffsetSeconds"], "vod_id": n["video"]["id"]}
-             for n in (e["node"] for e in user["clips"]["edges"]) if n["video"] and n["videoOffsetSeconds"] is not None]
-    return group_classics(marks, minimum)
+    marks = {}
+    for period in ("LAST_MONTH", "ALL_TIME"):
+        user = gql('{user(login:"%s"){clips(first:100,criteria:{period:%s,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id}}}}}}' % (login, period))["user"]
+        for n in (e["node"] for e in user["clips"]["edges"]):
+            if n["video"] and n["videoOffsetSeconds"] is not None:
+                marks[n["slug"]] = {"id": "twitch_" + n["slug"], "titel": n["title"], "views": n["viewCount"],
+                                    "vod_sekunde": n["videoOffsetSeconds"], "vod_id": n["video"]["id"]}
+    return group_classics(list(marks.values()), minimum)
 
 
 def group_classics(marks, minimum):

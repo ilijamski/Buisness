@@ -12,10 +12,10 @@ Daher: jeder Clip 61 bis 72 Sekunden (mindestens eine Minute, aber nicht viel la
 Antworten auf Deutsch, Clips auf Englisch. Einstellungen: `clip-agent/config.json`.
 Arbeitsordner: `$W = <Scratchpad>/clips/<Datum>`, nichts davon ins Repo.
 
-Auftrag des Nutzers (25.12.2026): fuenf Clips am Tag, ohne Rueckfrage auf `iko.381` hochladen, nie mehrere gleichzeitig,
+Auftrag des Nutzers (26.12.2026): neun Clips am Tag, davon rund fuenf von IShowSpeed ("viel mehr Speed, viel oefter als fuenf Mal"), ohne Rueckfrage auf `iko.381` hochladen, nie mehrere gleichzeitig,
 zu guten Uhrzeiten. Quelle ist das neueste VOD jedes Streamers, laufende Streams kommen dazu.
 
-**Zwei Laeufe am Tag.** Mittagslauf: Schritte 0 bis 7, plant alle fuenf Zeiten von heute 18:30 bis morgen 03:30.
+**Zwei Laeufe am Tag.** Mittagslauf: Schritte 0 bis 7, plant alle neun Zeiten von heute 17:00 bis morgen 05:00.
 Live-Lauf (02:11, US-Abend): siehe unten, schneidet direkt aus laufenden Streams und belegt damit 03:30.
 Auf 03:30 plant der Mittagslauf deshalb nur einen Ersatz, und zwar einen Clip, der auch einen Tag spaeter noch passt.
 
@@ -47,15 +47,17 @@ Unter fuenf Beitraegen je Gruppe ist es ein Hinweis, kein Befund. Immer nur eine
 der letzten drei Tage und stellt alle Stellen in eine gemeinsame Rangliste. `clips` nennt, was Zuschauer dort schon geclippt haben:
 mehrere Clips an derselben Stelle sind der beste Beweis. Kick zeigt meist nur Chat-Spitzen, das ist dort normal.
 Frage-Runden (`yes`, `no`, `1`, `W`) sind oft nur Abstimmungen und selten ein Clip.
-Dann 8 bis 10 Kandidaten holen, hoechstens zwei gleichzeitig:
+Dann 12 bis 15 Kandidaten holen, hoechstens zwei gleichzeitig:
 `python3 prep.py --url <vod> --von … --bis … --dir $W/<name>` mit etwa 120 Sekunden um die Stelle. Der Chat reagiert 5 bis 15 Sekunden spaeter.
 Twitch-Clips sind hoechstens 60 Sekunden lang, deshalb immer ueber `vod_sekunde` aus dem VOD schneiden.
 Gibt es das VOD nicht mehr, die Clip-Adresse ohne `--von` nehmen.
 
 **Ohne frisches VOD** (`ARCHIV` in der Liste): Streamer, die gerade nicht auf Twitch oder Kick streamen, werden ueber ihre meistgesehenen
-Zuschauer-Clips des Monats gesucht. IShowSpeed streamt seine Reisen nur auf YouTube. YouTube verweigert den Download von hier
+Zuschauer-Clips (Monat und alle Zeiten, solange das VOD noch liegt) gesucht. IShowSpeed streamt seine Reisen nur auf YouTube. YouTube verweigert den Download von hier
 ("confirm you're not a bot"), das wird nicht umgangen. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
-im Markt: jeden Tag mindestens einen Speed-Clip pruefen. Vorher anhoeren, Twitch schaltet in alten VODs Musikstellen stumm.
+im Markt und der Schwerpunkt des Kanals (`schwerpunkt` in der Config): jeden Tag rund fuenf Speed-Clips, der erste Blick gilt einem neuen Twitch-Stream von ihm.
+Sind die Stellen mit Zuschauer-Clips verbraucht, sein ganzes Twitch-Archiv ueber die Chat-Spitzen durchsuchen (IRL vor Gaming).
+Wird es duenn, lieber drei starke Speed-Clips als fuenf schwache und es dem Nutzer sagen. Keine Stelle zweimal. Vorher anhoeren, Twitch schaltet in alten VODs Musikstellen stumm.
 
 **Live:** Laufende Twitch-Streams sind im VOD schon enthalten. Bei Kick `python3 live.py --kick <slug> --minuten 25 --dir $W/live` im
 Hintergrund, danach `prep.py` mit `live.ts` als `--url`. Nur wenn ein Streamer aus der Config gerade live ist und nicht im Casino.
@@ -78,7 +80,7 @@ Nicht nehmen, auch wenn es viele Aufrufe hat: Gluecksspiel und Promo-Codes, Nack
 Hass oder Spott wegen Herkunft, Religion, Koerper oder Behinderung, Drogen, Verletzte, Minderjaehrige, Waffen und Explosionen (auch als Scherz),
 Blossstellen von Privatpersonen, aus dem Zusammenhang Gerissenes, laengere Musikstuecke (werden stummgeschaltet).
 
-Hoechstens zwei Clips je Streamer und Tag. Ziel sind fuenf am Tag. Reichen die guten nicht, zuerst weitere Stellen und
+Hoechstens zwei Clips je Streamer und Tag, IShowSpeed rund fuenf. Ziel sind neun am Tag. Reichen die guten nicht, zuerst weitere Stellen und
 starke Clips der letzten Woche pruefen. Findet sich dann immer noch nichts ab 7 Punkten, weniger posten und es sagen.
 
 ### 5. Schneiden
@@ -110,8 +112,8 @@ es nach dem Hinweis auf das Risiko so beauftragt hat, bei gleicher Staerke aber 
 Die Regeln im `hinweis` des Streamers einhalten.
 1. Buffer `upload_asset` mit Dateiname und genauer Bytezahl (steht in der Ausgabe von `render.py`), dann die Datei per `curl -X PUT` hochladen.
 2. `create_post`: `customScheduled`, `automatic`, je Zeit aus `zeitplan_deutsche_zeit` genau ein Clip,
-   nie zwei mit weniger als zwei Stunden Abstand. Der staerkste bekommt 01:30 (19:30 New York), Aktuelles den fruehesten freien Platz.
-   Vorher mit `list_posts` (`scheduled`) nachsehen, welche Zeiten schon belegt sind. Zwei Clips desselben Streamers nicht hintereinander.
+   nie zwei mit weniger als einer Stunde Abstand. Der staerkste bekommt 01:30 (19:30 New York), Aktuelles den fruehesten freien Platz.
+   Vorher mit `list_posts` (`scheduled`) nachsehen, welche Zeiten schon belegt sind. Speed und andere moeglichst abwechseln, zwei Speed-Clips aus demselben Stream nicht direkt hintereinander.
    Bei bezahlten Kampagnen `isBrandedContent` auf wahr.
    Buffer fasst zehn geplante Beitraege je Kanal. Passt nichts mehr hinein, nichts loeschen, sondern melden.
 3. Sofort `python3 state.py add '{...}'` mit `quelle_id` (Clip-ID oder `vod_<vod_id>_<sekunde>`, ganze Sekunde aus `m.json`), sonst droht ein Doppelpost.

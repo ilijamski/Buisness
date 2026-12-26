@@ -8,18 +8,23 @@
     "name": "iko.381"
   },
   "autopost": true,
-  "clips_pro_tag": 5,
+  "clips_pro_tag": 9,
   "max_pro_streamer_und_tag": 2,
+  "schwerpunkt": {"IShowSpeed": 5},
   "dauer_sekunden": [
     61,
     72
   ],
   "zeitplan_deutsche_zeit": [
+    "17:00",
     "18:30",
+    "19:45",
     "21:00",
+    "22:15",
     "23:30",
     "01:30",
-    "03:30"
+    "03:30",
+    "05:00"
   ],
   "ziel": {
     "follower": 10000,
