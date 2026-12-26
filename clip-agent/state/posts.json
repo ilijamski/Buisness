@@ -94,7 +94,7 @@
   "buffer_id": "6b2f9c01b240e18b87e584db",
   "geplant": "2026-12-27T18:30:00+01:00",
   "zahlen": {},
-  "dauer": 18.8
+  "dauer": 15.4
  },
  {
   "quelle_id": "vod_2932319814_136526",
@@ -170,7 +170,7 @@
   "buffer_id": "6b2fe53a6a8dfd2bf748d34b",
   "geplant": "2026-12-27T21:00:00+01:00",
   "zahlen": {},
-  "dauer": 18.5
+  "dauer": 15.7
  },
  {
   "quelle_id": "vod_2947160541_250",
@@ -221,6 +221,19 @@
   "dauer": 21.7,
   "buffer_id": "6b302173b240e18b871953b1",
   "geplant": "2026-12-27T05:00:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_3864",
+  "streamer": "N3on",
+  "hook": "N3ON ASKED TIWA SAVAGE IF SHE EVER CHEATED",
+  "caption": "He just wanted to eat 😭 Too personal or fair question? #n3on #tiwasavage #kick #streamer #afrobeats",
+  "layout": "blur",
+  "thema": "stargast",
+  "quelle": "vod",
+  "dauer": 19.2,
+  "buffer_id": "6b3021f73b7750b7ea255762",
+  "geplant": "2026-12-27T22:15:00+01:00",
   "zahlen": {}
  }
 ]
