@@ -111,6 +111,29 @@ def moment(vod, t, score, near, r, h, chat):
             "clips": [{"titel": c["titel"], "views": c["views"], "ab": c["vod_sekunde"], "id": c["id"]} for c in near]}
 
 
+def classics(login, minimum=3000):
+    """Fuer Streamer ohne frisches VOD (IShowSpeed streamt meist auf YouTube): die meistgesehenen Zuschauer-Clips
+    des Monats, zusammengefasst je Stelle im alten Twitch-VOD."""
+    from scout import gql
+    user = gql('{user(login:"%s"){clips(first:60,criteria:{period:LAST_MONTH,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id}}}}}}' % login)["user"]
+    marks = [{"id": "twitch_" + n["slug"], "titel": n["title"], "views": n["viewCount"], "vod_sekunde": n["videoOffsetSeconds"], "vod_id": n["video"]["id"]}
+             for n in (e["node"] for e in user["clips"]["edges"]) if n["video"] and n["videoOffsetSeconds"] is not None]
+    return group_classics(marks, minimum)
+
+
+def group_classics(marks, minimum):
+    out, used = [], set()
+    for c in sorted(marks, key=lambda c: -c["views"]):
+        if c["id"] in used:
+            continue
+        near = [x for x in marks if x["vod_id"] == c["vod_id"] and abs(x["vod_sekunde"] - c["vod_sekunde"]) <= 60 and x["id"] not in used]
+        used |= {x["id"] for x in near}
+        if sum(x["views"] for x in near) >= minimum:
+            vod = {"id": c["vod_id"], "url": f"https://www.twitch.tv/videos/{c['vod_id']}", "live": False, "plattform": "twitch"}
+            out.append({**moment(vod, c["vod_sekunde"] + 20, 1.0, near, None, None, []), "archiv": True})
+    return out
+
+
 def already_used(m, posts):
     """Liegt die Stelle naeher als zwei Minuten an etwas schon Gepostetem oder enthaelt sie einen benutzten Clip?"""
     ids = {p["quelle_id"] for p in posts}
@@ -141,14 +164,24 @@ def main():
                     print(f"! {s['name']}: {str(e)[:160]}", file=sys.stderr)
         return found
 
+    ohne = [s for s in data["streamer"] if s["freigabe"] != "nein" and (not a.nur or s["name"] == a.nur) and not any(s is x for x, _ in jobs)]
+    logins = {s["name"]: s.get("twitch") for s in json.loads((Path(__file__).parent / "config.json").read_text())["streamer"]}
+    old = []
+    for s in ohne:
+        if logins.get(s["name"]):
+            try:
+                old += [{"streamer": s["name"], **m} for m in classics(logins[s["name"]])]
+            except Exception as e:
+                print(f"! {s['name']} (Archiv): {str(e)[:160]}", file=sys.stderr)
     posts = load()
     with ThreadPoolExecutor(2) as pool:
-        rows = sorted((m for part in pool.map(side, ("kick", "twitch")) for m in part if not already_used(m, posts)), key=lambda m: -m["wert"])
+        rows = sorted((m for part in [*pool.map(side, ("kick", "twitch")), old] for m in part if not already_used(m, posts)), key=lambda m: -m["wert"])
     Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     print("Durchsucht: " + ", ".join(f"{s['name']} ({v['dauer'] / 3600:.1f} h{', live' if v['live'] else ''})" for s, v in jobs))
+    print("Ohne frisches VOD, Archiv geprueft: " + (", ".join(s["name"] for s in ohne) or "keiner"))
     for m in rows[:30]:
         what = " | ".join(f"{c['titel'][:40]} ({c['views']})" for c in m["clips"][:2]) or "chat: " + " | ".join(m["chat"][:4])[:90]
-        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'LIVE ' if m['live'] else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
+        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'LIVE ' if m['live'] else 'ARCHIV ' if m.get('archiv') else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
 
 
 if __name__ == "__main__":

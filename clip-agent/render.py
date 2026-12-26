@@ -12,7 +12,9 @@ spec.json:
   "segments": [                              Reihenfolge = Reihenfolge im Clip
     {"von": 41.0, "bis": 44.5, "layout": "crop", "x": 0.5},
     {"von": 3.0,  "bis": 40.0, "layout": "blur", "zoom": 1.35, "label": "2 minutes earlier"},
-    {"von": 40.0, "bis": 60.0, "layout": "split", "oben": [0,0,0.3,0.4], "unten": [0.2,0,0.6,1]}
+    {"von": 40.0, "bis": 60.0, "layout": "split", "oben": [0,0,0.3,0.4], "unten": [0.2,0,0.6,1],
+     "facecam": true}                        oben ist nur ein Gesicht: Hook und Untertitel ruecken unter die Trennlinie
+                                             ("naht": nur der Hook, Untertitel bleiben auf der Trennlinie, wenn unten Text zu lesen ist)
   ],
   "ersetzen": {"clap": "Clav"},             Hoerfehler in den Untertiteln
   "ohne_untertitel": [[59.0, 70.0]]          Stellen der Quelle, deren Text nicht stimmt
@@ -122,9 +124,16 @@ def seam(segments, t):
     """Im Split-Layout sitzt der Untertitel auf der Trennlinie statt auf dem unteren Gesicht."""
     for s in segments:
         if t < s["bis"] - s["von"]:
-            return int(H - float(s.get("hoehe_oben", 0.4)) * H - 50) if s.get("layout") == "split" else 0
+            return int(H - float(s.get("hoehe_oben", 0.4)) * H - 50) if s.get("layout") == "split" and s.get("facecam") is not True else 0
         t -= s["bis"] - s["von"]
     return 0
+
+
+def hook_top(segments):
+    """Facecam oben: der Hook gehoert unter das Gesicht, nicht darueber. 0 heisst Standardhoehe."""
+    cams = [s for s in segments if s.get("layout") == "split" and s.get("facecam")]
+    gap = 95 if any(s["facecam"] == "naht" for s in cams) else 45
+    return int(max(float(s.get("hoehe_oben", 0.4)) for s in cams) * H + gap) if cams else 0
 
 
 def subtitles(spec, words, total):
@@ -140,13 +149,13 @@ def subtitles(spec, words, total):
         line = " ".join((r"{\c&H00E5FF&}" + clean(mask(x["w"])).upper() + r"{\c&HFFFFFF&}") if k == i else clean(mask(x["w"])).upper() for k, x in enumerate(g))
         add(2, w["s"], end, "Cap", line, seam(spec["segments"], w["s"]))
     if spec.get("hook"):
-        add(3, 0, min(float(spec.get("hook_sekunden", total)), total), "Hook", clean(spec["hook"]))
+        add(3, 0, min(float(spec.get("hook_sekunden", total)), total), "Hook", clean(spec["hook"]), hook_top(spec["segments"]))
     if spec.get("credit"):
         add(1, 0, total, "Credit", clean(spec["credit"]))
     t = 0.0
     for s in spec["segments"]:
         if s.get("label"):
-            add(3, t, min(t + 2.2, total), "Label", clean(s["label"]))
+            add(3, t, min(t + 2.2, total), "Label", clean(s["label"]), hook_top(spec["segments"]) and hook_top(spec["segments"]) + 200)
         t += s["bis"] - s["von"]
     # Raender halten Abstand zu den TikTok-Knoepfen rechts und der Beschreibung unten.
     style = lambda n, size, color, border, bs, al, ml, mr, mv, back="&H00000000": \

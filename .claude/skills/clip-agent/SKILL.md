@@ -16,7 +16,8 @@ Auftrag des Nutzers (25.12.2026): fuenf Clips am Tag, ohne Rueckfrage auf `iko.3
 zu guten Uhrzeiten. Quelle ist das neueste VOD jedes Streamers, laufende Streams kommen dazu.
 
 **Zwei Laeufe am Tag.** Mittagslauf: Schritte 0 bis 7, plant alle fuenf Zeiten von heute 18:30 bis morgen 03:30.
-Abendlauf (22:40): siehe unten, tauscht hoechstens die beiden spaeten Plaetze gegen etwas Frischeres.
+Live-Lauf (02:11, US-Abend): siehe unten, schneidet direkt aus laufenden Streams und belegt damit 03:30.
+Auf 03:30 plant der Mittagslauf deshalb nur einen Ersatz, und zwar einen Clip, der auch einen Tag spaeter noch passt.
 
 ## Tageslauf
 
@@ -27,7 +28,8 @@ Lies `config.json`, `state/lektionen.md` und `python3 state.py bericht`.
 ### 1. Gestern auswerten
 Buffer `list_posts` mit `includeMetrics` fuer den Kanal aus der Config. Je Beitrag aelter als 24 Stunden
 `python3 state.py zahlen '{...}'`. Follower stehen nicht in Buffer: aus dem oeffentlichen TikTok-Profil lesen
-oder weglassen, nie schaetzen. Eine Lektion in `state/lektionen.md` festhalten, wenn die Zahlen etwas zeigen.
+oder weglassen, nie schaetzen. Buffer hinkt bis zu 24 Stunden nach. Die echten Aufrufe zeigt
+`yt-dlp --flat-playlist -J https://www.tiktok.com/@iko.381`. Fehlt dort ein gesendeter Beitrag, ist er nicht oeffentlich sichtbar. Eine Lektion in `state/lektionen.md` festhalten, wenn die Zahlen etwas zeigen.
 Unter fuenf Beitraegen je Gruppe ist es ein Hinweis, kein Befund. Immer nur eine Sache auf einmal aendern.
 
 ### 2. Markt lesen
@@ -50,6 +52,11 @@ Dann 8 bis 10 Kandidaten holen, hoechstens zwei gleichzeitig:
 Twitch-Clips sind hoechstens 60 Sekunden lang, deshalb immer ueber `vod_sekunde` aus dem VOD schneiden.
 Gibt es das VOD nicht mehr, die Clip-Adresse ohne `--von` nehmen.
 
+**Ohne frisches VOD** (`ARCHIV` in der Liste): Streamer, die gerade nicht auf Twitch oder Kick streamen, werden ueber ihre meistgesehenen
+Zuschauer-Clips des Monats gesucht. IShowSpeed streamt seine Reisen nur auf YouTube. YouTube verweigert den Download von hier
+("confirm you're not a bot"), das wird nicht umgangen. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
+im Markt: jeden Tag mindestens einen Speed-Clip pruefen. Vorher anhoeren, Twitch schaltet in alten VODs Musikstellen stumm.
+
 **Live:** Laufende Twitch-Streams sind im VOD schon enthalten. Bei Kick `python3 live.py --kick <slug> --minuten 25 --dir $W/live` im
 Hintergrund, danach `prep.py` mit `live.ts` als `--url`. Nur wenn ein Streamer aus der Config gerade live ist und nicht im Casino.
 
@@ -68,7 +75,7 @@ Transkript lesen und `sheet.jpg` ansehen. Punkte von 0 bis 2 je Frage, unter 7 v
 Standbildern (`ffmpeg … fps=2,tile=…`) nachsehen, bevor ein Hook es behauptet.
 
 Nicht nehmen, auch wenn es viele Aufrufe hat: Gluecksspiel und Promo-Codes, Nacktheit oder Sexualisiertes,
-Hass oder Spott wegen Herkunft, Religion, Koerper oder Behinderung, Drogen, Verletzte, Minderjaehrige,
+Hass oder Spott wegen Herkunft, Religion, Koerper oder Behinderung, Drogen, Verletzte, Minderjaehrige, Waffen und Explosionen (auch als Scherz),
 Blossstellen von Privatpersonen, aus dem Zusammenhang Gerissenes, laengere Musikstuecke (werden stummgeschaltet).
 
 Hoechstens zwei Clips je Streamer und Tag. Ziel sind fuenf am Tag. Reichen die guten nicht, zuerst weitere Stellen und
@@ -85,7 +92,8 @@ Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden.
 - **Keine Sprecherstimme.** Der Nutzer will nur den Stream mit Originalton und Text (25.12.2026).
 - `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.
-  Verdeckt er ein Gesicht (etwa bei `split`), mit `hook_sekunden` auf rund 5 Sekunden begrenzen.
+  Liegt oben im `split` eine Facecam, `"facecam": true` setzen: Hook und Untertitel ruecken unter das Gesicht. Soll unten Text lesbar
+  bleiben, `"facecam": "naht"`. Verdeckt der Hook sonst ein Gesicht, mit `hook_sekunden` auf rund 5 Sekunden begrenzen.
 - `credit` immer setzen, etwa `N3on on Kick`.
 - Fehlt im Transkript etwas, das man hoert (Telefon, Schreien, Rauschen): Stelle ohne VAD und mit `dynaudnorm` neu transkribieren,
   Woerter in `words_fix.json` ergaenzen. Nur was zwei Durchlaeufe gleich verstehen.
@@ -116,12 +124,16 @@ Nur `clip-agent/state/` und noetige Config-Aenderungen committen und auf den Arb
 Dann eine kurze Nachricht: was geplant oder geliefert ist, warum genau diese Clips, Zahlen von gestern,
 Stand zum Ziel, was sich deshalb aendert. Keine Versprechen ueber Viralitaet.
 
-## Abendlauf (22:40)
-Kurz halten. `scout.py` und `moments.py` neu laufen lassen, bei Kick-Streamern der Config, die live sind, 25 Minuten mitschneiden.
-Findet sich ein Moment, der klar staerker ist als der Clip auf 01:30 oder 03:30: schneiden, den alten Beitrag mit `edit_post`
-auf den fruehesten freien Platz am naechsten Tag schieben (nicht loeschen) und den neuen an seine Stelle setzen.
-Sonst nichts aendern. Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging.
-Auch pruefen, ob heute Beitraege mit Status `error` dabei sind.
+## Live-Lauf (02:11)
+Wunsch des Nutzers (26.12.2026): direkt aus den Streams clippen. Um 02:11 ist es in New York 20:11, dann laufen die meisten Streams.
+Bis 03:20 muss der Clip geplant sein, sonst bleibt der Ersatz stehen.
+1. `scout.py`, dann `moments.py`. Laufende Twitch-Streams stehen mit `LIVE` in der Liste, ihr VOD waechst mit.
+   Bei Kick gleichzeitig `live.py --kick <slug> --minuten 20` fuer den groessten Streamer der Config, der live und nicht im Casino ist.
+   `live.py` macht vorher eine Hoerprobe und bricht bei Musik oder Stille ab. Dann den naechsten nehmen.
+2. Bei Gleichstand gewinnt der Live-Moment. Er muss trotzdem die 7 Punkte aus Schritt 4 schaffen.
+3. Schneiden, den Ersatz mit `edit_post` auf den naechsten freien Platz am folgenden Tag schieben (nicht loeschen), den Live-Clip auf 03:30 setzen.
+   In `state.py add` als `quelle` `live` eintragen, damit sich Live und VOD vergleichen lassen.
+Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging. Auch auf Beitraege mit Status `error` pruefen.
 
 ## Kommentare
 **Wartet auf Zugang (25.12.2026):** Der Nutzer will, dass Kommentare beantwortet werden, sobald es ohne sein Zutun geht. Im Mittagslauf

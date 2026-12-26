@@ -55,6 +55,27 @@ class Moments(unittest.TestCase):
         self.assertEqual([moments.already_used(x, posts) for x in (m("77", 8190), m("77", 9000), m("78", 8190), m("78", 5, ["twitch_abc"]))], [True, False, False, True])
 
 
+class LiveTalk(unittest.TestCase):
+    def test_music_is_rejected_and_talk_accepted(self):
+        import live
+        self.assertFalse(live.talk(6, 25))
+        self.assertTrue(live.talk(55, 25))
+
+
+class Facecam(unittest.TestCase):
+    def test_hook_stays_off_the_face(self):
+        cam = [{"von": 0, "bis": 9, "layout": "split", "hoehe_oben": 0.35, "facecam": True}]
+        self.assertGreater(render.hook_top(cam), 0.35 * render.H)
+        self.assertEqual(render.hook_top([{"von": 0, "bis": 9, "layout": "crop"}]), 0)
+
+
+class Classics(unittest.TestCase):
+    def test_groups_clips_of_one_spot_and_drops_weak_ones(self):
+        c = lambda i, v, t, n: {"id": i, "titel": i, "views": n, "vod_sekunde": t, "vod_id": v}
+        got = moments.group_classics([c("a", "1", 100, 4000), c("b", "1", 130, 900), c("c", "2", 110, 5000), c("d", "1", 900, 50)], 3000)
+        self.assertEqual([(m["vod_id"], m["sekunde"], len(m["clips"])) for m in got], [("2", 130, 1), ("1", 120, 2)])
+
+
 class Comments(unittest.TestCase):
     def test_only_harmless_replies_pass(self):
         import comments
