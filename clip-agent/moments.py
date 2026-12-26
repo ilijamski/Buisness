@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from state import load
+from state import load, weights
 
 HYPE = re.compile(r"\b(l+m+f*a+o+|lol+|o+m+g+|wtf|no+ way|na+h+|clip|holy|crazy|bro+|yo+|what+|w+|l+)\b|kekw|omegalul|sadge|pog|emojidead|💀|😭|😂|🔥|\?{2,}", re.I)
 CAP = 25  # die Schnittstelle liefert hoechstens 25 Nachrichten je Abfrage
@@ -131,6 +131,12 @@ def event_bonus(m, title, events):
     return {**m, "event": hit, "wert": round(m["wert"] + events["bonus"], 1)} if hit else {**m, "event": None}
 
 
+def learned(m, own):
+    """Eigene Zahlen zaehlen mit: wer auf unserem Kanal besser laeuft, rutscht nach oben, hoechstens rund 3,5 Punkte."""
+    factor = own.get(m["streamer"], {}).get("gewicht", 1.0)
+    return {**m, "wert": round(m["wert"] + 4 * math.log2(factor), 1)}
+
+
 def classics(login, minimum=1000, periods=("LAST_MONTH", "ALL_TIME")):
     """Fuer Streamer ohne frisches VOD (IShowSpeed streamt meist auf YouTube): die meistgesehenen Zuschauer-Clips
     des Monats und aller Zeiten, zusammengefasst je Stelle im alten Twitch-VOD. Clips geloeschter VODs fallen weg."""
@@ -207,8 +213,10 @@ def main():
             except Exception as e:
                 print(f"! {s['name']} (Monat): {str(e)[:160]}", file=sys.stderr)
     posts = load()
+    own = weights(posts, now).get("streamer", {})
     with ThreadPoolExecutor(2) as pool:
         rows = sorted((m for part in [*pool.map(side, ("kick", "twitch")), old] for m in part if not already_used(m, posts)), key=lambda m: -m["wert"])
+    rows = sorted((learned(m, own) for m in rows), key=lambda m: -m["wert"])
     Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     print("Durchsucht: " + ", ".join(f"{s['name']} ({v['dauer'] / 3600:.1f} h{', live' if v['live'] else ''})" for s, v in jobs))
     print("Ohne frisches VOD, Archiv geprueft: " + (", ".join(s["name"] for s in ohne) or "keiner"))

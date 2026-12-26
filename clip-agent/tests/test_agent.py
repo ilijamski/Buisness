@@ -156,6 +156,19 @@ class State(unittest.TestCase):
         with self.assertRaises(SystemExit):
             state.add(posts, self.P)
 
+    def test_abgleich_findet_beitrag_und_meldet_fehlende(self):
+        a, b = {**self.P, "caption": "He really asked Biggie \U0001f62d Who wins? #x", "zahlen": {}}, {**self.P, "caption": "Something else entirely", "zahlen": {}}
+        fehlt = state.match([a, b], [{"title": "He really asked Biggie \U0001f62d Who wins? #x ...", "view_count": 9}], NOW)
+        self.assertEqual((a["zahlen"]["aufrufe"], fehlt), (9, [b]))
+
+    def test_gewichte_lernen_vorsichtig(self):
+        alt = (NOW - timedelta(days=2)).isoformat()
+        post = lambda s, v: {"streamer": s, "geplant": alt, "zahlen": {"aufrufe": v}}
+        w = state.weights([post("A", 300)] * 5 + [post("B", 30000)] + [post("C", 3)] * 4, NOW)["streamer"]
+        self.assertEqual((w["A"]["gewicht"], w["B"]["gewicht"], w["C"]["gewicht"]), (1.0, 1.8, 0.6))
+        self.assertGreater(moments.learned({"streamer": "B", "wert": 5}, w)["wert"], 5)
+        self.assertEqual(moments.learned({"streamer": "neu", "wert": 5}, w)["wert"], 5)
+
     def test_report_ignores_posts_under_a_day(self):
         posts = state.numbers(state.add([], self.P), {"buffer_id": "b", "aufrufe": 500})
         goal = {"follower": 10000, "aufrufe_30_tage": 100000}

@@ -33,3 +33,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-26 Nacht: Noch ungenutzte Event-Quelle: Streamer Awards vom 12.11., Twitch-VOD 2926669289 (Verleihung etwa Sekunde 45000 bis 63000).
   Laut Presse: Speed gewinnt Streamer of the Year und redet auf Indonesisch, ein DDG-Fan stuermt die Buehne. Twitch loescht das VOD wohl um den 11.01.
 - 2026-12-26 Nacht: Zuschauer-Clips koennen reine Filmszenen sein (Kai schaut Wolverine). Immer das Bild ansehen, solche Stellen nie nehmen.
+- 2026-12-26 Nacht: Nutzer ueberlaesst alle Entscheidungen. Neu: `state.py abgleich` traegt die echten TikTok-Zahlen selbst ein, `state.py gewichte` leitet
+  daraus ab, was mehr oder weniger Plaetze bekommt. Erst zwei Beitraege sind aelter als 24 Stunden, die Gewichte sagen also noch nichts.
+  Am 02.01. pruefen: haben die hoch gewichteten Gruppen auch in der Folgewoche mehr Aufrufe? Wenn nicht, war es Zufall und die Daempfung muss staerker werden.

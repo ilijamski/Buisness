@@ -9,7 +9,14 @@
   "quelle": "vod",
   "buffer_id": "6b2ea37b9150bd720a5388ac",
   "geplant": "2026-12-25T18:45:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 287,
+   "likes": 1,
+   "kommentare": 0,
+   "geteilt": 1,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_01a2a352-1fb0-73db-9500-784528ab7a3b_1975",
@@ -21,7 +28,14 @@
   "quelle": "vod",
   "buffer_id": "6b2ea3813b7750b7eaa24427",
   "geplant": "2026-12-25T23:30:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 276,
+   "likes": 3,
+   "kommentare": 0,
+   "geteilt": 1,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "twitch_HeartlessGiantCrabTooSpicy-v6vJtM4hXAndCHDG",
@@ -33,7 +47,14 @@
   "quelle": "clip",
   "buffer_id": "6b2ea37e73b72b98a4c180ad",
   "geplant": "2026-12-26T03:30:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 310,
+   "likes": 9,
+   "kommentare": 0,
+   "geteilt": 3,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_2967878539_8163",
@@ -57,7 +78,14 @@
   "quelle": "vod",
   "buffer_id": "6b2ea9f29150bd720a55a8e0",
   "geplant": "2026-12-25T21:00:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 284,
+   "likes": 6,
+   "kommentare": 0,
+   "geteilt": 1,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_2932319814_5911",
@@ -69,7 +97,14 @@
   "quelle": "vod",
   "buffer_id": "6b2f98e12b0a871074366d97",
   "geplant": "2026-12-26T18:30:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 229,
+   "likes": 12,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_2963322763_10526",
@@ -132,7 +167,14 @@
   "quelle": "vod",
   "buffer_id": "6b2fe4ee08ffecf39e864399",
   "geplant": "2026-12-26T17:10:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 273,
+   "likes": 16,
+   "kommentare": 0,
+   "geteilt": 1,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_2916135200_1054",
@@ -144,7 +186,14 @@
   "quelle": "vod",
   "buffer_id": "6b2fe3636a8dfd2bf747bf4b",
   "geplant": "2026-12-26T19:45:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 151,
+   "likes": 5,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-26T20:43+00:00"
+  }
  },
  {
   "quelle_id": "vod_2916135200_784",

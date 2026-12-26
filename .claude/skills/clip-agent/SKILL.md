@@ -25,6 +25,20 @@ Arbeitsordner: `$W = <Scratchpad>/clips/<Datum>`, nichts davon ins Repo.
 Auftrag des Nutzers (26.12.2026): neun Clips am Tag, davon rund fuenf von IShowSpeed ("viel mehr Speed, viel oefter als fuenf Mal"), ohne Rueckfrage auf `iko.381` hochladen, nie mehrere gleichzeitig,
 zu guten Uhrzeiten. Quelle ist das neueste VOD jedes Streamers, laufende Streams kommen dazu.
 
+**Volle Entscheidungsfreiheit** (Nutzer, 26.12.2026, spaet: "Ab jetzt lass ich dich alleine frei entscheiden ueber alles"; Ziel: der groesste Clip-Kanal).
+Streamer, Clip-Arten, Laenge, Anzahl, Uhrzeiten und Texte taeglich selbst nach den Zahlen aendern, ohne zu fragen. Seine frueheren Wuensche
+(viel Speed, grosse Namen, Events, 15 bis 20 Sekunden, Rand oben und unten, keine eigene Musik, keine Stimme) sind der Ausgangspunkt:
+davon nur abweichen, wenn mindestens fuenf Beitraege je Gruppe es belegen, und es ihm dann in einem Satz sagen.
+"Koste es, was es wolle" meint Einsatz. Die Grenzen am Ende dieser Datei gelten weiter: kein Geld, keine gekauften Zahlen, keine Regelbrueche, nur dieser Kanal.
+
+So werden die neun Plaetze verteilt:
+- Sechs an das, was laeuft: Streamer und Themen mit dem hoechsten Gewicht aus `state.py gewichte`. Speed bekommt fuenf mal sein Gewicht,
+  gerundet, mindestens zwei, hoechstens sechs Plaetze. Andere mit Gewicht ab 1.3 und fuenf Beitraegen duerfen drei statt zwei Plaetze bekommen.
+- Zwei an Events oder das groesste Streamer-Thema des Tages.
+- Einer ist ein Versuch: neuer Streamer aus der Spitzengruppe, neue Clip-Art oder neuer Hook-Stil. Als `versuch` in `state.py add` benennen.
+- Gewicht 0.6 bei mindestens fuenf Beitraegen: zwei Wochen Pause, danach ein neuer Versuch.
+- Geht ein Clip durch (mehr als das Zehnfache des Schnitts): am selben Tag einen zweiten Moment aus demselben Stream oder Thema nachlegen, nie dieselbe Szene.
+
 **Zwei Laeufe am Tag.** Mittagslauf: Schritte 0 bis 7, plant alle neun Zeiten von heute 17:00 bis morgen 05:00.
 Live-Lauf (02:11, US-Abend): siehe unten, schneidet direkt aus laufenden Streams und belegt damit 03:30.
 Auf 03:30 plant der Mittagslauf deshalb nur einen Ersatz, und zwar einen Clip, der auch einen Tag spaeter noch passt.
@@ -36,7 +50,8 @@ Auf 03:30 plant der Mittagslauf deshalb nur einen Ersatz, und zwar einen Clip, d
 Lies `config.json`, `state/lektionen.md` und `python3 state.py bericht`.
 
 ### 1. Gestern auswerten
-Buffer `list_posts` mit `includeMetrics` fuer den Kanal aus der Config. Je Beitrag aelter als 24 Stunden
+Zuerst `python3 state.py abgleich` (echte Zahlen vom TikTok-Profil, meldet fehlende Beitraege), dann `python3 state.py gewichte`.
+`moments.py` rechnet die Streamer-Gewichte schon in die Rangliste ein. Nur wenn das Profil nicht lesbar ist: Buffer `list_posts` mit `includeMetrics` fuer den Kanal aus der Config. Je Beitrag aelter als 24 Stunden
 `python3 state.py zahlen '{...}'`. Follower stehen nicht in Buffer: aus dem oeffentlichen TikTok-Profil lesen
 oder weglassen, nie schaetzen. Buffer hinkt bis zu 24 Stunden nach. Die echten Aufrufe zeigt
 `yt-dlp --flat-playlist -J https://www.tiktok.com/@iko.381`. Fehlt dort ein gesendeter Beitrag, ist er nicht oeffentlich sichtbar. Eine Lektion in `state/lektionen.md` festhalten, wenn die Zahlen etwas zeigen.
