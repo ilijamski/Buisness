@@ -45,24 +45,18 @@
     {"name": "Adin Ross", "kick": "adinross", "tiktok": "adinross", "suche": "adin ross", "freigabe": "offen"},
     {"name": "DeenTheGreat", "kick": "deenthegreat", "tiktok": "deenthegreat", "suche": "deenthegreat", "freigabe": "offen"},
     {"name": "Kai Cenat", "twitch": "kaicenat", "tiktok": "kaicenat", "suche": "kai cenat", "youtube_suche": "kai cenat stream", "freigabe": "offen"},
-    {"name": "Jasontheween", "twitch": "jasontheween", "tiktok": "jasontheween", "suche": "jasontheween", "youtube_suche": "jasontheween", "freigabe": "offen"},
     {"name": "StableRonaldo", "twitch": "stableronaldo", "suche": "stable ronaldo", "freigabe": "offen"},
     {"name": "CaseOh", "twitch": "caseoh_", "tiktok": "caseoh_", "suche": "caseoh", "freigabe": "offen"},
     {"name": "xQc", "kick": "xqc", "twitch": "xqc", "suche": "xqc", "freigabe": "offen"},
-    {"name": "Konvy", "kick": "konvy", "suche": "konvy", "freigabe": "offen"},
-    {"name": "Cuffem", "kick": "cuffem", "suche": "cuffem", "freigabe": "offen"},
     {"name": "IShowSpeed", "twitch": "ishowspeed", "tiktok": "ishowspeed", "suche": "ishowspeed", "freigabe": "offen", "hinweis": "Streamt vor allem auf YouTube, auf Twitch liegt nicht alles."},
-    {"name": "PlaqueBoyMax", "twitch": "plaqueboymax", "suche": "plaqueboymax", "freigabe": "offen", "hinweis": "Viel Musik: Stellen mit laufenden Songs auslassen."},
     {"name": "Jynxzi", "twitch": "jynxzi", "suche": "jynxzi", "freigabe": "offen"},
-    {"name": "Fanum", "twitch": "fanum", "suche": "fanum amp", "freigabe": "offen"},
-    {"name": "Clix", "twitch": "clix", "suche": "clix fortnite", "freigabe": "offen"},
-    {"name": "Agent00", "twitch": "agent00", "suche": "agent00", "freigabe": "offen"},
-    {"name": "Cinna", "twitch": "cinna", "suche": "cinna streamer", "freigabe": "offen"},
-    {"name": "YourRAGE", "twitch": "yourragegaming", "suche": "yourrage", "freigabe": "offen"},
-    {"name": "Silky", "twitch": "silky", "suche": "silky faze", "freigabe": "offen"},
-    {"name": "DDG", "twitch": "ddg", "suche": "ddg stream", "freigabe": "offen", "hinweis": "Viel Musik: Stellen mit laufenden Songs auslassen."},
-    {"name": "Marlon", "twitch": "marlon", "suche": "marlon", "youtube_suche": "marlon streamer clip", "freigabe": "offen"}
+    {"name": "TheBurntPeanut", "twitch": "theburntpeanut", "suche": "theburntpeanut", "freigabe": "offen", "hinweis": "Laut Streams Charts 2026 meistgeschaut in den USA und Kanada. Viel derber Humor: nichts mit Beleidigungen gegen Gruppen."}
   ],
+  "events": {
+    "bonus": 3,
+    "worte": ["awards", "boxing", "brand risk", "fight night", "red carpet", "streamer university", "mafiathon", "marathon", "party", "premiere", "world cup", "secret santa", "avengers", "marvel", "robert downey", "feat.", "special guest", "announcement"],
+    "archiv_ab_aufrufen": 20000
+  },
   "trend_suchen": [
     "streamer clips",
     "twitch clips",

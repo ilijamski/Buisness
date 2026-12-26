@@ -206,19 +206,6 @@
   "thema": "stargast",
   "quelle": "vod",
   "dauer": 18.7,
-  "buffer_id": "6b301f642b0a8710746b4ac3",
-  "geplant": "2026-12-27T01:30:00+01:00",
-  "zahlen": {}
- },
- {
-  "quelle_id": "vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_1177",
-  "streamer": "N3on",
-  "hook": "N3ON DIDN'T KNOW WHO BABYFACE IS",
-  "caption": "Tiwa Savage's face when he said it 😭 Do you know Babyface? #n3on #tiwasavage #babyface #kick #streamer",
-  "layout": "blur",
-  "thema": "stargast",
-  "quelle": "vod",
-  "dauer": 21.7,
   "buffer_id": "6b302173b240e18b871953b1",
   "geplant": "2026-12-27T05:00:00+01:00",
   "zahlen": {}
@@ -234,6 +221,19 @@
   "dauer": 19.2,
   "buffer_id": "6b3021f73b7750b7ea255762",
   "geplant": "2026-12-27T22:15:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "vod_2956741889_9850",
+  "streamer": "Kai Cenat",
+  "hook": "ROBERT DOWNEY JR. ACCIDENTALLY ENDED KAI CENAT'S STREAM",
+  "caption": "He really turned it off with almost half a million people watching 😭 #kaicenat #robertdowneyjr #marvel #twitch #streamer",
+  "layout": "blur",
+  "thema": "event",
+  "quelle": "vod",
+  "dauer": 17.4,
+  "buffer_id": "6b301f642b0a8710746b4ac3",
+  "geplant": "2026-12-27T01:30:00+01:00",
   "zahlen": {}
  }
 ]

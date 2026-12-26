@@ -48,8 +48,7 @@ Unter fuenf Beitraegen je Gruppe ist es ein Hinweis, kein Befund. Immer nur eine
 - Eine Websuche (`standard`) nach dem groessten Streamer-Thema der letzten 24 Stunden. Passt ein Moment aus den VODs dazu
   (Beispiel 25.12.: KSI gegen Jake Paul, StableRonaldo hatte Deji am Telefon), hat er Vorrang und kommt frueh am Tag.
 - Wer steigt gegenueber gestern (`trend`)? Welche Themen und Hooks stehen in `tiktok_top` und `youtube_top` oben?
-- `entdeckungen`: Wer dort an drei Tagen auffaellt, englisch streamt und sich clippen laesst, kommt in die Config.
-  Wer zwei Wochen unter Wert 30 liegt, fliegt raus. Aenderungen im Tagesbericht nennen.
+- `entdeckungen`: nur als Hinweis auf Trends und Gaeste. In die Config kommt nur, wer die Regel "Nur die ganz Grossen" erfuellt. Aenderungen im Tagesbericht nennen.
 - `fehler` lesen. Faellt eine Quelle zwei Tage aus, reparieren oder melden.
 
 ### 3. Momente finden
@@ -93,8 +92,14 @@ Standbildern (`ffmpeg … fps=2,tile=…`) nachsehen, bevor ein Hook es behaupte
   Alltag, Ranglisten und reines Gameplay nur, wenn die Reaktion wirklich ausserordentlich ist.
 - Aktualitaet: zuerst was juenger als 24 Stunden ist, dann 48. Aelter nur bei IShowSpeed oder nachgewiesen viralen Stellen. Steht als `vor … h` in der Liste.
 - Szenen mit Frauen (Dates, Flirt, Abfuhr, Drama im Haus) sind gewollt, wenn alle erkennbar erwachsen sind und selbst vor der Kamera mitmachen,
-  auch wenn jemand OnlyFans macht. Der Clip zeigt das Gespraech oder den Streit, nicht den Koerper. Kein Begrapschen, keine Nacktheit, keine Werbung fuer
-  Erwachsenenseiten, niemanden als OnlyFans-Model bezeichnen, der es nicht selbst im Clip sagt. TikTok sperrt solche Clips, das kostet mehr als es bringt.
+  gern auch mit bekannten OnlyFans-Creatorinnen als Gast (Nutzer, 26.12.: gewollt, aber ohne Werbung dafuer). Der Clip zeigt das Gespraech oder den Streit, nicht den Koerper. Kein Begrapschen, keine Nacktheit, keine Werbung fuer
+  Erwachsenenseiten, niemanden als OnlyFans-Model bezeichnen, der es nicht selbst oeffentlich sagt. TikTok sperrt solche Clips, das kostet mehr als es bringt.
+- **Nur die ganz Grossen** (Wunsch des Nutzers, 26.12.2026): international bekannte Streamer, etwa Top 5 je Plattform, dazu die vom Nutzer genannten
+  (N3on, Clavicular, Lacy, Togi). Kleinere kommen nur als Gast im Stream eines Grossen vor. Die Liste in der Config ist abschliessend;
+  Neue nur, wenn sie in den Jahres- oder Monatslisten von Streams Charts (englischsprachig) unter den ersten zehn stehen.
+- **Event-Clips bevorzugen**: Award-Shows, Boxabende (Brand Risk, Stream Fighters), Premieren, Partys, Marathons, Reisen, Auftritte mit Hollywood-,
+  Musik- oder Sportstars. `EVENT` in der Liste, Woerter unter `events` in der Config. Jeden Tag mindestens zwei Event- oder Stargast-Clips, wenn es starke gibt.
+  Auch bis zu einem Monat alte Stellen zaehlen, wenn Zuschauer-Clips dort ueber 20.000 Aufrufe haben. Nie Film- oder Kampfuebertragungen selbst zeigen, nur die Streamer dabei.
 - VODs mit Stargast im Titel (Musiker, Sportler, andere grosse Streamer) immer zuerst durchsehen.
 - Kontrovers heisst: zugespitzter, wahrer Hook. Keine erfundenen Vorwuerfe, kein Satz aus dem Zusammenhang.
 
@@ -117,7 +122,7 @@ Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - **Layout, Vorgabe des Nutzers (26.12.2026), nur diese zwei:** `blur` mit `zoom` 1.5 bis 1.75 (Rand oben und unten, Hook im oberen Rand) fuer alles
   ohne Spiel, oder `split` mit `facecam` (Streamer oben, Spiel oder angeschautes Video unten). `crop` ist bildfuellend und wird von `render.py` abgelehnt.
   Als Spiel unten nur nehmen, was im selben Stream laeuft, kein fremdes Gameplay-Video druntersetzen.
-- Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden.
+- Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden (bei `blur` mit `x`, `zoom` und `oben_weg` 0 bis 0.4).
 - **Keine Sprecherstimme.** Der Nutzer will nur den Stream mit Originalton und Text (25.12.2026).
 - `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.
   Liegt oben im `split` eine Facecam, `"facecam": true` setzen: Hook und Untertitel ruecken unter das Gesicht. Soll unten Text lesbar

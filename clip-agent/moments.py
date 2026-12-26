@@ -124,12 +124,19 @@ def moment(vod, t, score, near, r, h, chat):
             "clips": [{"titel": c["titel"], "views": c["views"], "ab": c["vod_sekunde"], "id": c["id"]} for c in near]}
 
 
-def classics(login, minimum=1000):
+def event_bonus(m, title, events):
+    """Events und Stargaeste zuerst: Zuschlag, wenn VOD- oder Clip-Titel ein Event-Wort enthaelt."""
+    text = " ".join([title or "", *(c["titel"] or "" for c in m["clips"])]).lower()
+    hit = next((w for w in events.get("worte", []) if w in text), None)
+    return {**m, "event": hit, "wert": round(m["wert"] + events["bonus"], 1)} if hit else {**m, "event": None}
+
+
+def classics(login, minimum=1000, periods=("LAST_MONTH", "ALL_TIME")):
     """Fuer Streamer ohne frisches VOD (IShowSpeed streamt meist auf YouTube): die meistgesehenen Zuschauer-Clips
     des Monats und aller Zeiten, zusammengefasst je Stelle im alten Twitch-VOD. Clips geloeschter VODs fallen weg."""
     from scout import gql
     marks = {}
-    for period in ("LAST_MONTH", "ALL_TIME"):
+    for period in periods:
         user = gql('{user(login:"%s"){clips(first:100,criteria:{period:%s,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id}}}}}}' % (login, period))["user"]
         for n in (e["node"] for e in user["clips"]["edges"]):
             if n["video"] and n["videoOffsetSeconds"] is not None:
@@ -166,7 +173,8 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     data = json.loads(Path(a.scout).read_text())
-    blocked = json.loads((Path(__file__).parent / "config.json").read_text())["gesperrte_kategorien"]
+    cfg = json.loads((Path(__file__).parent / "config.json").read_text())
+    blocked, events = cfg["gesperrte_kategorien"], cfg["events"]
     now = datetime.now(timezone.utc)
     jobs = [(s, v) for s in data["streamer"] if s["freigabe"] != "nein" and (not a.nur or s["name"] == a.nur) and (v := newest(s, blocked, now))]
 
@@ -176,20 +184,28 @@ def main():
         for s, v in jobs:
             if v["plattform"] == platform:
                 try:
-                    found += [{"streamer": s["name"], **m} for m in analyse(v, s["alle_clips"], a.anzahl)]
+                    found += [event_bonus({"streamer": s["name"], **m}, v.get("titel"), events) for m in analyse(v, s["alle_clips"], a.anzahl)]
                 except Exception as e:
                     print(f"! {s['name']}: {str(e)[:160]}", file=sys.stderr)
         return found
 
     ohne = [s for s in data["streamer"] if s["freigabe"] != "nein" and (not a.nur or s["name"] == a.nur) and not any(s is x for x, _ in jobs)]
-    logins = {s["name"]: s.get("twitch") for s in json.loads((Path(__file__).parent / "config.json").read_text())["streamer"]}
+    logins = {s["name"]: s.get("twitch") for s in cfg["streamer"]}
     old = []
     for s in ohne:
         if logins.get(s["name"]):
             try:
-                old += [{"streamer": s["name"], **m} for m in classics(logins[s["name"]])]
+                old += [event_bonus({"streamer": s["name"], **m}, None, events) for m in classics(logins[s["name"]])]
             except Exception as e:
                 print(f"! {s['name']} (Archiv): {str(e)[:160]}", file=sys.stderr)
+    # Auch bei frischem VOD: was im letzten Monat nachweislich viral ging, vor allem Events.
+    for s, v in jobs:
+        if logins.get(s["name"]):
+            try:
+                old += [event_bonus({"streamer": s["name"], **m}, None, events)
+                        for m in classics(logins[s["name"]], events["archiv_ab_aufrufen"], ("LAST_MONTH",)) if m["vod_id"] != v["id"]]
+            except Exception as e:
+                print(f"! {s['name']} (Monat): {str(e)[:160]}", file=sys.stderr)
     posts = load()
     with ThreadPoolExecutor(2) as pool:
         rows = sorted((m for part in [*pool.map(side, ("kick", "twitch")), old] for m in part if not already_used(m, posts)), key=lambda m: -m["wert"])
@@ -198,7 +214,7 @@ def main():
     print("Ohne frisches VOD, Archiv geprueft: " + (", ".join(s["name"] for s in ohne) or "keiner"))
     for m in rows[:30]:
         what = " | ".join(f"{c['titel'][:40]} ({c['views']})" for c in m["clips"][:2]) or "chat: " + " | ".join(m["chat"][:4])[:90]
-        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'vor %.0f h ' % m['alter_h'] if m['alter_h'] is not None else ''}{'LIVE ' if m['live'] else 'ARCHIV ' if m.get('archiv') else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
+        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'vor %.0f h ' % m['alter_h'] if m['alter_h'] is not None else ''}{'EVENT ' if m.get('event') else ''}{'LIVE ' if m['live'] else 'ARCHIV ' if m.get('archiv') else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
 
 
 if __name__ == "__main__":

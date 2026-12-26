@@ -88,9 +88,10 @@ def layout(seg, i, sw, sh):
         raise SystemExit(f"Unbekanntes Layout: {kind}")
     cw = sw / z
     x = min(max(sw * float(seg.get("x", 0.5)) - cw / 2, 0), sw - cw)
+    weg = float(seg.get("oben_weg", 0))  # Anteil, der oben abgeschnitten wird, etwa eine Chat-Einblendung
     return (f"[v{i}]split[a{i}][b{i}];[a{i}]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
             f"gblur=sigma=12,eq=brightness=-0.18,scale={W}:{H}[c{i}];"
-            f"[b{i}]crop={cw:.0f}:ih:{x:.0f}:0,scale={W}:-2:flags=lanczos[d{i}];[c{i}][d{i}]overlay=0:(H-h)/2,setsar=1[o{i}]")
+            f"[b{i}]crop={cw:.0f}:{sh * (1 - weg):.0f}:{x:.0f}:{sh * weg:.0f},scale={W}:-2:flags=lanczos[d{i}];[c{i}][d{i}]overlay=0:(H-h)/2,setsar=1[o{i}]")
 
 
 def remap(words, segments, fixes):

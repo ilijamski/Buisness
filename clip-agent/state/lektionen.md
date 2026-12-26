@@ -24,3 +24,12 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-26 Abend: Bester Fund war ein Stargast (N3on mit Tiwa Savage, darueber berichtete die Presse). VOD-Titel mit bekannten Gaesten zuerst durchsehen: eine Szene gab drei verschiedene kurze Clips her.
 - 2026-12-26 Abend: Bei kurzen Clips zaehlt das erste Bild. Der Hickey-Clip begann verwackelt, deshalb Anfang auf die Nahaufnahme verlegt. Erstes Bild muss scharf sein und das Thema zeigen.
 - 2026-12-26 Abend: Nicht genommen: Davis jagt den Grinch bei Fanum (Partymusik im Ton), Jasontheween 5:12:48 (nur Sexgespraech), Erobb (Football-Uebertragung im Bild), Jynxzi (Alltag).
+- 2026-12-26 Nacht: Nutzer will nur noch international bekannte Streamer und Event-Clips zuerst. Zwoelf kleinere aus der Config genommen, TheBurntPeanut dazu
+  (Streams Charts 2026: Platz 1 USA und Kanada; DeenTheGreat dort Platz 9, bleibt). `moments.py` gibt Events Zuschlag und durchsucht bei allen Twitch-Streamern
+  auch die Zuschauer-Clips des letzten Monats ab 20.000 Aufrufen. Am 02.01. pruefen: liegen Themen `event` und `stargast` ueber dem Rest?
+- 2026-12-26 Nacht, Reserve (fertig in Buffer hochgeladen, noch nicht geplant, beide zuerst am 27.12. ab 23:30 einplanen und erst dann in posts.json eintragen):
+  Asset `6b3025d0c070b81a60d4b2a2` Kai Cenat, "KAI CENAT ASKED FOR A MARVEL ROLE AND GOT COOKED", 16,1 s, quelle_id `vod_2956741889_8620`, thema event;
+  Asset `6b302154065091f2aa00e3d2` N3on, "N3ON DIDN'T KNOW WHO BABYFACE IS", 21,7 s, quelle_id `vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_1177`, thema stargast (schwaecher).
+- 2026-12-26 Nacht: Noch ungenutzte Event-Quelle: Streamer Awards vom 12.11., Twitch-VOD 2926669289 (Verleihung etwa Sekunde 45000 bis 63000).
+  Laut Presse: Speed gewinnt Streamer of the Year und redet auf Indonesisch, ein DDG-Fan stuermt die Buehne. Twitch loescht das VOD wohl um den 11.01.
+- 2026-12-26 Nacht: Zuschauer-Clips koennen reine Filmszenen sein (Kai schaut Wolverine). Immer das Bild ansehen, solche Stellen nie nehmen.

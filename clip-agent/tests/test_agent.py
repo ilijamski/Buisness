@@ -73,10 +73,20 @@ class Facecam(unittest.TestCase):
         self.assertGreater(moments.freshness(30), moments.freshness(70))
         self.assertEqual(moments.freshness(None), 0)
 
+    def test_event_bekommt_zuschlag(self):
+        ev = {"bonus": 3, "worte": ["awards"]}
+        m = {"wert": 5.0, "clips": [{"titel": "Speed at the Streamer AWARDS"}]}
+        self.assertEqual(moments.event_bonus(m, None, ev)["wert"], 8.0)
+        self.assertEqual(moments.event_bonus({"wert": 5.0, "clips": []}, "just chatting", ev)["wert"], 5.0)
+
     def test_laenge_kurz_oder_lang(self):
         cfg = json.loads((Path(__file__).parent.parent / "config.json").read_text())
         for sec, ok in ((14, False), (15, True), (20, True), (40, False), (61, True), (72, True), (80, False)):
             self.assertEqual(render.length_ok(sec, cfg), ok, sec)
+
+    def test_chat_oben_abschneiden(self):
+        self.assertIn("crop=1920:1080:0:0", render.layout({}, 0, 1920, 1080))
+        self.assertIn("crop=1920:702:0:378", render.layout({"oben_weg": 0.35}, 0, 1920, 1080))
 
     def test_immer_mit_rand(self):
         segs = [{"von": 0, "bis": 5, "layout": "crop"}, {"von": 5, "bis": 9}, {"von": 9, "bis": 12, "layout": "split"}]
