@@ -80,7 +80,10 @@ Gibt es das VOD nicht mehr, die Clip-Adresse ohne `--von` nehmen.
 Zuschauer-Clips (Monat und alle Zeiten, solange das VOD noch liegt) gesucht. IShowSpeed streamt seine Reisen nur auf YouTube. YouTube verweigert den Download von hier
 ("confirm you're not a bot"), das wird nicht umgangen. Auch nicht ueber fremde Download-Seiten.
 Zuletzt geprueft 26.12.2026: Bot-Abfrage und 403. Montags nachsehen, ob es fuer ihn eine offene Clip-Kampagne mit bereitgestelltem Material gibt
-(contentrewards.com/articles/ishowspeed-clipping-campaign, am 26.12. keine offen). Schickt der Nutzer eine Datei, diese schneiden. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
+(contentrewards.com/articles/ishowspeed-clipping-campaign, am 26.12. keine offen). Schickt der Nutzer eine Datei, diese schneiden (sofort, Vorrang vor allem anderen).
+Titel, Aufrufe und Kommentare eines YouTube-Streams sind lesbar, nur das Video nicht. Die besten Stellen stehen als Zeitstempel in den Top-Kommentaren:
+`yt-dlp --skip-download --ignore-no-formats-error --write-comments --extractor-args "youtube:max_comments=300,300,0,0;comment_sort=top" -J <url>`.
+Hat Speed einen neuen YouTube-Stream, im Mittagsbericht hoechstens fuenf Stellen als Vorschlag zum Aufnehmen nennen, ohne darauf zu warten. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
 im Markt und der Schwerpunkt des Kanals (`schwerpunkt` in der Config): jeden Tag rund fuenf Speed-Clips, der erste Blick gilt einem neuen Twitch-Stream von ihm.
 Sind die Stellen mit Zuschauer-Clips verbraucht, sein ganzes Twitch-Archiv ueber die Chat-Spitzen durchsuchen (IRL vor Gaming).
 Wird es duenn, lieber drei starke Speed-Clips als fuenf schwache und es dem Nutzer sagen. Keine Stelle zweimal. Vorher anhoeren, Twitch schaltet in alten VODs Musikstellen stumm.

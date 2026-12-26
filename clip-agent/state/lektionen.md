@@ -36,3 +36,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-26 Nacht: Nutzer ueberlaesst alle Entscheidungen. Neu: `state.py abgleich` traegt die echten TikTok-Zahlen selbst ein, `state.py gewichte` leitet
   daraus ab, was mehr oder weniger Plaetze bekommt. Erst zwei Beitraege sind aelter als 24 Stunden, die Gewichte sagen also noch nichts.
   Am 02.01. pruefen: haben die hoch gewichteten Gruppen auch in der Folgewoche mehr Aufrufe? Wenn nicht, war es Zufall und die Daempfung muss staerker werden.
+- 2026-12-26 Nacht: Speeds Korea-Stream (YouTube A9_aOWaeCt8, 26.12., 8,5 Mio. Aufrufe) nochmals versucht: LOGIN_REQUIRED, auf Twitch und Kick nichts davon gefunden.
+  Zeitstempel aus den Kommentaren: 55:30 Hearts2Hearts, 1:08:00 Flirt (68 Likes), 3:00:20 fragt wieder nach Carmen (Running Gag, auch 2:21:08, 2:26:17, 5:44:07, 5:45:20),
+  3:18:40 Giselle, 5:14:50 Youngji, 6:37:47 Mandarin mit Minnie. Kommt eine Aufnahme vom Nutzer, diese Stellen zuerst.
