@@ -148,6 +148,15 @@ class Render(unittest.TestCase):
         self.assertEqual((render.seam(segs, 1), render.seam(segs, 6)), (0, 910))
 
 
+class Youtube(unittest.TestCase):
+    def test_zeitstempel_werden_zusammengelegt(self):
+        import youtube
+        c = [{"text": "1:08:00 Bro rizzing", "like_count": 68}, {"text": "1:08:10 lol\n55:30 meets them", "like_count": 1}]
+        s = youtube.spots(c)
+        self.assertEqual([(x["sekunde"], x["nennungen"]) for x in s], [(3330, 1), (4080, 2)])
+        self.assertEqual(s[1]["text"], "Bro rizzing")
+
+
 class State(unittest.TestCase):
     P = {"quelle_id": "x", "streamer": "N3on", "hook": "h", "caption": "c", "buffer_id": "b", "geplant": "2026-12-20T19:00:00+01:00"}
 

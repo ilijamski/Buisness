@@ -81,9 +81,9 @@ Zuschauer-Clips (Monat und alle Zeiten, solange das VOD noch liegt) gesucht. ISh
 ("confirm you're not a bot"), das wird nicht umgangen. Auch nicht ueber fremde Download-Seiten.
 Zuletzt geprueft 26.12.2026: Bot-Abfrage und 403. Montags nachsehen, ob es fuer ihn eine offene Clip-Kampagne mit bereitgestelltem Material gibt
 (contentrewards.com/articles/ishowspeed-clipping-campaign, am 26.12. keine offen). Schickt der Nutzer eine Datei, diese schneiden (sofort, Vorrang vor allem anderen).
-Titel, Aufrufe und Kommentare eines YouTube-Streams sind lesbar, nur das Video nicht. Die besten Stellen stehen als Zeitstempel in den Top-Kommentaren:
-`yt-dlp --skip-download --ignore-no-formats-error --write-comments --extractor-args "youtube:max_comments=300,300,0,0;comment_sort=top" -J <url>`.
-Hat Speed einen neuen YouTube-Stream, im Mittagsbericht hoechstens fuenf Stellen als Vorschlag zum Aufnehmen nennen, ohne darauf zu warten. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
+In beiden Laeufen `python3 youtube.py` aufrufen: meldet neue YouTube-Streams von Speed mit Links direkt zu den Stellen,
+die Zuschauer in den Kommentaren nennen. Ist etwas neu, dem Nutzer die Links schicken (Wunsch vom 26.12.2026), dazu in einem Satz, welche Stelle die staerkste ist.
+Er nimmt sie auf, wenn er Zeit hat. Nie darauf warten und nie nach seinem Google-Login, Cookies oder Passwoertern fragen. Von ihm kommen deshalb Stellen aus dem Twitch-Archiv. Er ist der groesste Name
 im Markt und der Schwerpunkt des Kanals (`schwerpunkt` in der Config): jeden Tag rund fuenf Speed-Clips, der erste Blick gilt einem neuen Twitch-Stream von ihm.
 Sind die Stellen mit Zuschauer-Clips verbraucht, sein ganzes Twitch-Archiv ueber die Chat-Spitzen durchsuchen (IRL vor Gaming).
 Wird es duenn, lieber drei starke Speed-Clips als fuenf schwache und es dem Nutzer sagen. Keine Stelle zweimal. Vorher anhoeren, Twitch schaltet in alten VODs Musikstellen stumm.
@@ -184,7 +184,7 @@ Bis 03:20 muss der Clip geplant sein, sonst bleibt der Ersatz stehen.
 2. Bei Gleichstand gewinnt der Live-Moment. Er muss trotzdem die 8 Punkte aus Schritt 4 schaffen.
 3. Schneiden, den Ersatz mit `edit_post` auf den naechsten freien Platz am folgenden Tag schieben (nicht loeschen), den Live-Clip auf 03:30 setzen.
    In `state.py add` als `quelle` `live` eintragen, damit sich Live und VOD vergleichen lassen.
-Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging. Auch auf Beitraege mit Status `error` pruefen.
+Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging. Ein neuer Speed-Stream auf YouTube (`python3 youtube.py`) zaehlt dazu. Auch auf Beitraege mit Status `error` pruefen.
 
 ## Kommentare
 **Wartet auf Zugang (25.12.2026):** Der Nutzer will, dass Kommentare beantwortet werden, sobald es ohne sein Zutun geht. Im Mittagslauf
