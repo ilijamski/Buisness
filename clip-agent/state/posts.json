@@ -92,8 +92,9 @@
   "thema": "reaktion",
   "quelle": "vod",
   "buffer_id": "6b2f9c01b240e18b87e584db",
-  "geplant": "2026-12-26T23:30:00+01:00",
-  "zahlen": {}
+  "geplant": "2026-12-27T18:30:00+01:00",
+  "zahlen": {},
+  "dauer": 18.8
  },
  {
   "quelle_id": "vod_2932319814_136526",
@@ -104,20 +105,22 @@
   "thema": "gaming",
   "quelle": "vod",
   "buffer_id": "6b2f99bb6a8dfd2bf72c419b",
-  "geplant": "2026-12-27T01:30:00+01:00",
-  "zahlen": {}
+  "geplant": "2026-12-27T19:45:00+01:00",
+  "zahlen": {},
+  "dauer": 20.1
  },
  {
   "quelle_id": "vod_2965099067_14539",
   "streamer": "Kai Cenat",
-  "hook": "KAI CENAT WATCHES AMP GET PULLED OVER BY 5 COPS",
+  "hook": "KAI CENAT WATCHED AMP GET PULLED OVER BY 5 COPS",
   "caption": "He already planned the bail money 😭 Who in your group is paying? #kaicenat #amp #streamer #twitch",
   "layout": "blur",
   "thema": "irl",
   "quelle": "vod",
   "buffer_id": "6b2f9c7f20526577bbbeb4f9",
   "geplant": "2026-12-27T03:30:00+01:00",
-  "zahlen": {}
+  "zahlen": {},
+  "dauer": 18.7
  },
  {
   "quelle_id": "vod_2913223522_5425",
@@ -146,14 +149,15 @@
  {
   "quelle_id": "vod_2916135200_784",
   "streamer": "IShowSpeed",
-  "hook": "SPEED PATROLS NEW YORK AS SPIDER-MAN",
+  "hook": "SPEED MET THE FAKE SPIDER-MAN",
   "caption": "Not the fake Spider-Man showing up 😭 Can you do a backflip? #ishowspeed #speed #spiderman #milesmorales #streamer",
   "layout": "blur",
   "thema": "irl",
   "quelle": "vod",
   "buffer_id": "6b2fe524b240e18b8701d44b",
   "geplant": "2026-12-26T22:15:00+01:00",
-  "zahlen": {}
+  "zahlen": {},
+  "dauer": 19.0
  },
  {
   "quelle_id": "vod_2932319814_15361",
@@ -164,8 +168,9 @@
   "thema": "gaming",
   "quelle": "vod",
   "buffer_id": "6b2fe53a6a8dfd2bf748d34b",
-  "geplant": "2026-12-27T05:00:00+01:00",
-  "zahlen": {}
+  "geplant": "2026-12-27T21:00:00+01:00",
+  "zahlen": {},
+  "dauer": 18.5
  },
  {
   "quelle_id": "vod_2947160541_250",
@@ -177,6 +182,45 @@
   "quelle": "vod",
   "buffer_id": "6b2fe5da98f14f8a3ed2f148",
   "geplant": "2026-12-27T17:00:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "clip_01MANT3KFG6V63XQ6BVXTS6D5A",
+  "streamer": "DeenTheGreat",
+  "hook": "THEY SPOTTED A \"HICKEY\" ON HER NECK LIVE ON STREAM",
+  "caption": "Hickey or mosquito bite? 😭 Her friend's face says it all #deenthegreat #kick #streamer #drama #streamerclips",
+  "layout": "blur",
+  "thema": "drama",
+  "quelle": "clip",
+  "dauer": 15.3,
+  "buffer_id": "6b301f17eecc05c0d3a73f06",
+  "geplant": "2026-12-26T23:30:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_3916",
+  "streamer": "N3on",
+  "hook": "TIWA SAVAGE DID NOT HOLD BACK WITH N3ON",
+  "caption": "She really asked him that 😭 His face said everything #n3on #tiwasavage #kick #streamer #afrobeats",
+  "layout": "blur",
+  "thema": "stargast",
+  "quelle": "vod",
+  "dauer": 18.7,
+  "buffer_id": "6b301f642b0a8710746b4ac3",
+  "geplant": "2026-12-27T01:30:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_1177",
+  "streamer": "N3on",
+  "hook": "N3ON DIDN'T KNOW WHO BABYFACE IS",
+  "caption": "Tiwa Savage's face when he said it 😭 Do you know Babyface? #n3on #tiwasavage #babyface #kick #streamer",
+  "layout": "blur",
+  "thema": "stargast",
+  "quelle": "vod",
+  "dauer": 21.7,
+  "buffer_id": "6b302173b240e18b871953b1",
+  "geplant": "2026-12-27T05:00:00+01:00",
   "zahlen": {}
  }
 ]

@@ -11,10 +11,10 @@
   "clips_pro_tag": 9,
   "max_pro_streamer_und_tag": 2,
   "schwerpunkt": {"IShowSpeed": 5},
-  "dauer_sekunden": [
-    61,
-    72
-  ],
+  "phase": "reichweite",
+  "dauer_kurz": [15, 22],
+  "dauer_lang": [61, 72],
+  "anteil_lang": {"reichweite": 0.2, "creator": 0.8},
   "zeitplan_deutsche_zeit": [
     "17:00",
     "18:30",
@@ -28,7 +28,9 @@
   ],
   "ziel": {
     "follower": 10000,
-    "aufrufe_30_tage": 100000
+    "aufrufe_30_tage": 100000,
+    "aufrufe_je_video": 10000,
+    "likes_je_video": 500
   },
   "gesperrte_kategorien": [
     "Slots & Casino",
@@ -51,6 +53,14 @@
     {"name": "Cuffem", "kick": "cuffem", "suche": "cuffem", "freigabe": "offen"},
     {"name": "IShowSpeed", "twitch": "ishowspeed", "tiktok": "ishowspeed", "suche": "ishowspeed", "freigabe": "offen", "hinweis": "Streamt vor allem auf YouTube, auf Twitch liegt nicht alles."},
     {"name": "PlaqueBoyMax", "twitch": "plaqueboymax", "suche": "plaqueboymax", "freigabe": "offen", "hinweis": "Viel Musik: Stellen mit laufenden Songs auslassen."},
+    {"name": "Jynxzi", "twitch": "jynxzi", "suche": "jynxzi", "freigabe": "offen"},
+    {"name": "Fanum", "twitch": "fanum", "suche": "fanum amp", "freigabe": "offen"},
+    {"name": "Clix", "twitch": "clix", "suche": "clix fortnite", "freigabe": "offen"},
+    {"name": "Agent00", "twitch": "agent00", "suche": "agent00", "freigabe": "offen"},
+    {"name": "Cinna", "twitch": "cinna", "suche": "cinna streamer", "freigabe": "offen"},
+    {"name": "YourRAGE", "twitch": "yourragegaming", "suche": "yourrage", "freigabe": "offen"},
+    {"name": "Silky", "twitch": "silky", "suche": "silky faze", "freigabe": "offen"},
+    {"name": "DDG", "twitch": "ddg", "suche": "ddg stream", "freigabe": "offen", "hinweis": "Viel Musik: Stellen mit laufenden Songs auslassen."},
     {"name": "Marlon", "twitch": "marlon", "suche": "marlon", "youtube_suche": "marlon streamer clip", "freigabe": "offen"}
   ],
   "trend_suchen": [

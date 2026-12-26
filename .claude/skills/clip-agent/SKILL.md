@@ -7,7 +7,17 @@ description: Taeglicher Streamer-Clip-Agent. Findet die gerade staerksten Stream
 
 Ziel: 10.000 Follower und 100.000 Aufrufe in 30 Tagen. Das ist zugleich die Eintrittsschwelle des
 TikTok Creator Rewards Program. Das Programm verlangt Videos ueber einer Minute und eigene Leistung.
-Daher: jeder Clip 61 bis 72 Sekunden (mindestens eine Minute, aber nicht viel laenger) und sichtbar bearbeitet, nie ein blosser Re-Upload.
+Jeder Clip ist sichtbar bearbeitet, nie ein blosser Re-Upload.
+
+**Laenge** (neue Regel des Nutzers, 26.12.2026, ersetzt "immer ueber eine Minute"), gesteuert ueber `phase` in der Config:
+- `reichweite` (jetzt, bis 100.000 Aufrufe im Monat erreicht sind und der Kanal im Creator-Programm ist): vor allem 15 bis 20 Sekunden, hoechstens 22.
+  Rund jeder fuenfte Clip darf 61 bis 72 Sekunden haben, wenn die Geschichte sie wirklich braucht.
+- `creator` (sobald der Nutzer sagt, dass er im Programm ist): 80 % der Clips 61 bis 72 Sekunden, 20 % kurz. Dann `phase` in der Config umstellen.
+- Dazwischen (23 bis 60 Sekunden) lehnt `render.py` ab.
+- Kurz heisst: EIN Moment. Sofort mitten hinein, kein Teaser, kein "Moments earlier". Aufbau: Ausloeser, Reaktion, Pointe, Schluss direkt nach der Pointe.
+  Das erste Bild muss scharf sein und das Thema zeigen, kein Kameraschwenk.
+  Die ersten Worte muessen ohne Vorwissen zu verstehen sein, der Hook oben liefert den Rest. Ein langer Moment kann zwei verschiedene kurze Clips ergeben,
+  aber nie dieselbe Szene zweimal.
 
 Antworten auf Deutsch, Clips auf Englisch. Einstellungen: `clip-agent/config.json`.
 Arbeitsordner: `$W = <Scratchpad>/clips/<Datum>`, nichts davon ins Repo.
@@ -68,7 +78,7 @@ Hintergrund, danach `prep.py` mit `live.ts` als `--url`. Nur wenn ein Streamer a
 Der Nutzer will virale Clips. Vorrang haben Momente, die schon bewiesen haben, dass sie ziehen: Clips weit ueber
 dem Schnitt ihres Kanals, Themen aus `tiktok_top` und `youtube_top`, VOD-Stellen mit den hoechsten Chat-Spitzen.
 
-Transkript lesen und `sheet.jpg` ansehen. Punkte von 0 bis 2 je Frage, unter 7 von 10 wird nichts daraus:
+Transkript lesen und `sheet.jpg` ansehen. Punkte von 0 bis 2 je Frage, unter 8 von 10 wird nichts daraus (seit 26.12., vorher 7):
 1. Passiert in den ersten zwei Sekunden etwas, das man sehen oder hoeren muss?
 2. Versteht es jemand, der den Streamer nicht kennt?
 3. Gibt es eine echte Wendung oder Pointe?
@@ -78,19 +88,31 @@ Transkript lesen und `sheet.jpg` ansehen. Punkte von 0 bis 2 je Frage, unter 7 v
 **Pruefe die Fakten am Bild, nicht am Transkript.** Wer gewinnt, wer schlaegt, wer spricht: mit dichten
 Standbildern (`ffmpeg … fps=2,tile=…`) nachsehen, bevor ein Hook es behauptet.
 
+**Krass und frisch** (Wunsch des Nutzers, 26.12.2026). Massstab je Video: 4- bis 5-stellige Aufrufe, 3- bis 4-stellige Likes. Vorher gilt nichts als gut genug.
+- Vorrang: Streit unter Streamern, Rauswurf, Luegen auffliegen, Konfrontation auf der Strasse, harte Meinung, Schock, peinliche Stille, Ausraster.
+  Alltag, Ranglisten und reines Gameplay nur, wenn die Reaktion wirklich ausserordentlich ist.
+- Aktualitaet: zuerst was juenger als 24 Stunden ist, dann 48. Aelter nur bei IShowSpeed oder nachgewiesen viralen Stellen. Steht als `vor … h` in der Liste.
+- Szenen mit Frauen (Dates, Flirt, Abfuhr, Drama im Haus) sind gewollt, wenn alle erkennbar erwachsen sind und selbst vor der Kamera mitmachen,
+  auch wenn jemand OnlyFans macht. Der Clip zeigt das Gespraech oder den Streit, nicht den Koerper. Kein Begrapschen, keine Nacktheit, keine Werbung fuer
+  Erwachsenenseiten, niemanden als OnlyFans-Model bezeichnen, der es nicht selbst im Clip sagt. TikTok sperrt solche Clips, das kostet mehr als es bringt.
+- VODs mit Stargast im Titel (Musiker, Sportler, andere grosse Streamer) immer zuerst durchsehen.
+- Kontrovers heisst: zugespitzter, wahrer Hook. Keine erfundenen Vorwuerfe, kein Satz aus dem Zusammenhang.
+
 Nicht nehmen, auch wenn es viele Aufrufe hat: Gluecksspiel und Promo-Codes, Nacktheit oder Sexualisiertes,
 Hass oder Spott wegen Herkunft, Religion, Koerper oder Behinderung, Drogen, Verletzte, Minderjaehrige, Waffen und Explosionen (auch als Scherz),
 Blossstellen von Privatpersonen, aus dem Zusammenhang Gerissenes, laengere Musikstuecke (werden stummgeschaltet).
 
 Hoechstens zwei Clips je Streamer und Tag, IShowSpeed rund fuenf. Ziel sind neun am Tag. Reichen die guten nicht, zuerst weitere Stellen und
-starke Clips der letzten Woche pruefen. Findet sich dann immer noch nichts ab 7 Punkten, weniger posten und es sagen.
+starke Clips der letzten Woche pruefen. Findet sich dann immer noch nichts ab 8 Punkten, weniger posten und es sagen.
 
 ### 5. Schneiden
 `spec.json` schreiben (Felder stehen im Kopf von `render.py`), dann `python3 render.py $W/<name>/spec.json`.
 Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - **Beste Qualitaet** (Wunsch des Nutzers): 1080x1920, Bildrate der Quelle bis 60, hoechste Rate unter 100 MB. Nicht fuer Tempo senken.
   Quellen unter 1080p nur nehmen, wenn der Moment es wert ist.
-- Teaser zuerst: der staerkste Satz als 2 bis 3 Sekunden vorweg, ohne die Pointe zu verraten.
+- Teaser zuerst (nur bei langen Clips): der staerkste Satz als 2 bis 3 Sekunden vorweg, ohne die Pointe zu verraten.
+- **Keine eigene Musik** (Vorgabe des Nutzers, 26.12.2026): nie Musik, Soundeffekte oder TikTok-Sounds dazulegen, nur der Originalton des Streams.
+  Laeuft im Stream selbst durchgehend laute Musik, eine andere Stelle nehmen.
 - Leerlauf herausschneiden. Alle paar Sekunden ein neuer Ausschnitt.
 - **Layout, Vorgabe des Nutzers (26.12.2026), nur diese zwei:** `blur` mit `zoom` 1.5 bis 1.75 (Rand oben und unten, Hook im oberen Rand) fuer alles
   ohne Spiel, oder `split` mit `facecam` (Streamer oben, Spiel oder angeschautes Video unten). `crop` ist bildfuellend und wird von `render.py` abgelehnt.
@@ -136,7 +158,7 @@ Bis 03:20 muss der Clip geplant sein, sonst bleibt der Ersatz stehen.
 1. `scout.py`, dann `moments.py`. Laufende Twitch-Streams stehen mit `LIVE` in der Liste, ihr VOD waechst mit.
    Bei Kick gleichzeitig `live.py --kick <slug> --minuten 20` fuer den groessten Streamer der Config, der live und nicht im Casino ist.
    `live.py` macht vorher eine Hoerprobe und bricht bei Musik oder Stille ab. Dann den naechsten nehmen.
-2. Bei Gleichstand gewinnt der Live-Moment. Er muss trotzdem die 7 Punkte aus Schritt 4 schaffen.
+2. Bei Gleichstand gewinnt der Live-Moment. Er muss trotzdem die 8 Punkte aus Schritt 4 schaffen.
 3. Schneiden, den Ersatz mit `edit_post` auf den naechsten freien Platz am folgenden Tag schieben (nicht loeschen), den Live-Clip auf 03:30 setzen.
    In `state.py add` als `quelle` `live` eintragen, damit sich Live und VOD vergleichen lassen.
 Dem Nutzer nur schreiben, wenn sich etwas geaendert hat oder etwas schiefging. Auch auf Beitraege mit Status `error` pruefen.

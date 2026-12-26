@@ -59,6 +59,11 @@ def box(b):
     return f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"
 
 
+def length_ok(total, cfg):
+    """Entweder ein kurzer Reichweiten-Clip oder ein langer ueber einer Minute. Dazwischen bringt keins von beidem."""
+    return any(lo <= total <= hi for lo, hi in (cfg["dauer_kurz"], cfg["dauer_lang"]))
+
+
 def missing_border(segments, sw, sh):
     """Wunsch des Nutzers (26.12.2026): Rand oben und unten ("blur") oder Streamer oben und Spiel unten ("split"), nie bildfuellend."""
     return [s["von"] for s in segments if sw >= sh and s.get("layout", "blur") == "crop"]
@@ -190,9 +195,8 @@ def main():
     heard = [w for w in json.loads((base / spec["words"]).read_text())
              if not any(a <= w["s"] < b for a, b in spec.get("ohne_untertitel", []))]
     words, total = remap(heard, segs, spec.get("ersetzen", {}))
-    lo, hi = cfg["dauer_sekunden"]
-    if not lo <= total <= hi and not spec.get("dauer_egal"):
-        raise SystemExit(f"Clip waere {total:.1f}s lang, erlaubt sind {lo} bis {hi}s.")
+    if not length_ok(total, cfg) and not spec.get("dauer_egal"):
+        raise SystemExit(f"Clip waere {total:.1f}s lang, erlaubt sind kurz {cfg['dauer_kurz']} oder lang {cfg['dauer_lang']} Sekunden.")
     (base / "subs.ass").write_text(subtitles(spec, words, total))
 
     n, fc = len(segs), []

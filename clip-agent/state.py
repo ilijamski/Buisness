@@ -51,7 +51,8 @@ def report(posts, now, goal, followers=None):
         return "\n".join(out + ["Noch keine auswertbaren Beitraege (mindestens 24 Stunden alt)."])
     for p in live:
         p.setdefault("uhrzeit", p["geplant"][11:16])
-    for field in ("streamer", "thema", "uhrzeit", "quelle", "layout"):
+        p.setdefault("laenge", "kurz" if p.get("dauer", 61) < 60 else "lang")
+    for field in ("streamer", "thema", "uhrzeit", "quelle", "layout", "laenge"):
         groups = defaultdict(list)
         for p in live:
             groups[p.get(field) or "?"].append(p["zahlen"]["aufrufe"])

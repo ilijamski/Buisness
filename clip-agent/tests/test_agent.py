@@ -1,5 +1,5 @@
 """python3 -m unittest discover -s clip-agent/tests"""
-import sys, unittest
+import json, sys, unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -67,6 +67,16 @@ class Facecam(unittest.TestCase):
         cam = [{"von": 0, "bis": 9, "layout": "split", "hoehe_oben": 0.35, "facecam": True}]
         self.assertGreater(render.hook_top(cam), 0.35 * render.H)
         self.assertEqual(render.hook_top([{"von": 0, "bis": 9, "layout": "crop"}]), 0)
+
+    def test_aktuelles_schlaegt_altes(self):
+        self.assertGreater(moments.freshness(5), moments.freshness(20))
+        self.assertGreater(moments.freshness(30), moments.freshness(70))
+        self.assertEqual(moments.freshness(None), 0)
+
+    def test_laenge_kurz_oder_lang(self):
+        cfg = json.loads((Path(__file__).parent.parent / "config.json").read_text())
+        for sec, ok in ((14, False), (15, True), (20, True), (40, False), (61, True), (72, True), (80, False)):
+            self.assertEqual(render.length_ok(sec, cfg), ok, sec)
 
     def test_immer_mit_rand(self):
         segs = [{"von": 0, "bis": 5, "layout": "crop"}, {"von": 5, "bis": 9}, {"von": 9, "bis": 12, "layout": "split"}]

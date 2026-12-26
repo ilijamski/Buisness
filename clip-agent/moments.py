@@ -103,9 +103,22 @@ def analyse(vod, clips, count):
     return out
 
 
+def hours_old(vod, t):
+    """Wie lange der Moment her ist. Archivstellen ohne Startzeit: None."""
+    if not vod.get("start"):
+        return None
+    start = datetime.fromisoformat(vod["start"].replace("Z", "+00:00"))
+    return max(0.0, (datetime.now(timezone.utc) - start).total_seconds() / 3600 - t / 3600)
+
+
+def freshness(hours):
+    """Aktualitaet zaehlt mit: was heute passiert ist, schlaegt gleich Starkes von vorgestern."""
+    return 0 if hours is None else 4 if hours <= 12 else 2 if hours <= 24 else 0 if hours <= 48 else -3
+
+
 def moment(vod, t, score, near, r, h, chat):
-    views = sum(c["views"] for c in near)
-    return {"wert": round(min(score, 12) + 2 * min(len(near), 4) + math.log10(1 + views) * 1.5, 1), "sekunde": t, "zeit": str(timedelta(seconds=t)),
+    views, age = sum(c["views"] for c in near), hours_old(vod, t)
+    return {"alter_h": age and round(age, 1), "wert": round(min(score, 12) + 2 * min(len(near), 4) + math.log10(1 + views) * 1.5 + freshness(age), 1), "sekunde": t, "zeit": str(timedelta(seconds=t)),
             "fenster": [max(0, t - 75), t + 45], "vod": vod["url"], "vod_id": vod["id"], "live": vod["live"], "plattform": vod["plattform"], "chat_faktor": score,
             "chat_pro_sekunde": r and round(r, 1), "hype": h and round(h, 2), "chat": chat,
             "clips": [{"titel": c["titel"], "views": c["views"], "ab": c["vod_sekunde"], "id": c["id"]} for c in near]}
@@ -185,7 +198,7 @@ def main():
     print("Ohne frisches VOD, Archiv geprueft: " + (", ".join(s["name"] for s in ohne) or "keiner"))
     for m in rows[:30]:
         what = " | ".join(f"{c['titel'][:40]} ({c['views']})" for c in m["clips"][:2]) or "chat: " + " | ".join(m["chat"][:4])[:90]
-        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'LIVE ' if m['live'] else 'ARCHIV ' if m.get('archiv') else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
+        print(f"{m['wert']:>5}  {m['streamer']:<13} {m['zeit']:<8} {'vor %.0f h ' % m['alter_h'] if m['alter_h'] is not None else ''}{'LIVE ' if m['live'] else 'ARCHIV ' if m.get('archiv') else ''}x{m['chat_faktor']}  {len(m['clips'])} Clips  {what}")
 
 
 if __name__ == "__main__":
