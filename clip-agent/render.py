@@ -10,7 +10,7 @@ spec.json:
   "hook_sekunden": 5,                       optional: nur so lange, etwa wenn er ein Gesicht verdeckt
   "credit": "N3on on Kick",                 bleibt klein stehen
   "segments": [                              Reihenfolge = Reihenfolge im Clip
-    {"von": 41.0, "bis": 44.5, "layout": "crop", "x": 0.5},
+    {"von": 41.0, "bis": 44.5, "layout": "blur", "zoom": 1.7, "x": 0.5},
     {"von": 3.0,  "bis": 40.0, "layout": "blur", "zoom": 1.35, "label": "2 minutes earlier"},
     {"von": 40.0, "bis": 60.0, "layout": "split", "oben": [0,0,0.3,0.4], "unten": [0.2,0,0.6,1],
      "facecam": true}                        oben ist nur ein Gesicht: Hook und Untertitel ruecken unter die Trennlinie
@@ -57,6 +57,11 @@ def bitrate(total):
 def box(b):
     x, y, w, h = b
     return f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"
+
+
+def missing_border(segments, sw, sh):
+    """Wunsch des Nutzers (26.12.2026): Rand oben und unten ("blur") oder Streamer oben und Spiel unten ("split"), nie bildfuellend."""
+    return [s["von"] for s in segments if sw >= sh and s.get("layout", "blur") == "crop"]
 
 
 def layout(seg, i, sw, sh):
@@ -180,6 +185,8 @@ def main():
     for s in segs:
         if not 0 <= s["von"] < s["bis"] <= dur + 0.1:
             raise SystemExit(f"Segment {s['von']}-{s['bis']} liegt ausserhalb der Quelle (0-{dur:.1f}).")
+    if missing_border(segs, sw, sh) and not spec.get("ohne_rand"):
+        raise SystemExit(f"Layout 'crop' ab {missing_border(segs, sw, sh)}: der Nutzer will immer den Rand ('blur') oder das Spiel unten ('split').")
     heard = [w for w in json.loads((base / spec["words"]).read_text())
              if not any(a <= w["s"] < b for a, b in spec.get("ohne_untertitel", []))]
     words, total = remap(heard, segs, spec.get("ersetzen", {}))

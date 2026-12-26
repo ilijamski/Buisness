@@ -90,7 +90,9 @@ Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
   Quellen unter 1080p nur nehmen, wenn der Moment es wert ist.
 - Teaser zuerst: der staerkste Satz als 2 bis 3 Sekunden vorweg, ohne die Pointe zu verraten.
 - Leerlauf herausschneiden. Alle paar Sekunden ein neuer Ausschnitt.
-- Layout: `crop` fuer eine Person, `split` fuer zwei weit auseinander, `blur` mit `zoom` 1.5 bis 1.75 fuer Gruppen.
+- **Layout, Vorgabe des Nutzers (26.12.2026), nur diese zwei:** `blur` mit `zoom` 1.5 bis 1.75 (Rand oben und unten, Hook im oberen Rand) fuer alles
+  ohne Spiel, oder `split` mit `facecam` (Streamer oben, Spiel oder angeschautes Video unten). `crop` ist bildfuellend und wird von `render.py` abgelehnt.
+  Als Spiel unten nur nehmen, was im selben Stream laeuft, kein fremdes Gameplay-Video druntersetzen.
 - Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden.
 - **Keine Sprecherstimme.** Der Nutzer will nur den Stream mit Originalton und Text (25.12.2026).
 - `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.

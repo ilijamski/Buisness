@@ -68,6 +68,11 @@ class Facecam(unittest.TestCase):
         self.assertGreater(render.hook_top(cam), 0.35 * render.H)
         self.assertEqual(render.hook_top([{"von": 0, "bis": 9, "layout": "crop"}]), 0)
 
+    def test_immer_mit_rand(self):
+        segs = [{"von": 0, "bis": 5, "layout": "crop"}, {"von": 5, "bis": 9}, {"von": 9, "bis": 12, "layout": "split"}]
+        self.assertEqual(render.missing_border(segs, 1920, 1080), [0])
+        self.assertEqual(render.missing_border(segs, 1080, 1920), [])
+
 
 class Classics(unittest.TestCase):
     def test_groups_clips_of_one_spot_and_drops_weak_ones(self):
