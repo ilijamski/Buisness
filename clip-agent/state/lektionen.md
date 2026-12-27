@@ -51,3 +51,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-27 Mittag, Reserve: Asset `6b302154065091f2aa00e3d2` (N3on, Babyface, 21,7 s) liegt noch bereit. Ungeschnitten: Kai erklaert Letitia Wright und Kollegen den Chat
   (VOD 2956741889 Sekunde 7808 bis 7845, "360,000 people watching"), Kai mit SZA (VOD 2309521518 Sekunde 25321), Kai bei 1,63 m im S.H.I.E.L.D.-Ausweis (VOD 2954217358 Sekunde 25530).
   Nicht genommen: Kai mit John Cena (McDonald's, wirkt wie Werbung), LeBron-Schuhe (Werbung), Kevin Hart und Druski (Schimpfwoerter), Deen Pizza (Beleidigungen).
+- 2026-12-27 Abend: Nutzer will auch Jynxzi. Drei Clips fertig (00:30, 28.12. 19:45 und 22:15), Layout `split`: Gesicht oben, Schachbrett oder Spiel unten.
+  Ab jetzt taeglich ein Jynxzi-Clip, wenn einer stark genug ist. Ausschnitt: Kamera unten rechts [0.72,0.62,0.28,0.354], Brett [0.208,0.12,0.4375,0.82].
+  Seine VODs tragen Zuschauer-Clips bis 55.000 Aufrufe. Weglassen: Mandy-Szene (GTA 6), "naked", Hotelzimmer mit einem Kind. Pruefen am 03.01.

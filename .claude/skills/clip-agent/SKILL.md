@@ -113,7 +113,7 @@ Standbildern (`ffmpeg … fps=2,tile=…`) nachsehen, bevor ein Hook es behaupte
   gern auch mit bekannten OnlyFans-Creatorinnen als Gast (Nutzer, 26.12.: gewollt, aber ohne Werbung dafuer). Der Clip zeigt das Gespraech oder den Streit, nicht den Koerper. Kein Begrapschen, keine Nacktheit, keine Werbung fuer
   Erwachsenenseiten, niemanden als OnlyFans-Model bezeichnen, der es nicht selbst oeffentlich sagt. TikTok sperrt solche Clips, das kostet mehr als es bringt.
 - **Nur die ganz Grossen** (Wunsch des Nutzers, 26.12.2026): international bekannte Streamer, etwa Top 5 je Plattform, dazu die vom Nutzer genannten
-  (N3on, Clavicular, Lacy, Togi). Kleinere kommen nur als Gast im Stream eines Grossen vor. Die Liste in der Config ist abschliessend;
+  (N3on, Clavicular, Lacy, Togi, seit 27.12. auch Jynxzi: moeglichst ein Clip am Tag). Kleinere kommen nur als Gast im Stream eines Grossen vor. Die Liste in der Config ist abschliessend;
   Neue nur, wenn sie in den Jahres- oder Monatslisten von Streams Charts (englischsprachig) unter den ersten zehn stehen.
 - **Event-Clips bevorzugen**: Award-Shows, Boxabende (Brand Risk, Stream Fighters), Premieren, Partys, Marathons, Reisen, Auftritte mit Hollywood-,
   Musik- oder Sportstars. `EVENT` in der Liste, Woerter unter `events` in der Config. Jeden Tag mindestens zwei Event- oder Stargast-Clips, wenn es starke gibt.
