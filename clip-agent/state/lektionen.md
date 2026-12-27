@@ -39,3 +39,8 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-26 Nacht: Speeds Korea-Stream (YouTube A9_aOWaeCt8, 26.12., 8,5 Mio. Aufrufe) nochmals versucht: LOGIN_REQUIRED, auf Twitch und Kick nichts davon gefunden.
   Zeitstempel aus den Kommentaren: 55:30 Hearts2Hearts, 1:08:00 Flirt (68 Likes), 3:00:20 fragt wieder nach Carmen (Running Gag, auch 2:21:08, 2:26:17, 5:44:07, 5:45:20),
   3:18:40 Giselle, 5:14:50 Youngji, 6:37:47 Mandarin mit Minnie. Kommt eine Aufnahme vom Nutzer, diese Stellen zuerst.
+- 2026-12-27 Live-Lauf: Beste Quelle war Clavicular live auf Kick (Termin fuer die Kiefer-OP, Ausraster ueber Haende im Gesicht), beides Minuten vorher noch ohne Clip.
+  `live.py` darf auf zwei Kick-Kanaelen gleichzeitig laufen, und schon waehrend der Aufnahme laesst sich eine Kopie der `live.ts` abhoeren. Nicht 18 Minuten warten.
+  Ausschnitte aus `live.ts` nie mit `-ss ... -c copy` holen: Bild und Ton starten dann versetzt, die Untertitel sind rund eine Sekunde daneben. Neu kodieren
+  (`-c:v libx264 -crf 14 -af aresample=async=1:first_pts=0`) und den fertigen Clip noch einmal abhoeren.
+  Kai/AMP-Polizei steht jetzt auf 27.12. 23:30, Clavicular "Haende" auf 28.12. 01:30. Reserve bleibt: Kai Marvel, Babyface.

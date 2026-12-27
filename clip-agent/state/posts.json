@@ -10,12 +10,12 @@
   "buffer_id": "6b2ea37b9150bd720a5388ac",
   "geplant": "2026-12-25T18:45:00+01:00",
   "zahlen": {
-   "aufrufe": 287,
+   "aufrufe": 289,
    "likes": 1,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -29,12 +29,12 @@
   "buffer_id": "6b2ea3813b7750b7eaa24427",
   "geplant": "2026-12-25T23:30:00+01:00",
   "zahlen": {
-   "aufrufe": 276,
+   "aufrufe": 278,
    "likes": 3,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -48,12 +48,12 @@
   "buffer_id": "6b2ea37e73b72b98a4c180ad",
   "geplant": "2026-12-26T03:30:00+01:00",
   "zahlen": {
-   "aufrufe": 310,
+   "aufrufe": 313,
    "likes": 9,
    "kommentare": 0,
    "geteilt": 3,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -79,12 +79,12 @@
   "buffer_id": "6b2ea9f29150bd720a55a8e0",
   "geplant": "2026-12-25T21:00:00+01:00",
   "zahlen": {
-   "aufrufe": 284,
-   "likes": 6,
+   "aufrufe": 286,
+   "likes": 7,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -98,12 +98,12 @@
   "buffer_id": "6b2f98e12b0a871074366d97",
   "geplant": "2026-12-26T18:30:00+01:00",
   "zahlen": {
-   "aufrufe": 229,
-   "likes": 12,
+   "aufrufe": 263,
+   "likes": 16,
    "kommentare": 0,
    "geteilt": 0,
-   "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "gespeichert": 1,
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -116,7 +116,14 @@
   "quelle": "vod",
   "buffer_id": "6b2f9b1a73b72b98a4122961",
   "geplant": "2026-12-26T21:00:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 338,
+   "likes": 5,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 1,
+   "stand": "2026-12-27T01:11+00:00"
+  }
  },
  {
   "quelle_id": "vod_2962715366_4490",
@@ -153,7 +160,7 @@
   "thema": "irl",
   "quelle": "vod",
   "buffer_id": "6b2f9c7f20526577bbbeb4f9",
-  "geplant": "2026-12-27T03:30:00+01:00",
+  "geplant": "2026-12-27T23:30:00+01:00",
   "zahlen": {},
   "dauer": 18.7
  },
@@ -168,12 +175,12 @@
   "buffer_id": "6b2fe4ee08ffecf39e864399",
   "geplant": "2026-12-26T17:10:00+01:00",
   "zahlen": {
-   "aufrufe": 273,
+   "aufrufe": 294,
    "likes": 16,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -187,12 +194,12 @@
   "buffer_id": "6b2fe3636a8dfd2bf747bf4b",
   "geplant": "2026-12-26T19:45:00+01:00",
   "zahlen": {
-   "aufrufe": 151,
-   "likes": 5,
+   "aufrufe": 253,
+   "likes": 9,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-26T20:43+00:00"
+   "stand": "2026-12-27T01:11+00:00"
   }
  },
  {
@@ -205,7 +212,14 @@
   "quelle": "vod",
   "buffer_id": "6b2fe524b240e18b8701d44b",
   "geplant": "2026-12-26T22:15:00+01:00",
-  "zahlen": {},
+  "zahlen": {
+   "aufrufe": 277,
+   "likes": 7,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 1,
+   "stand": "2026-12-27T01:11+00:00"
+  },
   "dauer": 19.0
  },
  {
@@ -244,7 +258,14 @@
   "dauer": 15.3,
   "buffer_id": "6b301f17eecc05c0d3a73f06",
   "geplant": "2026-12-26T23:30:00+01:00",
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 247,
+   "likes": 4,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-27T01:11+00:00"
+  }
  },
  {
   "quelle_id": "vod_01a2a48c-da00-71fb-bf14-e51aee20b1aa_3916",
@@ -283,6 +304,32 @@
   "dauer": 17.4,
   "buffer_id": "6b301f642b0a8710746b4ac3",
   "geplant": "2026-12-27T01:30:00+01:00",
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "live_clavicular_20261227_0113_jaw",
+  "streamer": "Clavicular",
+  "hook": "CLAVICULAR JUST GAVE A DATE FOR HIS JAW SURGERY",
+  "caption": "He said this live tonight 😳 Does he even need it? #clavicular #looksmaxxing #kick #streamer",
+  "layout": "blur",
+  "thema": "news",
+  "quelle": "live",
+  "buffer_id": "6b3068563b7750b7ea3ee407",
+  "geplant": "2026-12-27T03:30:00+01:00",
+  "dauer": 15.6,
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "live_clavicular_20261227_0114_face",
+  "streamer": "Clavicular",
+  "hook": "CLAVICULAR HATES GIRLS TOUCHING HIS FACE",
+  "caption": "He even knew this would get clipped 😭 Fair or too much? #clavicular #looksmaxxing #kick #streamer",
+  "layout": "blur",
+  "thema": "reaktion",
+  "quelle": "live",
+  "buffer_id": "6b3069abe8ca6160c70cc8ab",
+  "geplant": "2026-12-28T01:30:00+01:00",
+  "dauer": 17.1,
   "zahlen": {}
  }
 ]
