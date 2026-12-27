@@ -53,6 +53,8 @@
     {"name": "TheBurntPeanut", "twitch": "theburntpeanut", "suche": "theburntpeanut", "freigabe": "offen", "hinweis": "Laut Streams Charts 2026 meistgeschaut in den USA und Kanada. Viel derber Humor: nichts mit Beleidigungen gegen Gruppen."}
   ],
   "events": {
+    "star_bonus": 6,
+    "stars": ["lebron", "john cena", "kevin hart", "robert downey", "rdj", "drake", "snoop dogg", "serena williams", "sza", "ronaldo", "messi", "neymar", "mrbeast", "will smith", "the rock", "mike tyson", "tom holland", "letitia wright", "anthony mackie", "kevin feige", "travis scott", "nicki minaj", "cardi b", "rihanna", "billie eilish", "tyla", "jackie chan", "stephen curry", "ice spice", "mark zuckerberg", "elon musk", "bts", "blackpink", "justin bieber", "druski", "ksi", "jake paul", "logan paul"],
     "bonus": 3,
     "worte": ["awards", "boxing", "brand risk", "fight night", "red carpet", "streamer university", "mafiathon", "marathon", "party", "premiere", "world cup", "secret santa", "avengers", "marvel", "robert downey", "feat.", "special guest", "announcement"],
     "archiv_ab_aufrufen": 20000

@@ -78,6 +78,9 @@ class Facecam(unittest.TestCase):
         m = {"wert": 5.0, "clips": [{"titel": "Speed at the Streamer AWARDS"}]}
         self.assertEqual(moments.event_bonus(m, None, ev)["wert"], 8.0)
         self.assertEqual(moments.event_bonus({"wert": 5.0, "clips": []}, "just chatting", ev)["wert"], 5.0)
+        ev = {**ev, "star_bonus": 6, "stars": ["lebron", "sza"]}
+        self.assertEqual(moments.event_bonus({"wert": 5.0, "clips": []}, "KAI X LEBRON JAMES", ev)["wert"], 11.0)
+        self.assertIsNone(moments.star_name("at the plaza szabo", ev))
 
     def test_laenge_kurz_oder_lang(self):
         cfg = json.loads((Path(__file__).parent.parent / "config.json").read_text())

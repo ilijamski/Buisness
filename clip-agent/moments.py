@@ -128,7 +128,14 @@ def event_bonus(m, title, events):
     """Events und Stargaeste zuerst: Zuschlag, wenn VOD- oder Clip-Titel ein Event-Wort enthaelt."""
     text = " ".join([title or "", *(c["titel"] or "" for c in m["clips"])]).lower()
     hit = next((w for w in events.get("worte", []) if w in text), None)
-    return {**m, "event": hit, "wert": round(m["wert"] + events["bonus"], 1)} if hit else {**m, "event": None}
+    star = star_name(text, events)
+    bonus = events.get("star_bonus", 0) if star else events["bonus"] if hit else 0
+    return {**m, "event": star or hit, "wert": round(m["wert"] + bonus, 1)}
+
+
+def star_name(text, events):
+    """Weltstar im Titel: der erste Clip damit (Robert Downey Jr. bei Kai Cenat) lief dreimal so gut wie alle anderen."""
+    return next((n for n in events.get("stars", []) if re.search(rf"\b{re.escape(n)}\b", (text or "").lower())), None)
 
 
 def learned(m, own):
@@ -143,11 +150,11 @@ def classics(login, minimum=1000, periods=("LAST_MONTH", "ALL_TIME")):
     from scout import gql
     marks = {}
     for period in periods:
-        user = gql('{user(login:"%s"){clips(first:100,criteria:{period:%s,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id}}}}}}' % (login, period))["user"]
+        user = gql('{user(login:"%s"){clips(first:100,criteria:{period:%s,sort:VIEWS_DESC}){edges{node{slug title viewCount videoOffsetSeconds video{id title}}}}}}' % (login, period))["user"]
         for n in (e["node"] for e in user["clips"]["edges"]):
             if n["video"] and n["videoOffsetSeconds"] is not None:
                 marks[n["slug"]] = {"id": "twitch_" + n["slug"], "titel": n["title"], "views": n["viewCount"],
-                                    "vod_sekunde": n["videoOffsetSeconds"], "vod_id": n["video"]["id"]}
+                                    "vod_sekunde": n["videoOffsetSeconds"], "vod_id": n["video"]["id"], "vod_titel": n["video"].get("title")}
     return group_classics(list(marks.values()), minimum)
 
 
@@ -160,7 +167,7 @@ def group_classics(marks, minimum):
         used |= {x["id"] for x in near}
         if sum(x["views"] for x in near) >= minimum:
             vod = {"id": c["vod_id"], "url": f"https://www.twitch.tv/videos/{c['vod_id']}", "live": False, "plattform": "twitch"}
-            out.append({**moment(vod, c["vod_sekunde"] + 20, 1.0, near, None, None, []), "archiv": True})
+            out.append({**moment(vod, c["vod_sekunde"] + 20, 1.0, near, None, None, []), "archiv": True, "vod_titel": c.get("vod_titel")})
     return out
 
 
@@ -201,15 +208,18 @@ def main():
     for s in ohne:
         if logins.get(s["name"]):
             try:
-                old += [event_bonus({"streamer": s["name"], **m}, None, events) for m in classics(logins[s["name"]])]
+                old += [event_bonus({"streamer": s["name"], **m}, m["vod_titel"], events) for m in classics(logins[s["name"]])]
             except Exception as e:
                 print(f"! {s['name']} (Archiv): {str(e)[:160]}", file=sys.stderr)
     # Auch bei frischem VOD: was im letzten Monat nachweislich viral ging, vor allem Events.
     for s, v in jobs:
         if logins.get(s["name"]):
             try:
-                old += [event_bonus({"streamer": s["name"], **m}, None, events)
-                        for m in classics(logins[s["name"]], events["archiv_ab_aufrufen"], ("LAST_MONTH",)) if m["vod_id"] != v["id"]]
+                viral = [m for m in classics(logins[s["name"]], events["archiv_ab_aufrufen"]) if m["vod_id"] != v["id"]]
+                month = {c["id"] for m in classics(logins[s["name"]], events["archiv_ab_aufrufen"], ("LAST_MONTH",)) for c in m["clips"]}
+                # Aelter als ein Monat nur mit einem Weltstar im Titel.
+                old += [event_bonus({"streamer": s["name"], **m}, m["vod_titel"], events) for m in viral
+                        if any(c["id"] in month for c in m["clips"]) or star_name(" ".join([m["vod_titel"] or "", *(c["titel"] or "" for c in m["clips"])]), events)]
             except Exception as e:
                 print(f"! {s['name']} (Monat): {str(e)[:160]}", file=sys.stderr)
     posts = load()

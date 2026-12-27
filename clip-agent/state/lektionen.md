@@ -44,3 +44,10 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Ausschnitte aus `live.ts` nie mit `-ss ... -c copy` holen: Bild und Ton starten dann versetzt, die Untertitel sind rund eine Sekunde daneben. Neu kodieren
   (`-c:v libx264 -crf 14 -af aresample=async=1:first_pts=0`) und den fertigen Clip noch einmal abhoeren.
   Kai/AMP-Polizei steht jetzt auf 27.12. 23:30, Clavicular "Haende" auf 28.12. 01:30. Reserve bleibt: Kai Marvel, Babyface.
+- 2026-12-27 Mittag: Kai Cenat mit Robert Downey Jr. hat nach rund neun Stunden 846 Aufrufe, alle anderen stehen bei 240 bis 350. Erster Clip ueber der Testgruppe,
+  aber nur ein einziger. Geaendert (die eine Verbesserung heute): `moments.py` erkennt Weltstars in VOD- und Clip-Titeln (`stars` und `star_bonus` in der Config)
+  und sucht sie bei allen Twitch-Streamern auch in aelteren Clips. Heute drei Star-Clips auf 18:30, 21:00 und 23:30, schwaechere auf den 28.12. verschoben.
+  Pruefen am 03.01.: liegen `stargast` und `event` im Median ueber dem Rest? Wenn nicht, `star_bonus` von 6 auf 3 senken.
+- 2026-12-27 Mittag, Reserve: Asset `6b302154065091f2aa00e3d2` (N3on, Babyface, 21,7 s) liegt noch bereit. Ungeschnitten: Kai erklaert Letitia Wright und Kollegen den Chat
+  (VOD 2956741889 Sekunde 7808 bis 7845, "360,000 people watching"), Kai mit SZA (VOD 2309521518 Sekunde 25321), Kai bei 1,63 m im S.H.I.E.L.D.-Ausweis (VOD 2954217358 Sekunde 25530).
+  Nicht genommen: Kai mit John Cena (McDonald's, wirkt wie Werbung), LeBron-Schuhe (Werbung), Kevin Hart und Druski (Schimpfwoerter), Deen Pizza (Beleidigungen).
