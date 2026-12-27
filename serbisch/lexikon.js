@@ -145,9 +145,9 @@ function formsBody() {
   if (!norm(fq)) return `<div class="chips">${FTRY.map(w => `<button class="chip" data-fw="${w}">${esc(w)}</button>`).join('')}</div><p class="dim">${LEX.list.length.toLocaleString('de-DE')} Wörter. Formen aus dem Lexikon <a href="http://hdl.handle.net/11356/1233" target="_blank" rel="noopener">srLex 1.3</a>, Bedeutungen teils aus <a href="https://kaikki.org" target="_blank" rel="noopener">Wiktionary</a>, beide unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA</a>.</p>`;
   const e = fhits[fpick], sg = suggest(fq).filter(x => !fhits.includes(x));
   const more = sg.length ? `<div class="chips"><span class="dim">Ähnlich:</span>${sg.map(x => `<button class="chip" data-fw="${esc(x.w)}" lang="sr">${esc(T(x.w))}</button>`).join('')}</div>` : '';
-  if (!e) return `<p>Dieses Wort habe ich nicht gefunden. Prüfe die Schreibweise.</p>${more}${ask ? '<button class="btn soft" data-fask="1">Vuk danach fragen</button><div id="fask"></div>' : ''}`;
+  if (!e) return `<p>Dieses Wort habe ich nicht gefunden. Prüfe die Schreibweise.</p>${more}${ask ? '<button class="btn soft" data-fask="1">Claude danach fragen</button><div id="fask"></div>' : ''}`;
   const tabs = fhits.length > 1 ? `<div class="chips" role="group" aria-label="Treffer">${fhits.map((x, i) => `<button class="chip" data-fp="${i}" aria-pressed="${i === fpick}"><span lang="sr">${esc(T(x.w))}</span> <small>${esc((meaning(x) || KIND[x.k]).split(',')[0].slice(0, 24))}</small></button>`).join('')}</div>` : '';
-  return `${tabs}${formsHtml(e, fse && e.k === 'V')}<div class="row">${tasks(e).length ? '<button class="btn sun" data-fdo="1">Dieses Wort üben</button>' : ''}${e.k === 'V' ? `<button class="btn soft" data-fse="1" aria-pressed="${fse}">${fse ? 'Ohne se zeigen' : 'Mit se zeigen'}</button>` : ''}${ask ? '<button class="btn soft" data-fask="1">Beispielsätze von Vuk</button>' : ''}</div><div id="fask"></div>${voice || clipOf(e.w) ? '' : '<p class="dim">Für dieses Wort gibt es keine Aufnahme, und dein Gerät hat keine serbische Stimme.</p>'}${more}`;
+  return `${tabs}${formsHtml(e, fse && e.k === 'V')}<div class="row">${tasks(e).length ? '<button class="btn" data-fdo="1">Dieses Wort üben</button>' : ''}${e.k === 'V' ? `<button class="btn soft" data-fse="1" aria-pressed="${fse}">${fse ? 'Ohne se zeigen' : 'Mit se zeigen'}</button>` : ''}${ask ? '<button class="btn soft" data-fask="1">Beispielsätze von Claude</button>' : ''}</div><div id="fask"></div>${voice || clipOf(e.w) ? '' : '<p class="dim">Für dieses Wort gibt es keine Aufnahme, und dein Gerät hat keine serbische Stimme.</p>'}${more}`;
 }
 const drawForms = () => { const r = $('#fres'); if (r) r.innerHTML = formsBody(); };
 function search(v) { fq = v; fpick = 0; if (LEX && norm(v)) { fhits = findForms(v); if (!fhits.length) { const g = guess(v); fhits = g ? [g] : []; } fse = / se$/.test(norm(v)); } drawForms(); }
@@ -159,7 +159,7 @@ $('#main').addEventListener('click', e => {
   else if (d.fdo) drill(fhits[fpick]); else if (d.fre) drawForms(); else if (d.fask) askWord(b); else if (d.form) showForms(d.form);
 });
 async function askWord(b) {
-  const box = $('#fask'), w = fhits[fpick]?.w || norm(fq), mine = fq; b.disabled = true; box.innerHTML = '<p>Vuk überlegt …</p>';
+  const box = $('#fask'), w = fhits[fpick]?.w || norm(fq), mine = fq; b.disabled = true; box.innerHTML = '<p>Claude überlegt …</p>';
   try {
     const r = await ask.json(`Du hilfst in einer Serbisch-Lernapp für Deutschsprachige. Erkläre das serbische Wort ${JSON.stringify(w.slice(0, 40))} (Standardserbisch, Ekavisch, lateinische Schrift). Gib drei kurze, natürliche Beispielsätze auf Niveau ${S.opt.lvl} mit verschiedenen Personen oder Fällen. Wenn es das Wort nicht gibt, lass "saetze" leer und sag es in "info". Antworte nur mit JSON: {"de":"deutsche Bedeutung","info":"ein kurzer Hinweis zum Gebrauch auf Deutsch","saetze":[{"sr":"","de":""}]}`, { cache: true });
     if (fq !== mine || !box.isConnected) return;
@@ -195,12 +195,12 @@ const lexOf = w => { if (!LEX || /\s/.test(w.sr)) return null; const b = w.sr.to
 /* Formaufgaben zu den Wörtern einer Einheit, passend zum Niveau */
 function unitTasks(us, n, typed) {
   const lv = Math.max(...us.map(u => LV(u.level))), seen = new Set, out = [];
-  for (const w of shuffle(us.flatMap(u => u.words))) { const e = lexOf(w); if (!e || seen.has(e.w)) continue; const t = tasks(e).filter(x => x.lv <= lv && !(x.sol[0].toLowerCase() === e.w.toLowerCase())); if (!t.length) continue; seen.add(e.w); out.push({ t: 'wform', f: sample(t, 1)[0], de: w.de, typed }); if (out.length === n) break; }
+  for (const w of shuffle(us.flatMap(u => u.all))) { const e = lexOf(w); if (!e || seen.has(e.w)) continue; const t = tasks(e).filter(x => x.lv <= lv && !(x.sol[0].toLowerCase() === e.w.toLowerCase())); if (!t.length) continue; seen.add(e.w); out.push({ t: 'wform', f: sample(t, 1)[0], de: w.de, typed }); if (out.length === n) break; }
   return out;
 }
 function drill(e) {
   const t = shuffle(tasks(e)), de = meaning(e) || e.en;
-  session({ exs: [...t.slice(0, 5).map(f => ({ t: 'wform', f, de })), ...t.slice(3, 10).map(f => ({ t: 'wform', f, de, typed: 1 }))], pat: 4, again: () => drill(e) });
+  session({ exs: [...t.slice(0, 5).map(f => ({ t: 'wform', f, de })), ...t.slice(3, 10).map(f => ({ t: 'wform', f, de, typed: 1 }))], again: () => drill(e) });
 }
 EX.wform = (c, x) => {
   const { f } = x, e = f.e, full = (f.pre.replace(/^\(.+?\) /, '') + f.sol[0] + f.post), sayIt = clipOf(full) ? full : f.sol[0];

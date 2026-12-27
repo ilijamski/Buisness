@@ -11,61 +11,20 @@ const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b lang="sr">$1</b>');
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); };
 
 const IC = {
-  learn: '<path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path fill="var(--bg)" d="M6 7h3v2H6zM15 7h3v2h-3zM6 11h3v2H6zM15 11h3v2h-3z"/>',
-  play: '<path d="M7 5h10v2h3v3h2v8h-5v-3H7v3H2v-8h2V7h3z"/><path fill="var(--bg)" d="M6 9h2v2h2v2H8v1H6v-1H5v-2h1zM15 10h2v2h-2z"/>',
-  read: '<path d="M2 5h8v2h1V5h11v14H13v2h-2v-2H2z"/><path fill="var(--bg)" d="M5 8h4v2H5zM5 12h4v2H5zM15 8h4v2h-4zM15 12h4v2h-4z"/>',
-  find: '<path d="M7 3h7v2h2v2h2v6h-2v2h2v2h2v2h2v3h-3v-2h-2v-2h-2v-2H9v-2H7v-2H5V7h0V5h2z"/><path fill="var(--bg)" d="M9 7h5v5H9z"/>',
-  me: '<path d="M8 3h8v2h2v6h-2v2H8v-2H6V5h2zM4 15h16v6H4z"/>',
-  spk: '<path d="M3 9h4V7h2V5h3v14H9v-2H7v-2H3zM14 9h2v6h-2zM18 6h2v12h-2z"/>',
-  slow: '<path d="M7 8h8v2h2v3h2V9h3v5h-2v2h-2v3h-3v-2H9v2H6v-3H2v-3h2v-3h3z"/>',
-  x: '<path d="M4 4h4v2h2v2h4V6h2V4h4v4h-2v2h-2v4h2v2h2v4h-4v-2h-2v-2h-4v2H8v2H4v-4h2v-2h2v-4H6V8H4z"/>',
-  ok: '<path d="M3 12h3v2h2v2h3v-2h2v-2h2v-2h2V8h2V6h3v3h-2v3h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H3z"/>',
-  star: '<path d="M10 2h4v4h2v2h6v4h-2v2h-2v3h2v5h-4v-2h-3v-2h-2v2H8v2H4v-5h2v-3H4v-2H2V8h6V6h2z"/>',
-  words: '<path d="M3 4h12v10H9v2H7v2H4v-4H3z"/><path d="M17 8h4v9h-1v4h-3v-2h-2v-2h-4v-1h6z"/>',
-  sent: '<path d="M2 5h9v5H2zM13 5h9v5h-9zM2 13h6v5H2zM10 13h12v5H10z"/>',
-  form: '<path d="M4 3h16v4H4zM4 10h7v11H4zM13 10h7v4h-7zM13 17h7v4h-7z"/>',
-  crown: '<path d="M2 6h3v3h2v2h2V8h1V4h4v4h1v3h2V9h2V6h3v14H2z"/>',
-  test: '<path d="M4 2h13v3h3v17H4z"/><path fill="var(--bg)" d="M7 7h2v2h2V7h2V5h2v2h-2v2h-2v2H9V9H7zM7 14h10v2H7zM7 18h7v2H7z"/>',
-  mic: '<path d="M9 2h6v12H9zM5 10h2v5h2v2h6v-2h2v-5h2v7h-2v2h-4v3h-2v-3H7v-2H5z"/>',
+  learn: '<path d="M4 5h6M4 12h6M4 19h6M14 5h6M14 12h6M14 19h6"/>',
+  play: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.500 10.500v4M5.500 12.500h4M16 11.500h.01M18 14h.01"/>',
+  read: '<path d="M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zM12 6.500v13"/>',
+  find: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',
+  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/>',
+  spk: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.500 4.500 0 010 6M18.500 6.500a8 8 0 010 11"/>',
+  slow: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/>',
 };
-const ic = n => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC[n]}</svg>`;
-const stars = n => `<div class="stars" aria-label="${n} von 3 Sternen">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" fill="${i <= n ? '#ffc52e' : 'var(--panel2)'}">${IC.star}</svg>`).join('')}</div>`;
-
-/* Vuk, der Wolf */
-function wolf(mood = 'hi') {
-  const eye = x => mood === 'happy' ? `<path d="M${x - 13} 104q13-17 26 0" fill="none" stroke="#1a1030" stroke-width="6" stroke-linecap="round"/>`
-    : `<path d="M${x - 14} 98l14-10 14 10-14 12z" fill="#ffc52e"/><circle cx="${x + (mood === 'hi' ? 2 : 0)}" cy="${mood === 'sad' ? 101 : 98}" r="5.5" fill="#1a1030"/>` + (mood === 'sad' ? `<path d="M${x - 16} ${x < 100 ? 92 : 80}L${x + 16} ${x < 100 ? 80 : 92}" stroke="#1a1030" stroke-width="5"/>` : '');
-  const mouth = { hi: '<path d="M100 152v9q-14 12-24 1M100 161q14 12 24 1" fill="none" stroke="#1a1030" stroke-width="4.5" stroke-linecap="round"/>', happy: '<path d="M78 158h44q-4 25-22 25t-22-25z" fill="#8f0c1d"/><path d="M90 175q10-8 20 0-4 8-10 8t-10-8z" fill="#ff8b8b"/>', sad: '<path d="M80 170q20-16 40 0" fill="none" stroke="#1a1030" stroke-width="4.5" stroke-linecap="round"/>' }[mood];
-  const d = (x, c) => `<path fill="${c}" d="M${x} 214l9-9 9 9-9 9z"/>`;
-  return `<svg class="wolf" viewBox="0 0 200 240" role="img" aria-label="Vuk, der Wolf"><path d="M18 240q4-46 44-54h76q40 8 44 54z" fill="#33437f"/><path d="M100 240h82q-4-46-44-54h-38z" fill="#29366b"/>
-<path d="M34 12l46 44-46 48z" fill="#33437f"/><path d="M42 34l26 26-24 26z" fill="#e98b8b"/><path d="M166 12l-46 44 46 48z" fill="#29366b"/><path d="M158 34l-26 26 24 26z" fill="#c96d74"/>
-<path d="M62 46h76l32 48-8 42-34 38-28 16-28-16-34-38-8-42z" fill="#4a5fae"/><path d="M100 46h38l32 48-8 42-34 38-28 16z" fill="#3c4f97"/><path d="M100 46l15 36-15 28-15-28z" fill="#6f84d2"/>
-<path d="M30 118l42 2 28 22 28-22 42-2-8 20-34 38-28 16-28-16-34-38z" fill="#eef1fd"/><path d="M100 142l28-22 42-2-8 20-34 38-28 16z" fill="#cdd7f6"/>
-${eye(66)}${eye(134)}<path d="M84 136h32l-5 13-11 7-11-7z" fill="#1a1030"/><path d="M89 139h11v4h-9z" fill="#5b5480"/>${mouth}
-<path d="M44 193q56 26 112 0l6 34q-62 24-124 0z" fill="#ffc52e"/><path d="M100 206q30 0 56-13l6 34q-30 11-62 11z" fill="#f2a81d"/>${d(48, '#8f0c1d')}${d(70, '#1d2b6b')}${d(92, '#8f0c1d')}${d(114, '#1d2b6b')}${d(136, '#8f0c1d')}</svg>`;
-}
-
-/* Ćilim-Muster: kleine Pixelkachel, je Einheit anders */
-const RUGS = [['#c4162a', '#ffc52e', '#1d2b6b', '#fff'], ['#1d2b6b', '#fff', '#c4162a', '#ffc52e'], ['#ffc52e', '#c4162a', '#fff', '#1d2b6b'], ['#8f0c1d', '#fff', '#ffc52e', '#1d2b6b'], ['#0f6e6e', '#ffc52e', '#fff', '#c4162a']];
-const rugCache = {};
-function rug(n, pale) {
-  const key = n + (pale ? 'p' : '') + (pale && dark());
-  if (rugCache[key]) return rugCache[key];
-  const c = document.createElement('canvas'), W = 14 + (n % 3) * 2, H = 9; c.width = W; c.height = H;
-  const g = c.getContext('2d'), pal = RUGS[n % RUGS.length], m = W / 2;
-  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
-    const dx = Math.min(Math.abs(x - m), W - Math.abs(x - m)), dy = Math.abs(y - 4);
-    const v = [dx + dy, Math.max(dx, dy) + (dx + dy) % 2, dx + dy * 2, Math.abs(dx - dy), dx * dy % 5 + dy][(n * 7 + (n / 5 | 0)) % 5];
-    g.fillStyle = y === 0 || y === H - 1 ? pal[1] : pal[(v >> (n % 2)) % 4]; g.fillRect(x, y, 1, 1);
-  }
-  if (pale) { g.globalCompositeOperation = 'source-over'; g.fillStyle = dark() ? 'rgba(45,18,25,.84)' : 'rgba(255,248,246,.84)'; g.fillRect(0, 0, W, H); }
-  return rugCache[key] = `url(${c.toDataURL()})`;
-}
-const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
-
+const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 /* ───── Lernstand ───── */
 const KEY = 'serbisch-vuk-1';
-const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, ex: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1' } });
+const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, ex: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1', dir: 'sd', f: '' } });
 let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, opt: { ...S.opt, ...o.opt } }; } catch { }
 let cloud = null, dirty = false, busy = false;
@@ -79,7 +38,7 @@ function merge(o) {
   const max = (a, b) => { for (const k in b) a[k] = Math.max(a[k] || 0, b[k]); };
   S.pts = Math.max(S.pts, o.pts || 0); max(S.log, o.log || {}); max(S.g, o.g || {}); max(S.st, o.st || {}); max(S.v, o.v || {}); max(S.ex, o.ex || {});
   if (o.sk && (o.sk.last > S.sk.last || (o.sk.last === S.sk.last && o.sk.n > S.sk.n))) S.sk = { ...o.sk };
-  for (const k in o.done || {}) S.done[k] = STEPS.map((_, i) => i).map(i => Math.max(S.done[k]?.[i] || 0, o.done[k][i] || 0));
+  for (const k in o.done || {}) S.done[k] = [...Array(SLOTS).keys()].map(i => Math.max(S.done[k]?.[i] || 0, o.done[k][i] || 0));
   for (const k in o.w || {}) if (!S.w[k] || o.w[k][1] > S.w[k][1]) S.w[k] = [...o.w[k]];
   S.err = [...new Set([...S.err, ...(o.err || [])])].slice(-40); S.name ||= o.name || '';
 }
@@ -93,9 +52,10 @@ function addPts(n) {
 const streak = () => S.sk.last >= dayNum() - 1 ? S.sk.n : 0;
 const GAP = [0, 1, 2, 4, 8, 16, 35];
 function mark(k, ok) { const b = S.w[k]?.[0] || 0, n = ok ? Math.min(6, b + 1) : 0; S.w[k] = [n, dayNum() + GAP[n]]; }
-const ALLW = UNITS.flatMap(u => u.words.map(w => ({ ...w, u: u.id, lv: u.level, k: u.id + ':' + w.sr })));
+const ALLW = UNITS.flatMap(u => u.all.map(w => ({ ...w, u: u.id, lv: u.level, k: u.id + ':' + w.sr })));
 const BYK = Object.fromEntries(ALLW.map(w => [w.k, w]));
 UNITS.forEach((u, i) => { u.n = i; u.sents.forEach((s, j) => { s.u = u.id; s.k = u.id + '#' + j; }); });
+const BYU = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const BYS = Object.fromEntries(UNITS.flatMap(u => u.sents.map(s => [s.k, s])));
 const due = () => ALLW.filter(w => S.w[w.k] && S.w[w.k][1] <= dayNum());
 
@@ -151,6 +111,13 @@ function check(input, sols) {
   if (sols.some(c => srt(c) === srt(u))) return 'order';
   return 'no';
 }
+/* Deutsche Eingabe: Artikel, Klammern und Groß-/Kleinschreibung sind egal, ein Tippfehler ist erlaubt */
+function deOk(input, de) {
+  const n = s => s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[^\p{L}\d\s]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^(der|die|das|ein|eine|sich) (?=.)/, '');
+  const u = n(input), all = [n(de), ...de.replace(/\([^)]*\)/g, '').split(/[,;/]/).map(n)].filter(Boolean); if (all.includes(u)) return 'ok';
+  return all.some(a => a.length > 4 && lev(a, u) === 1) ? 'dia' : 'no';
+}
+const lev = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; };
 const diff = (user, sol) => { const w = new Set(norm(sol).split(' ')); return `<span class="diff">${user.trim().split(/\s+/).map(x => w.has(norm(x)) ? esc(x) : `<u>${esc(x)}</u>`).join(' ')}</span>`; };
 
 /* ───── Bühne ───── */
@@ -174,12 +141,6 @@ document.addEventListener('keydown', e => {
 const GEN = { m: 'männlich', f: 'weiblich', n: 'sächlich' };
 const options = (w, pool, f, n = 3) => shuffle([w, ...sample(uniq(pool.filter(x => f(x) !== f(w) && x.sr !== w.sr), f), n)]);
 const EX = {
-  cards(c, x) {
-    c.body.innerHTML = `<p class="task">Neue Wörter: Tippe jedes an, höre zu und sprich es laut nach.</p><div class="words">${x.words.map((w, i) => `<button class="word" data-i="${i}"><span class="e">${w.e}</span><b lang="sr">${esc(T(w.sr))}</b><span>${esc(w.de)}</span>${w.g ? `<small>${GEN[w.g]}</small>` : ''}</button>`).join('')}</div>`;
-    c.main('Weiter', () => c.next()); const btn = $('.btn', c.foot); btn.disabled = true; let n = new Set;
-    $$('.word', c.body).forEach(b => b.onclick = () => { sayW(x.words[b.dataset.i]); b.classList.add('seen'); n.add(b.dataset.i); if (n.size === x.words.length) btn.disabled = false; });
-  },
-  rule(c, x) { c.body.innerHTML = ruleHtml(x.u); c.main('Verstanden, weiter', () => c.next()); },
   choose(c, x) { // ask: audio | sr | de
     const w = x.w, toDe = x.ask !== 'de', opts = options(w, x.pool, toDe ? o => o.de : o => o.sr);
     c.body.innerHTML = `<p class="task">${{ audio: 'Was hörst du?', sr: 'Was bedeutet das?', de: 'Wie heißt das auf Serbisch?' }[x.ask]}</p>
@@ -212,7 +173,7 @@ const EX = {
   },
   mean(c, x) {
     const s = x.s, opts = options(s, x.pool, o => o.de, 2);
-    c.body.innerHTML = `<p class="task">Höre den Satz. Was bedeutet er?</p><div class="row">${spk('u-' + s.u, s.sr, 1)}${slowBtn('u-' + s.u, s.sr)}</div><div class="opts">${opts.map(o => `<button class="opt">${esc(o.de)}</button>`).join('')}</div>`; sayS(s);
+    c.body.innerHTML = `<p class="task">${x.text ? 'Was bedeutet der Satz?' : 'Höre den Satz. Was bedeutet er?'}</p>${x.text ? `<div class="row">${spk('u-' + s.u, s.sr)}<span class="big" style="flex:1">${sr(s.sr)}</span></div>` : `<div class="row">${spk('u-' + s.u, s.sr, 1)}${slowBtn('u-' + s.u, s.sr)}</div>`}<div class="opts">${opts.map(o => `<button class="opt">${esc(o.de)}</button>`).join('')}</div>`; sayS(s);
     pickOne(c, opts.indexOf(s), ok => { miss(s, ok); return { sol: `${sr(s.sr)}<br>${esc(s.de)}`, say: ['u-' + s.u, s.sr] }; });
   },
   gap(c, x) {
@@ -226,6 +187,32 @@ const EX = {
   },
   type(c, x) { const s = x.s; c.body.innerHTML = `<p class="task">Übersetze ins Serbische.</p><div class="big">${esc(s.de)}</div>${field()}`; typed(c, v => judge(c, v, s)); },
   dict(c, x) { const s = x.s; c.body.innerHTML = `<p class="task">Diktat: Schreibe, was du hörst.</p><div class="row">${spk('u-' + s.u, s.sr, 1)}${slowBtn('u-' + s.u, s.sr)}</div>${field()}`; sayS(s); typed(c, v => judge(c, v, s, [norm(s.sr)])); },
+  buildDe(c, x) { // serbischer Satz, deutsche Bausteine
+    const s = x.s, clean = d => d.replace(/\([^)]*\)/g, '').replace(/[„“?!.,:;]/g, ' ').replace(/\s+/g, ' ').trim(), words = clean(s.de).split(' '), other = sample(BYU[s.u].sents.filter(o => o !== s), 4).flatMap(o => clean(o.de).split(' ')).filter(w => !words.some(q => q.toLowerCase() === w.toLowerCase()));
+    const tiles = shuffle([...words, ...[...new Set(other)].slice(0, 2)]), used = [];
+    c.body.innerHTML = `<p class="task">Übersetze ins Deutsche.</p><div class="row">${spk('u-' + s.u, s.sr)}<span class="big" style="flex:1">${sr(s.sr)}</span></div><div class="line" aria-label="Dein Satz"></div><div class="bank">${tiles.map((w, i) => `<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div>`; sayS(s);
+    const line = $('.line', c.body), bank = $$('.bank .tile', c.body), draw = () => { line.innerHTML = used.map(i => `<button class="tile" data-i="${i}">${esc(tiles[i])}</button>`).join(''); bank.forEach((b, i) => b.classList.toggle('u', used.includes(i))); $('.btn', c.foot).disabled = !used.length; };
+    c.main('Prüfen', () => {
+      line.onclick = $('.bank', c.body).onclick = null; const u = used.map(i => tiles[i]).join(' ').toLowerCase(), t = words.join(' ').toLowerCase(), so = v => v.split(' ').sort().join(' '), ok = u === t, near = !ok && so(u) === so(t); miss(s, ok || near);
+      c.result(ok, { sol: esc(s.de), say: ['u-' + s.u, s.sr], msg: near ? 'Alle Wörter stimmen, üblich ist diese Reihenfolge' : '', noRetry: near, soft: near, q: T(s.sr) });
+    }); draw();
+    $('.bank', c.body).onclick = e => { const b = e.target.closest('.tile'); if (b) { used.push(+b.dataset.i); draw(); } };
+    line.onclick = e => { const b = e.target.closest('.tile'); if (b) { used.splice(used.indexOf(+b.dataset.i), 1); draw(); } };
+  },
+  flash(c, x) { // Karteikarte
+    const w = x.w, sd = x.dir === 'sd', de = `<b>${esc(w.de)}</b>`, se = `<b lang="sr">${esc(T(w.sr))}</b>${w.g ? `<small>${GEN[w.g]}</small>` : ''}`; let open = false;
+    c.body.innerHTML = `<p class="task">${sd ? 'Was heißt das auf Deutsch?' : 'Wie heißt das auf Serbisch?'}</p><button class="fc"></button>`; const f = $('.fc', c.body);
+    const draw = () => f.innerHTML = open ? `${sd ? de : se}<small>${sd ? sr(w.sr) : esc(w.de)}</small>` : `<span class="e">${w.e}</span>${sd ? se : de}<small>Tippe zum Umdrehen</small>`;
+    const turn = () => { open = !open; draw(); if (open !== sd) sayW(w); if (open) { c.foot.firstElementChild.innerHTML = '<div class="opts two"><button class="btn soft">Noch üben</button><button class="btn">Wusste ich</button></div>'; $$('.btn', c.foot).forEach((b, i) => b.onclick = () => { mark(w.k, !!i); c.count(!!i); }); } };
+    f.onclick = turn; draw(); if (sd) sayW(w); c.main('Umdrehen', turn);
+  },
+  typeW(c, x) { // Wort übersetzen und tippen
+    const w = x.w, sd = x.dir === 'sd'; c.body.innerHTML = `<p class="task">${sd ? 'Schreibe die deutsche Bedeutung.' : 'Schreibe das Wort auf Serbisch.'}</p>${sd ? `<div class="row">${spk('u-' + w.u, w.sr)}<span class="big">${sr(w.sr)}</span></div>` : `<div class="big">${w.e} ${esc(w.de)}</div>`}${field(sd)}`; if (sd) sayW(w);
+    typed(c, v => {
+      const r = sd ? deOk(v, w.de) : check(v, ALLW.filter(o => o === w || o.de.split(/, ?/).some(d => w.de.split(/, ?/).includes(d))).map(o => norm(o.sr))), ok = r === 'ok' || r === 'dia'; mark(w.k, ok); if (!sd) sayW(w);
+      c.result(ok, { sol: `${sr(w.sr)} = ${esc(w.de)}`, say: ['u-' + w.u, w.sr], user: v, msg: r === 'dia' ? sd ? 'Richtig, achte auf die Schreibweise' : 'Richtig, achte auf die Häkchen' : '' });
+    });
+  },
   right(c, x) { // Stimmt der Satz?
     const s = x.s, good = Math.random() < .5, form = good ? s.gap : s.x[0];
     c.body.innerHTML = `<p class="task">Ist dieser Satz richtig?</p><div class="big" lang="sr">${esc(T(s.pre + form + s.post))}</div><p>${esc(s.de)}</p><div class="opts two"><button class="opt">Richtig</button><button class="opt">Falsch</button></div>`;
@@ -258,7 +245,7 @@ function pickOne(c, right, fin) {
   const os = $$('.opts .opt', c.body);
   os.forEach((o, i) => o.onclick = () => { os.forEach(q => q.disabled = true); os[right].classList.add('r', 'pop'); if (i !== right) o.classList.add('w'); c.result(i === right, fin(i === right)); });
 }
-const field = () => `<input class="in" id="answer" lang="sr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf Serbisch" aria-label="Deine Antwort"><div class="keys" aria-label="Sonderzeichen">${[...'čćšžđ'].map(k => `<button type="button">${k}</button>`).join('')}</div>`;
+const field = de => de ? '<input class="in" id="answer" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf Deutsch" aria-label="Deine Antwort">' : `<input class="in" id="answer" lang="sr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf Serbisch" aria-label="Deine Antwort"><div class="keys" aria-label="Sonderzeichen">${[...'čćšžđ'].map(k => `<button type="button">${k}</button>`).join('')}</div>`;
 function typed(c, fn) {
   const i = $('.in', c.body); c.main('Prüfen', () => { if (!i.value.trim()) return; i.readOnly = true; $$('.keys button', c.body).forEach(b => b.disabled = true); fn(i.value); });
   const b = $('.btn', c.foot); b.disabled = true; i.oninput = () => b.disabled = !i.value.trim();
@@ -287,10 +274,10 @@ function recorder(box) {
 }
 
 /* ───── Ablauf einer Übungsrunde ───── */
-const UNGRADED = new Set(['cards', 'rule', 'speak']);
+const UNGRADED = new Set(['speak']);
 /* exam: keine Rückmeldung und kein zweiter Versuch, die Auswertung kommt am Schluss */
-function session({ exs, pat = 0, per = 2, done, again, nextUp, exam }) {
-  const st = openStage(`<div class="prog" role="progressbar"><i style="width:0;background-image:${rug(pat)}"></i></div>${exam ? '<span class="sc"></span>' : ''}`);
+function session({ exs, per = 2, done, again, nextUp, exam }) {
+  const st = openStage(`<div class="prog" role="progressbar"><i style="width:0"></i></div>${exam ? '<span class="sc"></span>' : ''}`);
   const q = [...exs], total = exs.filter(x => !UNGRADED.has(x.t)).length; let i = -1, good = 0, wrong = 0; const missed = [];
   const c = {
     ...st,
@@ -300,6 +287,7 @@ function session({ exs, pat = 0, per = 2, done, again, nextUp, exam }) {
       $('.prog i', st.bar).style.width = i / q.length * 100 + '%'; st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = ''; st.body.scrollTop = 0; stopAudio();
       redo = !!q[i].re; if (exam) $('.sc', st.bar).textContent = `${i + 1} / ${q.length}`; EX[q[i].t](c, q[i]);
     },
+    count(ok) { if (ok) { if (!q[i].re) good++; } else { wrong++; if (!q[i].re) q.push({ ...q[i], re: 1 }); } c.next(); }, // Karteikarten: selbst bewertet
     result(ok, r = {}) {
       if (exam) { ok ||= !!r.soft; if (ok) good++; else { wrong++; missed.push(r); } st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = ''; stopAudio(); setTimeout(() => !stage.hidden && c.next(), 260); return; }
       beep(ok); const x = q[i]; if (ok && !x.re) good++; if (!ok) { wrong++; if (!r.noRetry && !x.re) q.push({ ...x, re: 1 }); }
@@ -316,74 +304,67 @@ function session({ exs, pat = 0, per = 2, done, again, nextUp, exam }) {
 }
 function endScreen(st, { pc, pts, line, again, nextUp, title, missed = [], exam }) {
   $('.prog i', st.bar)?.style.setProperty('width', '100%'); stopAudio(); if (pc >= 60) beep(true);
-  st.body.innerHTML = `<div class="end">${wolf(pc >= 60 ? 'happy' : 'hi')}<h2>${title || (pc >= 90 ? 'Odlično, fast perfekt!' : pc >= 60 ? 'Bravo, gut gemacht!' : 'Dobar početak, ein guter Anfang')}</h2>${stars(pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 40 ? 1 : 0)}<p>${line}</p><div class="num">+${pts}</div><p>Punkte</p></div>${missed.length ? `<div class="rule"><h3>Das waren deine Fehler</h3><div class="read">${missed.map(r => `<div class="mis">${r.say ? spk(...r.say) : ''}<div>${r.q || r.de ? `<small>${esc(r.q || r.de)}</small>` : ''}<b>${r.sol || ''}</b>${r.user ? `<small>Deine Antwort: ${esc(r.user)}</small>` : ''}</div></div>`).join('')}</div></div>` : ''}`; if (exam) st.body.scrollTop = 0;
-  st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = `${nextUp ? `<button class="btn wide sun">${esc(nextUp[0])}</button>` : ''}<div class="opts ${again ? 'two' : ''}">${again ? '<button class="btn soft">Nochmal</button>' : ''}<button class="btn ${again ? '' : 'wide'}">Fertig</button></div>`;
+  st.body.innerHTML = `<div class="end"><h2>${title || (pc >= 90 ? 'Fast perfekt!' : pc >= 60 ? 'Gut gemacht!' : 'Ein guter Anfang')}</h2><div class="num">${pc} %</div><p>${line}</p><p class="dim">+${pts} Punkte</p></div>${missed.length ? `<div class="rule"><h3>Das waren deine Fehler</h3><div class="read">${missed.map(r => `<div class="mis">${r.say ? spk(...r.say) : ''}<div>${r.q || r.de ? `<small>${esc(r.q || r.de)}</small>` : ''}<b>${r.sol || ''}</b>${r.user ? `<small>Deine Antwort: ${esc(r.user)}</small>` : ''}</div></div>`).join('')}</div></div>` : ''}`; if (exam) st.body.scrollTop = 0;
+  st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = `${nextUp ? `<button class="btn wide">${esc(nextUp[0])}</button>` : ''}<div class="opts ${again ? 'two' : ''}">${again ? '<button class="btn soft">Nochmal</button>' : ''}<button class="btn ${again ? '' : 'wide'}">Fertig</button></div>`;
   const b = $$('.btn', st.foot); let k = 0; if (nextUp) b[k++].onclick = nextUp[1]; if (again) b[k++].onclick = again; b[k].onclick = () => closeStage();
 }
 
-/* ───── Lektionen ───── */
-const STEPS = [['Wörter', 'words'], ['Sätze', 'sent'], ['Formen', 'form'], ['Meister', 'crown'], ['Test', 'test']];
+/* ───── Themen üben ───── */
+const DIRS = { sd: ['Serbisch', 'Deutsch'], ds: ['Deutsch', 'Serbisch'], mix: ['Beides'] };
+const dirs = n => S.opt.dir === 'mix' ? shuffle([...Array(n).keys()]).map(i => i % 2 ? 'sd' : 'ds') : Array(n).fill(S.opt.dir);
+/* [Kennung, Name, Beschreibung, Platz im Lernstand] */
+const MODES = [['karten', 'Karteikarten', 'Umdrehen und merken', 5], ['quiz', 'Quiz', 'Richtige Antwort wählen', 0], ['tippen', 'Schreiben', 'Übersetzung eintippen', 3], ['saetze', 'Sätze', 'Ganze Sätze übersetzen', 1], ['hoeren', 'Hören', 'Verstehen und nachsprechen', 6], ['formen', 'Formen', 'Lücken und Endungen', 2]], SLOTS = 7;
 const PASS = 60, PASSX = 70, mark6 = pc => pc >= 92 ? 1 : pc >= 81 ? 2 : pc >= 70 ? 3 : pc >= 60 ? 4 : pc >= 30 ? 5 : 6; // Noten wie in der Schule
-const stepsDone = id => (S.done[id] || []).filter(x => x > 0).length;
-function nextStep() { for (const u of UNITS) if (LV(u.level) >= LV(S.opt.lvl)) for (let i = 0; i < STEPS.length; i++) if (!S.done[u.id]?.[i]) return [u, i]; for (const u of UNITS) for (let i = 0; i < STEPS.length; i++) if (!S.done[u.id]?.[i]) return [u, i]; return [UNITS[0], 3]; }
 const LV = l => ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(l);
-function lesson(u, step) {
-  if (step === 4) return unitTest(u);
-  loadPack('u-' + u.id).catch(() => { }); const ws = u.words.map(w => BYK[u.id + ':' + w.sr]), ss = u.sents; let exs = [];
-  if (step === 0) {
-    const pool = ws.length > 6 ? ws : ALLW;
-    for (let i = 0; i < ws.length; i += 4) { const g = ws.slice(i, i + 4); if (g.length === 1) { exs.push({ t: 'cards', words: g }, { t: 'choose', ask: 'de', w: g[0], pool }); continue; } exs.push({ t: 'cards', words: g }); shuffle(g).forEach((w, j) => exs.push({ t: 'choose', ask: ['audio', 'de', 'sr', 'de'][j % 4], w, pool })); }
-    exs.push({ t: 'match', words: sample(uniq(ws, w => w.de), 5) }); sample(ws, 3).forEach(w => exs.push({ t: 'choose', ask: 'de', w, pool }));
-  } else if (step === 1) {
-    const p = shuffle(ss); exs = [{ t: 'rule', u }, { t: 'mean', s: p[0], pool: ss }, { t: 'build', s: p[0], from: 'de' }, { t: 'mean', s: p[1], pool: ss }, { t: 'build', s: p[1], from: 'audio' }, { t: 'build', s: p[2], from: 'de' }, { t: 'mean', s: p[3], pool: ss }, { t: 'build', s: p[4], from: 'audio' }, { t: 'build', s: p[5], from: 'de' }, { t: 'speak', s: p[2] }, { t: 'build', s: p[6], from: 'de' }, { t: 'match', words: sample(uniq(ws, w => w.de), 5) }];
-  } else if (step === 2) {
-    const p = shuffle(ss); exs = [{ t: 'rule', u }, ...p.slice(0, 7).map(s => ({ t: 'gap', s })), ...p.slice(7, 10).map(s => ({ t: 'right', s })), ...sample(p.slice(0, 7), 3).map(s => ({ t: 'gapType', s })), ...unitTasks([u], 4)];
-  } else {
-    const p = shuffle(ss); exs = [{ t: 'dict', s: p[0] }, { t: 'type', s: p[1] }, { t: 'gapType', s: p[2] }, { t: 'type', s: p[3] }, { t: 'speak', s: p[4] }, { t: 'dict', s: p[5] }, { t: 'type', s: p[6] }, { t: 'gapType', s: p[7] }, { t: 'type', s: p[8] }, { t: 'speak', s: p[9] }, { t: 'type', s: p[4] }, ...unitTasks([u], 2, 1)];
-  }
-  session({
-    exs, pat: u.n, per: [2, 3, 3, 5][step], again: () => lesson(u, step),
-    done(pc) { (S.done[u.id] ||= STEPS.map(() => 0))[step] = Math.max(S.done[u.id][step] || 0, pc, 1); const [nu, ns] = nextStep(); return { nextUp: [`Weiter: ${nu.sr}, ${STEPS[ns][0]}`, () => lesson(nu, ns)] }; },
-  });
+const wordsOf = u => u.all.map(w => BYK[u.id + ':' + w.sr]), known = u => wordsOf(u).filter(w => S.w[w.k]?.[0] > 0).length;
+const fresh1 = (ws, n) => shuffle(ws).sort((a, b) => (S.w[a.k]?.[0] || 0) - (S.w[b.k]?.[0] || 0)).slice(0, n); // Neues und Unsicheres zuerst
+async function practice(u, mode) {
+  loadPack('u-' + u.id).catch(() => { }); const M = MODES.find(m => m[0] === mode), ws = wordsOf(u), p = shuffle(u.sents), pool = u.all, d = dirs(16); let exs;
+  if (mode === 'karten') exs = fresh1(ws, 12).map((w, i) => ({ t: 'flash', w, dir: d[i] }));
+  else if (mode === 'quiz') exs = [...fresh1(ws, 11).map((w, i) => ({ t: 'choose', ask: d[i] === 'sd' ? 'sr' : 'de', w, pool })), { t: 'match', words: sample(uniq(ws, w => w.de), 5) }];
+  else if (mode === 'tippen') exs = fresh1(ws, 10).map((w, i) => ({ t: 'typeW', w, dir: d[i] }));
+  else if (mode === 'saetze') exs = p.slice(0, 8).map((s, i) => d[i] === 'sd' ? i < 3 ? { t: 'mean', s, pool: u.sents, text: 1 } : { t: 'buildDe', s } : i < 5 ? { t: 'build', s, from: 'de' } : { t: 'type', s });
+  else if (mode === 'hoeren') exs = [...sample(ws, 4).map(w => ({ t: 'choose', ask: 'audio', w, pool })), ...p.slice(0, 3).map(s => ({ t: 'mean', s, pool: u.sents })), { t: 'speak', s: p[3] }, { t: 'build', s: p[4], from: 'audio' }, { t: 'dict', s: p[5] }, { t: 'speak', s: p[6] }, { t: 'dict', s: p[7] }];
+  else { await waitLex(); exs = [...p.slice(0, 5).map(s => ({ t: 'gap', s })), ...p.slice(5, 7).map(s => ({ t: 'right', s })), ...p.slice(0, 3).map(s => ({ t: 'gapType', s })), ...unitTasks([u], 5)]; }
+  session({ exs, per: mode === 'karten' ? 1 : 2, again: () => practice(u, mode), done(pc) { const o = S.done[u.id] ||= []; for (let i = 0; i < SLOTS; i++) o[i] ||= 0; o[M[3]] = Math.max(o[M[3]], pc, 1); } });
 }
-/* Test am Ende jeder Einheit: jede Frage zählt einmal, wie beim Antolin-Quiz bringen Fehler Abzug */
+const waitLex = () => Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
+/* Test am Ende jedes Themas: jede Frage zählt einmal, wie beim Antolin-Quiz bringen Fehler Abzug */
 async function unitTest(u) {
-  loadPack('u-' + u.id).catch(() => { }); await Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
-  const ws = shuffle(u.words.map(w => BYK[u.id + ':' + w.sr])), p = shuffle(u.sents), hard = LV(u.level) >= 2;
-  startTest(`Test: ${u.sr}`, `${u.level}, ${u.de}`, PASS, [
-    ...['audio', 'de', 'sr', 'de'].map((ask, i) => ({ t: 'choose', ask, w: ws[i], pool: ws })), { t: 'mean', s: p[0], pool: u.sents }, ...p.slice(1, 4).map(s => ({ t: 'gap', s })), { t: 'right', s: p[4] },
-    ...unitTasks([u], 3), { t: 'build', s: p[5], from: 'de' }, { t: 'gapType', s: p[6] }, { t: 'gapType', s: p[7] }, { t: 'dict', s: p[8] }, hard ? { t: 'type', s: p[9] } : { t: 'build', s: p[9], from: 'audio' }, { t: 'type', s: p[10] || p[0] },
-  ], u.n, () => unitTest(u), (pc, ok) => {
-    const d = S.done[u.id] ||= STEPS.map(() => 0), old = S.ex['u:' + u.id] || 0; S.ex['u:' + u.id] = Math.max(old, pc); if (ok) d[4] = Math.max(d[4] || 0, pc);
-    if (!ok) return {}; const [nu, ns] = nextStep(); return { nextUp: [`Weiter: ${nu.sr}, ${STEPS[ns][0]}`, () => lesson(nu, ns)] };
+  loadPack('u-' + u.id).catch(() => { }); await waitLex();
+  const ws = shuffle(wordsOf(u)), q = shuffle(u.sents), p = i => q[i % q.length], pool = u.all, hard = LV(u.level) >= 2;
+  startTest(`Test: ${u.t}`, `Wörter, Sätze und Formen aus diesem Thema, in beide Richtungen.`, PASS, [
+    ...['audio', 'de', 'sr', 'de'].map((ask, i) => ({ t: 'choose', ask, w: ws[i], pool })), { t: 'typeW', w: ws[4], dir: 'sd' }, { t: 'typeW', w: ws[5], dir: 'ds' }, { t: 'mean', s: p(0), pool: u.sents }, ...[1, 2, 3].map(i => ({ t: 'gap', s: p(i) })), { t: 'right', s: p(4) },
+    ...unitTasks([u], 3), { t: 'build', s: p(5), from: 'de' }, { t: 'buildDe', s: p(6) }, { t: 'gapType', s: p(7) }, { t: 'dict', s: p(8) }, hard ? { t: 'type', s: p(9) } : { t: 'build', s: p(9), from: 'audio' }, { t: 'type', s: p(10) },
+  ], () => unitTest(u), (pc, ok) => {
+    const o = S.done[u.id] ||= []; for (let i = 0; i < SLOTS; i++) o[i] ||= 0; S.ex['u:' + u.id] = Math.max(S.ex['u:' + u.id] || 0, pc); if (ok) o[4] = Math.max(o[4], pc); return {};
   }, 4);
 }
 /* Abschlussprüfung über eine ganze Stufe */
 async function levelExam(l) {
-  await Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
-  const us = UNITS.filter(u => u.level === l), p = shuffle(us.flatMap(u => u.sents)), ws = sample(ALLW.filter(w => w.lv === l), 6), pool = ALLW.filter(w => w.lv === l);
-  startTest(`Abschlussprüfung ${l}`, 'Fragen aus allen Einheiten dieser Stufe', PASSX, [
+  await waitLex(); const us = UNITS.filter(u => u.level === l), p = shuffle(us.flatMap(u => u.sents)), ws = sample(ALLW.filter(w => w.lv === l), 6), pool = ALLW.filter(w => w.lv === l);
+  startTest(`Abschlussprüfung ${l}`, 'Fragen aus allen Themen dieser Stufe', PASSX, [
     ...ws.map((w, i) => ({ t: 'choose', ask: ['audio', 'de', 'sr'][i % 3], w, pool })), ...p.slice(0, 3).map(s => ({ t: 'mean', s, pool: p })), ...p.slice(3, 8).map(s => ({ t: 'gap', s })), ...p.slice(8, 10).map(s => ({ t: 'right', s })),
     ...unitTasks(us, 4), ...p.slice(10, 13).map(s => ({ t: 'gapType', s })), ...p.slice(13, 15).map(s => ({ t: 'dict', s })), ...p.slice(15, 17).map(s => ({ t: 'build', s, from: 'de' })), ...p.slice(17, 20).map(s => ({ t: 'type', s })),
-  ], LV(l) + 5, () => levelExam(l), (pc, ok) => { const k = 'l:' + l; S.ex[k] = Math.max(S.ex[k] || 0, pc); return ok ? { title: `Du hast ${l} bestanden!`, extra: 'Deine Urkunde liegt im Profil.' } : {}; }, 6);
+  ], () => levelExam(l), (pc, ok) => { const k = 'l:' + l; S.ex[k] = Math.max(S.ex[k] || 0, pc); return ok ? { title: `Du hast ${l} bestanden!`, extra: 'Deine Urkunde liegt im Profil.' } : {}; }, 6);
 }
-function startTest(name, sub, pass, exs, pat, again, save1, per) {
+function startTest(name, sub, pass, exs, again, save1, per) {
   const st = openStage(`<span class="t">${esc(T(name))}</span>`);
-  st.body.innerHTML = `<div class="end">${wolf('hi')}<h2>Bereit für den Test?</h2><p>${esc(sub)}</p><p>${exs.length} Fragen. Jede zählt nur einmal, Lösungen siehst du erst am Schluss. Richtige Antworten bringen ${per} Punkte, falsche kosten einen. Bestanden hast du ab ${pass} Prozent.</p></div>`;
-  st.foot.firstElementChild.innerHTML = '<button class="btn wide sun">Test starten</button>';
-  $('.btn', st.foot).onclick = () => session({ exs, pat, exam: 1, again, done(pc, good, wrong) { const ok = pc >= pass, r = save1(pc, ok); return { pts: Math.max(0, good * per - wrong), title: r.title || (ok ? 'Test bestanden!' : 'Noch nicht bestanden'), line: `Note ${mark6(pc)}: ${good} von ${good + wrong} richtig, das sind ${pc} Prozent.${ok ? r.extra ? ' ' + r.extra : '' : ` Zum Bestehen brauchst du ${pass} Prozent. Übe die Fehler unten und versuche es noch einmal.`}`, nextUp: r.nextUp }; } });
+  st.body.innerHTML = `<div class="end"><h2>Bereit für den Test?</h2><p>${esc(sub)}</p><p>${exs.length} Fragen. Jede zählt nur einmal, Lösungen siehst du erst am Schluss. Richtige Antworten bringen ${per} Punkte, falsche kosten einen. Bestanden hast du ab ${pass} Prozent.</p></div>`;
+  st.foot.firstElementChild.innerHTML = '<button class="btn wide">Test starten</button>';
+  $('.btn', st.foot).onclick = () => session({ exs, exam: 1, again, done(pc, good, wrong) { const ok = pc >= pass, r = save1(pc, ok); return { pts: Math.max(0, good * per - wrong), title: r.title || (ok ? 'Test bestanden!' : 'Noch nicht bestanden'), line: `Note ${mark6(pc)}: ${good} von ${good + wrong} richtig, das sind ${pc} Prozent.${ok ? r.extra ? ' ' + r.extra : '' : ` Zum Bestehen brauchst du ${pass} Prozent. Übe die Fehler unten und versuche es noch einmal.`}`, nextUp: r.nextUp }; } });
 }
 function review() {
-  const d = shuffle(due()).slice(0, 10), known = ALLW.filter(w => S.w[w.k]), ws = d.length >= 6 ? d : uniq([...d, ...shuffle(known).sort((a, b) => S.w[a.k][0] - S.w[b.k][0])], w => w.k).slice(0, 10);
+  const d = shuffle(due()).slice(0, 10), seen = ALLW.filter(w => S.w[w.k]), ws = d.length >= 6 ? d : uniq([...d, ...shuffle(seen).sort((a, b) => S.w[a.k][0] - S.w[b.k][0])], w => w.k).slice(0, 10);
   const er = sample(S.err, 5).map(k => BYS[k]).filter(Boolean); if (!ws.length && !er.length) return toast('Lerne zuerst ein paar Wörter, dann gibt es etwas zu wiederholen.');
   [...new Set([...ws, ...er].map(x => 'u-' + x.u))].forEach(p => loadPack(p).catch(() => { }));
-  session({ exs: shuffle([...ws.map((w, i) => ({ t: 'choose', ask: ['de', 'audio', 'sr'][i % 3], w, pool: ALLW.filter(x => x.lv === w.lv) })), ...er.map((s, i) => ({ t: i % 2 ? 'gap' : 'gapType', s }))]), pat: 3, again: review });
+  session({ exs: shuffle([...ws.map((w, i) => ({ t: 'choose', ask: ['de', 'audio', 'sr'][i % 3], w, pool: BYU[w.u].all })), ...er.map((s, i) => ({ t: i % 2 ? 'gap' : 'gapType', s }))]), again: review });
 }
 function verbSession(v, t) {
   const fs = shuffle(forms(v, t)); loadPack('v-' + VERBS.indexOf(v)).catch(() => { });
   session({
     exs: [...fs.slice(0, 5).map(f => ({ t: 'form', v, f, tense: t })), ...fs.slice(4, 9).map(f => ({ t: 'form', v, f, tense: t, typed: 1 }))],
-    pat: 4, again: () => verbSession(v, t), done(pc) { const k = v.inf + ':' + t; S.v[k] = Math.max(S.v[k] || 0, pc); },
+    again: () => verbSession(v, t), done(pc) { const k = v.inf + ':' + t; S.v[k] = Math.max(S.v[k] || 0, pc); },
   });
 }
-const ruleHtml = u => `<div class="rule"><h2>${esc(u.rules.h)}</h2>${u.rules.p.map(p => `<p>${md(p)}</p>`).join('')}<div class="scroll"><table><thead><tr>${u.rules.t[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${u.rules.t.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h3>Beispiele</h3><div class="read">${u.sents.slice(0, 4).map(s => `<button class="ln show" data-p="u-${u.id}" data-k="${esc(s.sr)}"><b lang="sr" style="font-weight:500">${esc(T(s.sr))}</b><span>${esc(s.de)}</span></button>`).join('')}</div></div>`;
+const ruleHtml = u => `<div class="rule"><h2>${esc(u.rules.h)}</h2>${u.rules.p.map(p => `<p>${md(p)}</p>`).join('')}<div class="scroll"><table><thead><tr>${u.rules.t[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${u.rules.t.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
