@@ -25,6 +25,7 @@ const IC = {
   sent: '<path d="M2 5h9v5H2zM13 5h9v5h-9zM2 13h6v5H2zM10 13h12v5H10z"/>',
   form: '<path d="M4 3h16v4H4zM4 10h7v11H4zM13 10h7v4h-7zM13 17h7v4h-7z"/>',
   crown: '<path d="M2 6h3v3h2v2h2V8h1V4h4v4h1v3h2V9h2V6h3v14H2z"/>',
+  test: '<path d="M4 2h13v3h3v17H4z"/><path fill="var(--bg)" d="M7 7h2v2h2V7h2V5h2v2h-2v2h-2v2H9V9H7zM7 14h10v2H7zM7 18h7v2H7z"/>',
   mic: '<path d="M9 2h6v12H9zM5 10h2v5h2v2h6v-2h2v-5h2v7h-2v2h-4v3h-2v-3H7v-2H5z"/>',
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC[n]}</svg>`;
@@ -64,7 +65,7 @@ const dark = () => { const t = document.documentElement.dataset.theme; return t 
 
 /* ───── Lernstand ───── */
 const KEY = 'serbisch-vuk-1';
-const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1' } });
+const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, ex: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1' } });
 let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, opt: { ...S.opt, ...o.opt } }; } catch { }
 let cloud = null, dirty = false, busy = false;
@@ -76,9 +77,9 @@ async function push() {
 /* Zwei Geräte zusammenführen: Es gilt immer der weitere Stand. */
 function merge(o) {
   const max = (a, b) => { for (const k in b) a[k] = Math.max(a[k] || 0, b[k]); };
-  S.pts = Math.max(S.pts, o.pts || 0); max(S.log, o.log || {}); max(S.g, o.g || {}); max(S.st, o.st || {}); max(S.v, o.v || {});
+  S.pts = Math.max(S.pts, o.pts || 0); max(S.log, o.log || {}); max(S.g, o.g || {}); max(S.st, o.st || {}); max(S.v, o.v || {}); max(S.ex, o.ex || {});
   if (o.sk && (o.sk.last > S.sk.last || (o.sk.last === S.sk.last && o.sk.n > S.sk.n))) S.sk = { ...o.sk };
-  for (const k in o.done || {}) S.done[k] = [0, 1, 2, 3].map(i => Math.max(S.done[k]?.[i] || 0, o.done[k][i] || 0));
+  for (const k in o.done || {}) S.done[k] = STEPS.map((_, i) => i).map(i => Math.max(S.done[k]?.[i] || 0, o.done[k][i] || 0));
   for (const k in o.w || {}) if (!S.w[k] || o.w[k][1] > S.w[k][1]) S.w[k] = [...o.w[k]];
   S.err = [...new Set([...S.err, ...(o.err || [])])].slice(-40); S.name ||= o.name || '';
 }
@@ -200,7 +201,7 @@ const EX = {
   },
   build(c, x) { // Satz aus Bausteinen, von: 'de' | 'audio'
     const s = x.s, words = s.sr.replace(/[„“?!.,:]/g, '').split(' '), extra = s.x.filter(y => !y.includes(' ')).slice(0, 2);
-    const cap = w => /^(Ana|Marko|Milica|Dragan|Beč|Beograd|Niš|Novi|Sad|Srbij|Nemačk|Austrij|Berlin|Kopaonik|Uskrs|Božić|Petrović|Jovanović)/.test(w) ? w : w[0].toLowerCase() + w.slice(1);
+    const cap = w => /^(Ana|Marko|Milica|Milana|Ivan|Dragan|Beč|Beograd|Niš|Novi|Sad|Srbij|Nemačk|Austrij|Berlin|Kopaonik|Uskrs|Božić|Petrović|Jovanović)/.test(w) ? w : w[0].toLowerCase() + w.slice(1);
     const tiles = shuffle([...words, ...extra].map(cap)), used = [];
     c.body.innerHTML = `<p class="task">${x.from === 'audio' ? 'Baue den Satz, den du hörst.' : 'Baue den Satz auf Serbisch.'}</p>${x.from === 'audio' ? `<div class="row">${spk('u-' + s.u, s.sr, 1)}${slowBtn('u-' + s.u, s.sr)}</div>` : `<div class="big">${esc(s.de)}</div>`}<div class="line" lang="sr" aria-label="Dein Satz"></div><div class="bank" lang="sr">${tiles.map((w, i) => `<button class="tile" data-i="${i}">${esc(T(w))}</button>`).join('')}</div>`;
     if (x.from === 'audio') sayS(s);
@@ -266,7 +267,7 @@ function typed(c, fn) {
 }
 function judge(c, user, s, sols) {
   const r = check(user, sols || solutions(s)), ok = r === 'ok' || r === 'dia'; miss(s, ok || r === 'order'); sayS(s);
-  c.result(ok, { sol: sr(s.sr), say: ['u-' + s.u, s.sr], user, msg: r === 'dia' ? 'Richtig, achte auf die Häkchen' : r === 'order' ? 'Alle Wörter stimmen, üblich ist diese Reihenfolge' : ok && norm(user) !== norm(s.sr) && !sols ? 'Richtig, so geht es auch' : '', noRetry: r === 'order', de: s.de });
+  c.result(ok, { sol: sr(s.sr), say: ['u-' + s.u, s.sr], user, msg: r === 'dia' ? 'Richtig, achte auf die Häkchen' : r === 'order' ? 'Alle Wörter stimmen, üblich ist diese Reihenfolge' : ok && norm(user) !== norm(s.sr) && !sols ? 'Richtig, so geht es auch' : '', noRetry: r === 'order', soft: r === 'order' && !sols, de: s.de });
 }
 /* Aufnehmen und mit dem Original vergleichen, sofern das Gerät es erlaubt */
 function recorder(box) {
@@ -287,18 +288,20 @@ function recorder(box) {
 
 /* ───── Ablauf einer Übungsrunde ───── */
 const UNGRADED = new Set(['cards', 'rule', 'speak']);
-function session({ exs, pat = 0, per = 2, done, again, nextUp }) {
-  const st = openStage(`<div class="prog" role="progressbar"><i style="width:0;background-image:${rug(pat)}"></i></div>`);
-  const q = [...exs], total = exs.filter(x => !UNGRADED.has(x.t)).length; let i = -1, good = 0, wrong = 0;
+/* exam: keine Rückmeldung und kein zweiter Versuch, die Auswertung kommt am Schluss */
+function session({ exs, pat = 0, per = 2, done, again, nextUp, exam }) {
+  const st = openStage(`<div class="prog" role="progressbar"><i style="width:0;background-image:${rug(pat)}"></i></div>${exam ? '<span class="sc"></span>' : ''}`);
+  const q = [...exs], total = exs.filter(x => !UNGRADED.has(x.t)).length; let i = -1, good = 0, wrong = 0; const missed = [];
   const c = {
     ...st,
     main(label, fn, cls = '') { st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = `<button class="btn wide ${cls}">${label}</button>`; $('.btn', st.foot).onclick = fn; },
     next() {
       if (++i >= q.length) return end();
       $('.prog i', st.bar).style.width = i / q.length * 100 + '%'; st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = ''; st.body.scrollTop = 0; stopAudio();
-      redo = !!q[i].re; EX[q[i].t](c, q[i]);
+      redo = !!q[i].re; if (exam) $('.sc', st.bar).textContent = `${i + 1} / ${q.length}`; EX[q[i].t](c, q[i]);
     },
     result(ok, r = {}) {
+      if (exam) { ok ||= !!r.soft; if (ok) good++; else { wrong++; missed.push(r); } st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = ''; stopAudio(); setTimeout(() => !stage.hidden && c.next(), 260); return; }
       beep(ok); const x = q[i]; if (ok && !x.re) good++; if (!ok) { wrong++; if (!r.noRetry && !x.re) q.push({ ...x, re: 1 }); }
       st.foot.className = 'foot ' + (ok ? 'ok' : 'no');
       st.foot.firstElementChild.innerHTML = `<h3><span>${r.msg || (ok ? sample(['Tačno!', 'Bravo!', 'Odlično!', 'Super!'], 1)[0] : 'Noch nicht ganz')}</span>${r.say ? spk(...r.say) : ''}</h3>${r.user && !ok ? `<p>Deine Antwort: ${diff(r.user, r.sol.replace(/<[^>]+>/g, ''))}</p>` : ''}${r.sol ? `<p class="sol">${r.sol}</p>` : ''}${r.de ? `<p>${esc(r.de)}</p>` : ''}<button class="btn wide">Weiter</button>`;
@@ -307,23 +310,25 @@ function session({ exs, pat = 0, per = 2, done, again, nextUp }) {
   };
   function end() {
     const pc = total ? Math.round(good / total * 100) : 100, res = done?.(pc, good, wrong) || {}, pts = res.pts ?? good * per + (pc >= 90 ? 10 : 5); addPts(pts); save();
-    endScreen(st, { pc, pts, line: res.line || `${good} von ${total} beim ersten Versuch richtig`, again, nextUp: res.nextUp || nextUp });
+    endScreen(st, { pc, pts, line: res.line || `${good} von ${total} beim ersten Versuch richtig`, again, nextUp: res.nextUp || nextUp, title: res.title, missed, exam });
   }
   c.next();
 }
-function endScreen(st, { pc, pts, line, again, nextUp, title }) {
+function endScreen(st, { pc, pts, line, again, nextUp, title, missed = [], exam }) {
   $('.prog i', st.bar)?.style.setProperty('width', '100%'); stopAudio(); if (pc >= 60) beep(true);
-  st.body.innerHTML = `<div class="end">${wolf(pc >= 60 ? 'happy' : 'hi')}<h2>${title || (pc >= 90 ? 'Odlično, fast perfekt!' : pc >= 60 ? 'Bravo, gut gemacht!' : 'Dobar početak, ein guter Anfang')}</h2>${stars(pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 40 ? 1 : 0)}<p>${line}</p><div class="num">+${pts}</div><p>Punkte</p></div>`;
+  st.body.innerHTML = `<div class="end">${wolf(pc >= 60 ? 'happy' : 'hi')}<h2>${title || (pc >= 90 ? 'Odlično, fast perfekt!' : pc >= 60 ? 'Bravo, gut gemacht!' : 'Dobar početak, ein guter Anfang')}</h2>${stars(pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 40 ? 1 : 0)}<p>${line}</p><div class="num">+${pts}</div><p>Punkte</p></div>${missed.length ? `<div class="rule"><h3>Das waren deine Fehler</h3><div class="read">${missed.map(r => `<div class="mis">${r.say ? spk(...r.say) : ''}<div>${r.q || r.de ? `<small>${esc(r.q || r.de)}</small>` : ''}<b>${r.sol || ''}</b>${r.user ? `<small>Deine Antwort: ${esc(r.user)}</small>` : ''}</div></div>`).join('')}</div></div>` : ''}`; if (exam) st.body.scrollTop = 0;
   st.foot.className = 'foot'; st.foot.firstElementChild.innerHTML = `${nextUp ? `<button class="btn wide sun">${esc(nextUp[0])}</button>` : ''}<div class="opts ${again ? 'two' : ''}">${again ? '<button class="btn soft">Nochmal</button>' : ''}<button class="btn ${again ? '' : 'wide'}">Fertig</button></div>`;
   const b = $$('.btn', st.foot); let k = 0; if (nextUp) b[k++].onclick = nextUp[1]; if (again) b[k++].onclick = again; b[k].onclick = () => closeStage();
 }
 
 /* ───── Lektionen ───── */
-const STEPS = [['Wörter', 'words'], ['Sätze', 'sent'], ['Formen', 'form'], ['Meister', 'crown']];
+const STEPS = [['Wörter', 'words'], ['Sätze', 'sent'], ['Formen', 'form'], ['Meister', 'crown'], ['Test', 'test']];
+const PASS = 60, PASSX = 70, mark6 = pc => pc >= 92 ? 1 : pc >= 81 ? 2 : pc >= 70 ? 3 : pc >= 60 ? 4 : pc >= 30 ? 5 : 6; // Noten wie in der Schule
 const stepsDone = id => (S.done[id] || []).filter(x => x > 0).length;
-function nextStep() { for (const u of UNITS) if (LV(u.level) >= LV(S.opt.lvl)) for (let i = 0; i < 4; i++) if (!S.done[u.id]?.[i]) return [u, i]; for (const u of UNITS) for (let i = 0; i < 4; i++) if (!S.done[u.id]?.[i]) return [u, i]; return [UNITS[0], 3]; }
-const LV = l => ['A1', 'A2', 'B1'].indexOf(l);
+function nextStep() { for (const u of UNITS) if (LV(u.level) >= LV(S.opt.lvl)) for (let i = 0; i < STEPS.length; i++) if (!S.done[u.id]?.[i]) return [u, i]; for (const u of UNITS) for (let i = 0; i < STEPS.length; i++) if (!S.done[u.id]?.[i]) return [u, i]; return [UNITS[0], 3]; }
+const LV = l => ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(l);
 function lesson(u, step) {
+  if (step === 4) return unitTest(u);
   loadPack('u-' + u.id).catch(() => { }); const ws = u.words.map(w => BYK[u.id + ':' + w.sr]), ss = u.sents; let exs = [];
   if (step === 0) {
     const pool = ws.length > 6 ? ws : ALLW;
@@ -332,14 +337,41 @@ function lesson(u, step) {
   } else if (step === 1) {
     const p = shuffle(ss); exs = [{ t: 'rule', u }, { t: 'mean', s: p[0], pool: ss }, { t: 'build', s: p[0], from: 'de' }, { t: 'mean', s: p[1], pool: ss }, { t: 'build', s: p[1], from: 'audio' }, { t: 'build', s: p[2], from: 'de' }, { t: 'mean', s: p[3], pool: ss }, { t: 'build', s: p[4], from: 'audio' }, { t: 'build', s: p[5], from: 'de' }, { t: 'speak', s: p[2] }, { t: 'build', s: p[6], from: 'de' }, { t: 'match', words: sample(uniq(ws, w => w.de), 5) }];
   } else if (step === 2) {
-    const p = shuffle(ss); exs = [{ t: 'rule', u }, ...p.slice(0, 7).map(s => ({ t: 'gap', s })), ...p.slice(7, 10).map(s => ({ t: 'right', s })), ...sample(p.slice(0, 7), 3).map(s => ({ t: 'gapType', s }))];
+    const p = shuffle(ss); exs = [{ t: 'rule', u }, ...p.slice(0, 7).map(s => ({ t: 'gap', s })), ...p.slice(7, 10).map(s => ({ t: 'right', s })), ...sample(p.slice(0, 7), 3).map(s => ({ t: 'gapType', s })), ...unitTasks([u], 4)];
   } else {
-    const p = shuffle(ss); exs = [{ t: 'dict', s: p[0] }, { t: 'type', s: p[1] }, { t: 'gapType', s: p[2] }, { t: 'type', s: p[3] }, { t: 'speak', s: p[4] }, { t: 'dict', s: p[5] }, { t: 'type', s: p[6] }, { t: 'gapType', s: p[7] }, { t: 'type', s: p[8] }, { t: 'speak', s: p[9] }, { t: 'type', s: p[4] }];
+    const p = shuffle(ss); exs = [{ t: 'dict', s: p[0] }, { t: 'type', s: p[1] }, { t: 'gapType', s: p[2] }, { t: 'type', s: p[3] }, { t: 'speak', s: p[4] }, { t: 'dict', s: p[5] }, { t: 'type', s: p[6] }, { t: 'gapType', s: p[7] }, { t: 'type', s: p[8] }, { t: 'speak', s: p[9] }, { t: 'type', s: p[4] }, ...unitTasks([u], 2, 1)];
   }
   session({
     exs, pat: u.n, per: [2, 3, 3, 5][step], again: () => lesson(u, step),
-    done(pc) { (S.done[u.id] ||= [0, 0, 0, 0])[step] = Math.max(S.done[u.id][step] || 0, pc, 1); const [nu, ns] = nextStep(); return { nextUp: [`Weiter: ${nu.sr}, ${STEPS[ns][0]}`, () => lesson(nu, ns)] }; },
+    done(pc) { (S.done[u.id] ||= STEPS.map(() => 0))[step] = Math.max(S.done[u.id][step] || 0, pc, 1); const [nu, ns] = nextStep(); return { nextUp: [`Weiter: ${nu.sr}, ${STEPS[ns][0]}`, () => lesson(nu, ns)] }; },
   });
+}
+/* Test am Ende jeder Einheit: jede Frage zählt einmal, wie beim Antolin-Quiz bringen Fehler Abzug */
+async function unitTest(u) {
+  loadPack('u-' + u.id).catch(() => { }); await Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
+  const ws = shuffle(u.words.map(w => BYK[u.id + ':' + w.sr])), p = shuffle(u.sents), hard = LV(u.level) >= 2;
+  startTest(`Test: ${u.sr}`, `${u.level}, ${u.de}`, PASS, [
+    ...['audio', 'de', 'sr', 'de'].map((ask, i) => ({ t: 'choose', ask, w: ws[i], pool: ws })), { t: 'mean', s: p[0], pool: u.sents }, ...p.slice(1, 4).map(s => ({ t: 'gap', s })), { t: 'right', s: p[4] },
+    ...unitTasks([u], 3), { t: 'build', s: p[5], from: 'de' }, { t: 'gapType', s: p[6] }, { t: 'gapType', s: p[7] }, { t: 'dict', s: p[8] }, hard ? { t: 'type', s: p[9] } : { t: 'build', s: p[9], from: 'audio' }, { t: 'type', s: p[10] || p[0] },
+  ], u.n, () => unitTest(u), (pc, ok) => {
+    const d = S.done[u.id] ||= STEPS.map(() => 0), old = S.ex['u:' + u.id] || 0; S.ex['u:' + u.id] = Math.max(old, pc); if (ok) d[4] = Math.max(d[4] || 0, pc);
+    if (!ok) return {}; const [nu, ns] = nextStep(); return { nextUp: [`Weiter: ${nu.sr}, ${STEPS[ns][0]}`, () => lesson(nu, ns)] };
+  }, 4);
+}
+/* Abschlussprüfung über eine ganze Stufe */
+async function levelExam(l) {
+  await Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
+  const us = UNITS.filter(u => u.level === l), p = shuffle(us.flatMap(u => u.sents)), ws = sample(ALLW.filter(w => w.lv === l), 6), pool = ALLW.filter(w => w.lv === l);
+  startTest(`Abschlussprüfung ${l}`, 'Fragen aus allen Einheiten dieser Stufe', PASSX, [
+    ...ws.map((w, i) => ({ t: 'choose', ask: ['audio', 'de', 'sr'][i % 3], w, pool })), ...p.slice(0, 3).map(s => ({ t: 'mean', s, pool: p })), ...p.slice(3, 8).map(s => ({ t: 'gap', s })), ...p.slice(8, 10).map(s => ({ t: 'right', s })),
+    ...unitTasks(us, 4), ...p.slice(10, 13).map(s => ({ t: 'gapType', s })), ...p.slice(13, 15).map(s => ({ t: 'dict', s })), ...p.slice(15, 17).map(s => ({ t: 'build', s, from: 'de' })), ...p.slice(17, 20).map(s => ({ t: 'type', s })),
+  ], LV(l) + 5, () => levelExam(l), (pc, ok) => { const k = 'l:' + l; S.ex[k] = Math.max(S.ex[k] || 0, pc); return ok ? { title: `Du hast ${l} bestanden!`, extra: 'Deine Urkunde liegt im Profil.' } : {}; }, 6);
+}
+function startTest(name, sub, pass, exs, pat, again, save1, per) {
+  const st = openStage(`<span class="t">${esc(T(name))}</span>`);
+  st.body.innerHTML = `<div class="end">${wolf('hi')}<h2>Bereit für den Test?</h2><p>${esc(sub)}</p><p>${exs.length} Fragen. Jede zählt nur einmal, Lösungen siehst du erst am Schluss. Richtige Antworten bringen ${per} Punkte, falsche kosten einen. Bestanden hast du ab ${pass} Prozent.</p></div>`;
+  st.foot.firstElementChild.innerHTML = '<button class="btn wide sun">Test starten</button>';
+  $('.btn', st.foot).onclick = () => session({ exs, pat, exam: 1, again, done(pc, good, wrong) { const ok = pc >= pass, r = save1(pc, ok); return { pts: Math.max(0, good * per - wrong), title: r.title || (ok ? 'Test bestanden!' : 'Noch nicht bestanden'), line: `Note ${mark6(pc)}: ${good} von ${good + wrong} richtig, das sind ${pc} Prozent.${ok ? r.extra ? ' ' + r.extra : '' : ` Zum Bestehen brauchst du ${pass} Prozent. Übe die Fehler unten und versuche es noch einmal.`}`, nextUp: r.nextUp }; } });
 }
 function review() {
   const d = shuffle(due()).slice(0, 10), known = ALLW.filter(w => S.w[w.k]), ws = d.length >= 6 ? d : uniq([...d, ...shuffle(known).sort((a, b) => S.w[a.k][0] - S.w[b.k][0])], w => w.k).slice(0, 10);

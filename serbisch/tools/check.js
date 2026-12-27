@@ -1,5 +1,5 @@
 // Prüft die Kursdaten auf Tippfehler in der Struktur. Aufruf: node tools/check.js
-const D = require('../data.js'); let bad = 0; const e = m => { bad++; console.log('✗', m); };
+const D = require('./kurs.js'); let bad = 0; const e = m => { bad++; console.log('✗', m); };
 const seen = {};
 for (const u of D.UNITS) {
   if (u.words.length < 10) e(`${u.id}: nur ${u.words.length} Wörter`);
