@@ -122,7 +122,7 @@ function formsHtml(e, se) {
   const w = e.w + (se ? ' se' : ''), m = meaning(e), sub = [KIND[e.k], e.k === 'N' && GEN[e.g], e.k === 'V' && ASP[VSPEC[e.w]?.a || e.a], e.name && 'Eigenname'].filter(Boolean).join(', ');
   let h = `<div class="fh"><h2>${say(w)}</h2><p><b>${esc(m || (e.en ? 'Englisch: ' + e.en : ''))}</b></p><p class="dim">${sub}</p></div>`;
   if (e.like) h += `<p class="warn">Dieses Wort steht nicht im Wörterbuch. Die Formen sind nach dem Muster von <b lang="sr">${esc(T(e.like))}</b> gebildet und können falsch sein.</p>`;
-  if (e.k === 'V') h += `<div class="ftg">${verbTables(e, se).map(([t, n, r]) => `<section><h3>${t}</h3>${n ? `<p class="dim">${esc(n)}</p>` : ''}${table(['', ''], r.map(x => [esc(T(x[0])), say(x[2], x[1])]), 'nohead')}</section>`).join('')}</div>`;
+  if (e.k === 'V') h += `<div class="ftg">${verbTables(e, se).map(([t, n, r], i) => `<details ${i ? '' : 'open'}><summary>${t}</summary>${n ? `<p class="dim">${esc(n)}</p>` : ''}${table(['', ''], r.map(x => [esc(T(x[0])), say(x[2], x[1])]), 'nohead')}</details>`).join('')}</div>`;
   else if (e.k === 'N') h += table(['Fall', 'Einzahl', 'Mehrzahl'], nounRows(e).map(r => [`${r[0]}<small lang="sr">${esc(T(r[1]))}</small>`, say(r[2]), say(r[3])]));
   else if (e.k === 'A' || e.k === 'P') {
     h += `<h3>Einzahl</h3>${table(['Fall', 'männlich', 'weiblich', 'sächlich'], adjRows(e).map(r => [r[0], ...r.slice(1).map(x => say(x))]))}<h3>Mehrzahl</h3>${table(['Fall', 'männlich', 'weiblich', 'sächlich'], adjPl(e).map(r => [r[0], ...r.slice(1).map(x => say(x))]))}`;
@@ -139,19 +139,21 @@ function formsHtml(e, se) {
 /* ───── Ansicht „Alle Formen“ ───── */
 let fq = '', fhits = [], fpick = 0, fse = false;
 const FTRY = ['raditi', 'kuća', 'dobar', 'ići', 'čovek', 'schreiben'];
-const formsTab = () => `<p>Schreib irgendein Wort hinein, auf Serbisch oder Deutsch, auch schon gebeugt oder ohne Häkchen. Du bekommst Verben in allen Zeiten und Personen, Nomen und Adjektive in allen Fällen.</p><input class="in" id="fq" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="zum Beispiel: radiš, knjigu, trinken" aria-label="Wort eingeben" value="${esc(fq)}"><div id="fres" class="fres" aria-live="polite">${formsBody()}</div>`;
+const formsTab = () => `<input class="in" id="fq" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Serbisch oder Deutsch" aria-label="Wort eingeben" value="${esc(fq)}"><div id="fres" class="fres" aria-live="polite">${formsBody()}</div>`;
 function formsBody() {
   if (!LEX) { loadLex().then(() => { if (fq) search(fq); else drawForms(); }).catch(() => { const r = $('#fres'); if (r) r.innerHTML = '<p>Das Wörterbuch konnte nicht geladen werden. Prüfe deine Verbindung.</p><button class="btn soft" data-fre="1">Noch einmal laden</button>'; }); return '<p>Das Wörterbuch wird geladen …</p>'; }
   if (!norm(fq)) return `<div class="chips">${FTRY.map(w => `<button class="chip" data-fw="${w}">${esc(w)}</button>`).join('')}</div><p class="dim">${LEX.list.length.toLocaleString('de-DE')} Wörter. Formen aus dem Lexikon <a href="http://hdl.handle.net/11356/1233" target="_blank" rel="noopener">srLex 1.3</a>, Bedeutungen teils aus <a href="https://kaikki.org" target="_blank" rel="noopener">Wiktionary</a>, beide unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA</a>.</p>`;
   const e = fhits[fpick], sg = suggest(fq).filter(x => !fhits.includes(x));
   const more = sg.length ? `<div class="chips"><span class="dim">Ähnlich:</span>${sg.map(x => `<button class="chip" data-fw="${esc(x.w)}" lang="sr">${esc(T(x.w))}</button>`).join('')}</div>` : '';
+  const mine = norm(fq).length > 2 ? uniq(ALLW, w => w.sr).filter(w => w.sr.includes(' ') && (plain(w.sr).includes(plain(fq)) || w.de.toLowerCase().includes(fq.toLowerCase().trim()))).slice(0, 6) : []; // Wendungen aus dem Kurs
+  if (!e && mine.length) return words(mine);
   if (!e) return `<p>Dieses Wort habe ich nicht gefunden. Prüfe die Schreibweise.</p>${more}${ask ? '<button class="btn soft" data-fask="1">Claude danach fragen</button><div id="fask"></div>' : ''}`;
   const tabs = fhits.length > 1 ? `<div class="chips" role="group" aria-label="Treffer">${fhits.map((x, i) => `<button class="chip" data-fp="${i}" aria-pressed="${i === fpick}"><span lang="sr">${esc(T(x.w))}</span> <small>${esc((meaning(x) || KIND[x.k]).split(',')[0].slice(0, 24))}</small></button>`).join('')}</div>` : '';
   return `${tabs}${formsHtml(e, fse && e.k === 'V')}<div class="row">${tasks(e).length ? '<button class="btn" data-fdo="1">Dieses Wort üben</button>' : ''}${e.k === 'V' ? `<button class="btn soft" data-fse="1" aria-pressed="${fse}">${fse ? 'Ohne se zeigen' : 'Mit se zeigen'}</button>` : ''}${ask ? '<button class="btn soft" data-fask="1">Beispielsätze von Claude</button>' : ''}</div><div id="fask"></div>${voice || clipOf(e.w) ? '' : '<p class="dim">Für dieses Wort gibt es keine Aufnahme, und dein Gerät hat keine serbische Stimme.</p>'}${more}`;
 }
 const drawForms = () => { const r = $('#fres'); if (r) r.innerHTML = formsBody(); };
 function search(v) { fq = v; fpick = 0; if (LEX && norm(v)) { fhits = findForms(v); if (!fhits.length) { const g = guess(v); fhits = g ? [g] : []; } fse = / se$/.test(norm(v)); } drawForms(); }
-function showForms(w) { fq = w; VIEWS.tab = 'formen'; if (LEX) search(w); if (view() !== 'suchen') location.hash = 'suchen'; else render(true); }
+function showForms(w) { fq = w; if (LEX) search(w); if (view() !== 'suchen') location.hash = 'suchen'; else render(0); }
 $('#main').addEventListener('input', e => { if (e.target.id === 'fq') { clearTimeout(search.t); const v = e.target.value; search.t = setTimeout(() => search(v), 160); } });
 $('#main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;

@@ -1,9 +1,7 @@
 /* ───── Spiele ───── jedes bekommt (g): Bühne, Punktestand und finish() */
-let gameTopic = null; // Thema, aus dem die Wörter kommen, sonst das gewählte Niveau
-const pool = () => uniq((gameTopic ? wordsOf(gameTopic) : ALLW.filter(w => LV(w.lv) <= LV(S.opt.lvl))).filter(w => w.sr.length < 15), w => w.sr);
+const pool = () => uniq(ALLW.filter(w => LV(w.lv) <= LV(S.opt.lvl) && w.sr.length < 15), w => w.sr);
 const sentPool = () => UNITS.filter(u => u.level === S.opt.lvl).flatMap(u => u.sents);
-function startGame(id, u) {
-  gameTopic = u || null;
+function startGame(id) {
   const G = GAMES.find(x => x.id === id), st = openStage(`<span class="t">${G.name}</span><span class="sc">0</span>`); let score = 0, over = false;
   const g = {
     ...st, score: n => { score = Math.max(0, score + n); $('.sc', st.bar).textContent = score; }, get pts() { return score; },
@@ -12,7 +10,7 @@ function startGame(id, u) {
     foot(h) { st.foot.firstElementChild.innerHTML = h; },
     finish(max, line) {
       if (over) return; over = true; clean.forEach(f => f()); clean = []; const pc = Math.min(100, Math.round(score / max * 100)), rec = score > (S.g[id] || 0); S.g[id] = Math.max(score, S.g[id] || 0); const pts = Math.min(40, Math.round(score / 2.5)); addPts(pts); save();
-      $('.clock', stage)?.remove(); endScreen(st, { pc, pts, line: `${line || ''} Spielstand: ${score}.${rec && score ? ' Neuer Rekord!' : ` Dein Rekord: ${S.g[id]}.`}`, again: () => startGame(id, u) });
+      $('.clock', stage)?.remove(); endScreen(st, { pc, pts, line: `${line || ''} Spielstand: ${score}.${rec && score ? ' Neuer Rekord!' : ` Dein Rekord: ${S.g[id]}.`}`, again: () => startGame(id) });
     },
   };
   G.run(g);

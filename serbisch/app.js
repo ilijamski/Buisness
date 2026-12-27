@@ -12,19 +12,17 @@ const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('
 
 const IC = {
   learn: '<path d="M4 5h6M4 12h6M4 19h6M14 5h6M14 12h6M14 19h6"/>',
-  play: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.500 10.500v4M5.500 12.500h4M16 11.500h.01M18 14h.01"/>',
-  read: '<path d="M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zM12 6.500v13"/>',
   find: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',
-  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/>',
+  more: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   spk: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.500 4.500 0 010 6M18.500 6.500a8 8 0 010 11"/>',
   slow: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
-  x: '<path d="M6 6l12 12M18 6L6 18"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>', go: '<path d="M9 5l7 7-7 7"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/>',
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 /* ───── Lernstand ───── */
 const KEY = 'serbisch-vuk-1';
-const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, ex: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1', dir: 'sd', f: '' } });
+const fresh = () => ({ pts: 0, sk: { n: 0, last: 0 }, log: {}, done: {}, w: {}, err: [], st: {}, g: {}, v: {}, ex: {}, name: '', opt: { cyr: false, snd: true, mic: false, goal: 60, lvl: 'A1', dir: 'sd' } });
 let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, opt: { ...S.opt, ...o.opt } }; } catch { }
 let cloud = null, dirty = false, busy = false;
@@ -310,23 +308,21 @@ function endScreen(st, { pc, pts, line, again, nextUp, title, missed = [], exam 
 }
 
 /* ───── Themen üben ───── */
-const DIRS = { sd: ['Serbisch', 'Deutsch'], ds: ['Deutsch', 'Serbisch'], mix: ['Beides'] };
-const dirs = n => S.opt.dir === 'mix' ? shuffle([...Array(n).keys()]).map(i => i % 2 ? 'sd' : 'ds') : Array(n).fill(S.opt.dir);
-/* [Kennung, Name, Beschreibung, Platz im Lernstand] */
-const MODES = [['karten', 'Karteikarten', 'Umdrehen und merken', 5], ['quiz', 'Quiz', 'Richtige Antwort wählen', 0], ['tippen', 'Schreiben', 'Übersetzung eintippen', 3], ['saetze', 'Sätze', 'Ganze Sätze übersetzen', 1], ['hoeren', 'Hören', 'Verstehen und nachsprechen', 6], ['formen', 'Formen', 'Lücken und Endungen', 2]], SLOTS = 7;
+/* [Kennung, Name, Platz im Lernstand] */
+const MODES = [['karten', 'Karteikarten', 5], ['quiz', 'Quiz', 0], ['tippen', 'Schreiben', 3], ['saetze', 'Sätze', 1], ['hoeren', 'Hören', 6], ['formen', 'Formen', 2]], SLOTS = 7;
 const PASS = 60, PASSX = 70, mark6 = pc => pc >= 92 ? 1 : pc >= 81 ? 2 : pc >= 70 ? 3 : pc >= 60 ? 4 : pc >= 30 ? 5 : 6; // Noten wie in der Schule
 const LV = l => ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(l);
 const wordsOf = u => u.all.map(w => BYK[u.id + ':' + w.sr]), known = u => wordsOf(u).filter(w => S.w[w.k]?.[0] > 0).length;
 const fresh1 = (ws, n) => shuffle(ws).sort((a, b) => (S.w[a.k]?.[0] || 0) - (S.w[b.k]?.[0] || 0)).slice(0, n); // Neues und Unsicheres zuerst
 async function practice(u, mode) {
-  loadPack('u-' + u.id).catch(() => { }); const M = MODES.find(m => m[0] === mode), ws = wordsOf(u), p = shuffle(u.sents), pool = u.all, d = dirs(16); let exs;
+  loadPack('u-' + u.id).catch(() => { }); const M = MODES.find(m => m[0] === mode), ws = wordsOf(u), p = shuffle(u.sents), pool = u.all, d = Array(16).fill(S.opt.dir); let exs;
   if (mode === 'karten') exs = fresh1(ws, 12).map((w, i) => ({ t: 'flash', w, dir: d[i] }));
   else if (mode === 'quiz') exs = [...fresh1(ws, 11).map((w, i) => ({ t: 'choose', ask: d[i] === 'sd' ? 'sr' : 'de', w, pool })), { t: 'match', words: sample(uniq(ws, w => w.de), 5) }];
   else if (mode === 'tippen') exs = fresh1(ws, 10).map((w, i) => ({ t: 'typeW', w, dir: d[i] }));
   else if (mode === 'saetze') exs = p.slice(0, 8).map((s, i) => d[i] === 'sd' ? i < 3 ? { t: 'mean', s, pool: u.sents, text: 1 } : { t: 'buildDe', s } : i < 5 ? { t: 'build', s, from: 'de' } : { t: 'type', s });
   else if (mode === 'hoeren') exs = [...sample(ws, 4).map(w => ({ t: 'choose', ask: 'audio', w, pool })), ...p.slice(0, 3).map(s => ({ t: 'mean', s, pool: u.sents })), { t: 'speak', s: p[3] }, { t: 'build', s: p[4], from: 'audio' }, { t: 'dict', s: p[5] }, { t: 'speak', s: p[6] }, { t: 'dict', s: p[7] }];
   else { await waitLex(); exs = [...p.slice(0, 5).map(s => ({ t: 'gap', s })), ...p.slice(5, 7).map(s => ({ t: 'right', s })), ...p.slice(0, 3).map(s => ({ t: 'gapType', s })), ...unitTasks([u], 5)]; }
-  session({ exs, per: mode === 'karten' ? 1 : 2, again: () => practice(u, mode), done(pc) { const o = S.done[u.id] ||= []; for (let i = 0; i < SLOTS; i++) o[i] ||= 0; o[M[3]] = Math.max(o[M[3]], pc, 1); } });
+  session({ exs, per: mode === 'karten' ? 1 : 2, again: () => practice(u, mode), done(pc) { const o = S.done[u.id] ||= []; for (let i = 0; i < SLOTS; i++) o[i] ||= 0; o[M[2]] = Math.max(o[M[2]], pc, 1); } });
 }
 const waitLex = () => Promise.race([loadLex().catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
 /* Test am Ende jedes Themas: jede Frage zählt einmal, wie beim Antolin-Quiz bringen Fehler Abzug */
