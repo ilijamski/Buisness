@@ -12,7 +12,7 @@ Lern-App für Standardserbisch (Ekavisch), Erklärungen auf Deutsch, Niveau A1 b
 | `lexikon.js` | „Alle Formen“: Suche, Tabellen, Formen üben |
 | `lexikon.txt` | 53.372 Wörter mit allen Formen, erzeugt, nicht von Hand ändern |
 | `start.js` | Ansichten, Geschichten, freies Gespräch |
-| `audio/`, `audio-index.js` | Sprachclips, erzeugt, nicht von Hand ändern. Im Repository liegen nur A1 bis B1, der Ton für B2 und C1 fehlt bewusst (siehe Stimmen) und lässt sich mit `tools/` erzeugen |
+| `audio/`, `audio-index.js` | 3278 Sprachclips, erzeugt, nicht von Hand ändern (Rechte: siehe Stimmen) |
 | `tools/` | Datenprüfung, Audio-Erzeugung, Aufbau des Lexikons (`bedeutungen.txt` enthält die von Hand geschriebenen Bedeutungen) |
 
 **Inhalt ändern:** `data.js` oder `data2.js` bearbeiten, `node tools/check.js` ausführen, dann die Audios neu bauen (Aufruf steht oben in `tools/build-audio.py`). Vorhandene Clips werden wiederverwendet.
