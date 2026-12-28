@@ -57,3 +57,12 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-28 Live-Lauf: Beste Stelle war Jynxzi live (Gegner laeuft nach "You're not good enough" die Uhr ab), Chat-Spitze ohne einen einzigen Zuschauer-Clip.
   xQc (redet ueber Spielentwicklung) und Deen (Escape Room) gaben nichts her. Zweiter Schach-Clip mit Ausraster dafuer vom 28. auf den 29.12. 22:15 verschoben,
   28.12. 22:15 ist also frei. Zu pruefen im Mittagslauf: `mafiathon` und `marathon` in den VOD-Titeln heben fast alle alten Kai-Clips als EVENT nach oben und verdecken Frisches.
+- 2026-12-28 Mittag: Jynxzi am Schachbrett zieht am besten: 1.167 Aufrufe nach rund neun Stunden (Gegner laeuft die Uhr ab) und 550 (Grossmeister-Erklaerung), alle uebrigen kurzen
+  Clips 220 bis 360 (Ausnahme Robert Downey Jr. mit 955). Erst zwei Schach-Beitraege, also ein Hinweis und kein Befund. Versuch: heute drei neue Schach-Clips (22:15, 01:30 mit Hikaru, 05:00),
+  dazu der Ausraster am 29.12. 22:15. Thema heisst ab jetzt `schach`, damit `state.py gewichte` es getrennt misst.
+  Pruefen am 30.12.: Liegt der Median der sechs Schach-Clips ueber 500? Wenn ja, taeglich zwei bis drei. Wenn nein, zurueck auf einen am Tag.
+- 2026-12-28 Mittag, die eine Verbesserung: `mafiathon` und `marathon` aus `events` genommen. Sie stehen in fast allen alten Kai-Titeln, deshalb belegten
+  Clips von 2024 und 2025 die obersten 20 Plaetze der Liste und frische Stellen verschwanden. Weltstars und echte Events bekommen den Zuschlag weiter.
+- 2026-12-28 Mittag: Zuschauer-Clips treffen die Stelle oft nur ungefaehr. Beim iPhone-Clip und beim Tanz-Clip lag das Beste 30 Sekunden davor oder danach. Immer 30 Sekunden mehr laden.
+  Vor dem Upload warten, bis `render.py` fertig ist, sonst stimmt die Bytezahl nicht. Nicht genommen: Kai einkaufen, Kai mit Kevin Feige (langsam), xQc Schachbrett, Peanut (nur Spiel), Ron.
+  Reserve bleibt N3on Babyface (Asset `6b302154065091f2aa00e3d2`). Speed-IRL auf Twitch ist fast aufgebraucht: 2908919980 (iPhone-Tag) noch ganz durchsuchen.
