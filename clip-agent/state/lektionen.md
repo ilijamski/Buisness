@@ -54,3 +54,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-27 Abend: Nutzer will auch Jynxzi. Drei Clips fertig (00:30, 28.12. 19:45 und 22:15), Layout `split`: Gesicht oben, Schachbrett oder Spiel unten.
   Ab jetzt taeglich ein Jynxzi-Clip, wenn einer stark genug ist. Ausschnitt: Kamera unten rechts [0.72,0.62,0.28,0.354], Brett [0.208,0.12,0.4375,0.82].
   Seine VODs tragen Zuschauer-Clips bis 55.000 Aufrufe. Weglassen: Mandy-Szene (GTA 6), "naked", Hotelzimmer mit einem Kind. Pruefen am 03.01.
+- 2026-12-28 Live-Lauf: Beste Stelle war Jynxzi live (Gegner laeuft nach "You're not good enough" die Uhr ab), Chat-Spitze ohne einen einzigen Zuschauer-Clip.
+  xQc (redet ueber Spielentwicklung) und Deen (Escape Room) gaben nichts her. Zweiter Schach-Clip mit Ausraster dafuer vom 28. auf den 29.12. 22:15 verschoben,
+  28.12. 22:15 ist also frei. Zu pruefen im Mittagslauf: `mafiathon` und `marathon` in den VOD-Titeln heben fast alle alten Kai-Clips als EVENT nach oben und verdecken Frisches.
