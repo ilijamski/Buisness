@@ -71,3 +71,16 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Zahlen um 09:55: Schach 1.243, 669, 561, 313, 271 (Median 561, die letzten drei erst 5 bis 12 Stunden alt), uebrige vom 28./29.12. 242 bis 405.
   Reserve fuer den Mittagslauf: Jynxzi VOD 2971388893 bei 11260 bis 11285 (Dame gegen Turm, 0,2 Sekunden auf der Uhr, Remis, schimpft mit der Katze).
   Nicht genommen: CaseOh Horrorspiel 2970871707 (braucht Vorgeschichte), Deen live (Gespraeche ueber Essen, Tratsch ueber eine Privatperson).
+- 2026-12-29 Mittag, die eine Verbesserung: Ein laufendes Ereignis bekommt bis zu drei Plaetze am selben Tag. Heute StableRonaldo, 72 Stunden im weissen Raum
+  (VOD 2971823171, Tuer geht laut Titel erst 2027 auf): 17:00 Lacy faehrt ohne ihn los, 21:00 Ron sperrt Lacy in den Raum, 23:30 18 Minuten im Raum.
+  Pruefen am 31.12.: Liegt der Median der drei ueber 316 (Median aller Beitraege vom 28./29.12. liegt um 280 bis 320)? Wenn nein, wieder hoechstens zwei.
+  Bis zum 01.01. in jedem Lauf in seinen Stream schauen (Chat-Spitzen), vor allem beim Verlassen des Raums.
+- 2026-12-29 Mittag, Zahlen um 10:42 UTC: Kanal 11.796 Aufrufe (28.12. mittags 8.421, also rund 3.400 mehr). Schach weiter vorn: 1.243, 674, 561, 315, 274. Uebrige 242 bis 406.
+- 2026-12-29 Mittag: Speeds missglueckter Salto (Kai-VOD 2337465143 bei 113245, Zuschauer-Clip mit 396.000 Aufrufen) war trotz Alter besser als alles Frische.
+  Kais Fortnite-Marathon mit Speed vom 27.12.2024 weiter durchsuchen, das ist Speed-Material, das auf Twitch offen liegt.
+- 2026-12-29 Mittag: 19:45 bewusst leer gelassen, kein weiterer Clip mit 8 Punkten. Um 03:30 liegt Jynxzi mit 0,2 Sekunden (Asset `6b3398b2112672c74f27640b`) als Ersatz fuer den Live-Lauf,
+  bei Verdraengung auf 30.12. 19:45 oder 22:15 schieben. Reserve: N3on Babyface (`6b302154065091f2aa00e3d2`, schwaecher).
+  Ungeschnitten: Ron hoert nach zwei Stunden Stimmen (VOD 2971823171 bei 11961), Ron Albtraum "Get out of my body" (bei 13350, nur zehn Sekunden).
+  Nicht genommen: CaseOh Nudeln-Ausraster (2971825540 bei 3774, sehr lustig, aber im Bild nur die leere Kueche), Clavicular mit John McEntee (Politik), Kai Big Mac und Tone (Werbung),
+  Speed ueber links eingeblendete Anrufernummern (fuer den Clip herausgeschnitten, Lage der Nummern x 0 bis 0,36).
+- 2026-12-29 Mittag: Der Container startete waehrend des Laufs viermal neu, ein create_post ging verloren. Nach jedem Neustart `list_posts` pruefen, Stand nach den ersten Beitraegen committen.

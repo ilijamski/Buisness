@@ -35,6 +35,9 @@ So werden die neun Plaetze verteilt:
 - Sechs an das, was laeuft: Streamer und Themen mit dem hoechsten Gewicht aus `state.py gewichte`. Speed bekommt fuenf mal sein Gewicht,
   gerundet, mindestens zwei, hoechstens sechs Plaetze. Andere mit Gewicht ab 1.3 und fuenf Beitraegen duerfen drei statt zwei Plaetze bekommen.
 - Zwei an Events oder das groesste Streamer-Thema des Tages.
+  Laeuft gerade ein grosses Ereignis, das alle verfolgen (Beispiel: StableRonaldo 72 Stunden im weissen Raum), bekommt es am selben Tag bis zu drei Plaetze:
+  drei verschiedene Szenen in der Reihenfolge, wie sie passiert sind, nie direkt hintereinander, und jede ist auch ohne die anderen verstaendlich.
+  Der Hook nennt das Ereignis ("72 HOURS IN A WHITE ROOM"). In den folgenden Laeufen wieder hineinschauen, bis es vorbei ist.
 - Einer ist ein Versuch: neuer Streamer aus der Spitzengruppe, neue Clip-Art oder neuer Hook-Stil. Als `versuch` in `state.py add` benennen.
 - Gewicht 0.6 bei mindestens fuenf Beitraegen: zwei Wochen Pause, danach ein neuer Versuch.
 - Geht ein Clip durch (mehr als das Zehnfache des Schnitts): am selben Tag einen zweiten Moment aus demselben Stream oder Thema nachlegen, nie dieselbe Szene.
