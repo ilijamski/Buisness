@@ -66,3 +66,8 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-28 Mittag: Zuschauer-Clips treffen die Stelle oft nur ungefaehr. Beim iPhone-Clip und beim Tanz-Clip lag das Beste 30 Sekunden davor oder danach. Immer 30 Sekunden mehr laden.
   Vor dem Upload warten, bis `render.py` fertig ist, sonst stimmt die Bytezahl nicht. Nicht genommen: Kai einkaufen, Kai mit Kevin Feige (langsam), xQc Schachbrett, Peanut (nur Spiel), Ron.
   Reserve bleibt N3on Babyface (Asset `6b302154065091f2aa00e3d2`). Speed-IRL auf Twitch ist fast aufgebraucht: 2908919980 (iPhone-Tag) noch ganz durchsuchen.
+- 2026-12-29 Live-Lauf: Clip war um 02:20 fertig, dann stand der Container bis 09:55, der Platz um 03:30 lief mit dem Ersatz. Ersatz-Clips sind also wichtig: immer alle Naechte voll planen.
+  Kuenftig im Live-Lauf den ersten Clip mit 8 Punkten sofort planen, erst danach weitersuchen. Der neue Clip (Hikaru-Trick, 15,6 s) steht jetzt am 30.12. um 01:30.
+  Zahlen um 09:55: Schach 1.243, 669, 561, 313, 271 (Median 561, die letzten drei erst 5 bis 12 Stunden alt), uebrige vom 28./29.12. 242 bis 405.
+  Reserve fuer den Mittagslauf: Jynxzi VOD 2971388893 bei 11260 bis 11285 (Dame gegen Turm, 0,2 Sekunden auf der Uhr, Remis, schimpft mit der Katze).
+  Nicht genommen: CaseOh Horrorspiel 2970871707 (braucht Vorgeschichte), Deen live (Gespraeche ueber Essen, Tratsch ueber eine Privatperson).

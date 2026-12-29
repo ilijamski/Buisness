@@ -10,12 +10,12 @@
   "buffer_id": "6b2ea37b9150bd720a5388ac",
   "geplant": "2026-12-25T18:45:00+01:00",
   "zahlen": {
-   "aufrufe": 298,
+   "aufrufe": 299,
    "likes": 1,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -29,12 +29,12 @@
   "buffer_id": "6b2ea3813b7750b7eaa24427",
   "geplant": "2026-12-25T23:30:00+01:00",
   "zahlen": {
-   "aufrufe": 280,
+   "aufrufe": 281,
    "likes": 3,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -53,7 +53,7 @@
    "kommentare": 0,
    "geteilt": 3,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -79,12 +79,12 @@
   "buffer_id": "6b2ea9f29150bd720a55a8e0",
   "geplant": "2026-12-25T21:00:00+01:00",
   "zahlen": {
-   "aufrufe": 290,
+   "aufrufe": 294,
    "likes": 7,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -98,12 +98,12 @@
   "buffer_id": "6b2f98e12b0a871074366d97",
   "geplant": "2026-12-26T18:30:00+01:00",
   "zahlen": {
-   "aufrufe": 275,
+   "aufrufe": 281,
    "likes": 16,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -117,12 +117,12 @@
   "buffer_id": "6b2f9b1a73b72b98a4122961",
   "geplant": "2026-12-26T21:00:00+01:00",
   "zahlen": {
-   "aufrufe": 352,
+   "aufrufe": 355,
    "likes": 5,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 2,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -135,7 +135,14 @@
   "quelle": "vod",
   "buffer_id": "6b2f9c01b240e18b87e584db",
   "geplant": "2026-12-28T17:00:00+01:00",
-  "zahlen": {},
+  "zahlen": {
+   "aufrufe": 242,
+   "likes": 20,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  },
   "dauer": 15.4
  },
  {
@@ -149,12 +156,12 @@
   "buffer_id": "6b2f99bb6a8dfd2bf72c419b",
   "geplant": "2026-12-27T19:45:00+01:00",
   "zahlen": {
-   "aufrufe": 267,
+   "aufrufe": 282,
    "likes": 10,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   },
   "dauer": 20.1
  },
@@ -168,7 +175,14 @@
   "quelle": "vod",
   "buffer_id": "6b2f9c7f20526577bbbeb4f9",
   "geplant": "2026-12-28T18:30:00+01:00",
-  "zahlen": {},
+  "zahlen": {
+   "aufrufe": 255,
+   "likes": 10,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  },
   "dauer": 18.7
  },
  {
@@ -182,12 +196,12 @@
   "buffer_id": "6b2fe4ee08ffecf39e864399",
   "geplant": "2026-12-26T17:10:00+01:00",
   "zahlen": {
-   "aufrufe": 310,
+   "aufrufe": 314,
    "likes": 17,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -201,12 +215,12 @@
   "buffer_id": "6b2fe3636a8dfd2bf747bf4b",
   "geplant": "2026-12-26T19:45:00+01:00",
   "zahlen": {
-   "aufrufe": 266,
+   "aufrufe": 268,
    "likes": 9,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -220,12 +234,12 @@
   "buffer_id": "6b2fe524b240e18b8701d44b",
   "geplant": "2026-12-26T22:15:00+01:00",
   "zahlen": {
-   "aufrufe": 297,
+   "aufrufe": 307,
    "likes": 7,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   },
   "dauer": 19.0
  },
@@ -240,12 +254,12 @@
   "buffer_id": "6b2fe53a6a8dfd2bf748d34b",
   "geplant": "2026-12-28T05:00:00+01:00",
   "zahlen": {
-   "aufrufe": 219,
+   "aufrufe": 245,
    "likes": 7,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   },
   "dauer": 15.7
  },
@@ -260,12 +274,12 @@
   "buffer_id": "6b2fe5da98f14f8a3ed2f148",
   "geplant": "2026-12-27T17:00:00+01:00",
   "zahlen": {
-   "aufrufe": 253,
+   "aufrufe": 265,
    "likes": 12,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -280,12 +294,12 @@
   "buffer_id": "6b301f17eecc05c0d3a73f06",
   "geplant": "2026-12-26T23:30:00+01:00",
   "zahlen": {
-   "aufrufe": 312,
+   "aufrufe": 321,
    "likes": 4,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -300,12 +314,12 @@
   "buffer_id": "6b302173b240e18b871953b1",
   "geplant": "2026-12-27T05:00:00+01:00",
   "zahlen": {
-   "aufrufe": 255,
+   "aufrufe": 258,
    "likes": 7,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -320,12 +334,12 @@
   "buffer_id": "6b3021f73b7750b7ea255762",
   "geplant": "2026-12-27T22:15:00+01:00",
   "zahlen": {
-   "aufrufe": 265,
+   "aufrufe": 276,
    "likes": 2,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -340,12 +354,12 @@
   "buffer_id": "6b301f642b0a8710746b4ac3",
   "geplant": "2026-12-27T01:30:00+01:00",
   "zahlen": {
-   "aufrufe": 955,
+   "aufrufe": 992,
    "likes": 22,
    "kommentare": 4,
    "geteilt": 2,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -360,12 +374,12 @@
   "geplant": "2026-12-27T03:30:00+01:00",
   "dauer": 15.6,
   "zahlen": {
-   "aufrufe": 256,
+   "aufrufe": 259,
    "likes": 5,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -380,12 +394,12 @@
   "geplant": "2026-12-28T01:30:00+01:00",
   "dauer": 17.1,
   "zahlen": {
-   "aufrufe": 289,
+   "aufrufe": 315,
    "likes": 9,
    "kommentare": 0,
    "geteilt": 2,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -400,12 +414,12 @@
   "geplant": "2026-12-27T18:30:00+01:00",
   "dauer": 16.1,
   "zahlen": {
-   "aufrufe": 291,
+   "aufrufe": 297,
    "likes": 9,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -420,12 +434,12 @@
   "geplant": "2026-12-27T21:00:00+01:00",
   "dauer": 15.2,
   "zahlen": {
-   "aufrufe": 361,
-   "likes": 21,
+   "aufrufe": 384,
+   "likes": 22,
    "kommentare": 1,
    "geteilt": 0,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -440,12 +454,12 @@
   "geplant": "2026-12-27T23:30:00+01:00",
   "dauer": 15.8,
   "zahlen": {
-   "aufrufe": 298,
+   "aufrufe": 318,
    "likes": 13,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -460,12 +474,12 @@
   "geplant": "2026-12-28T00:30:00+01:00",
   "dauer": 20.6,
   "zahlen": {
-   "aufrufe": 550,
+   "aufrufe": 561,
    "likes": 13,
    "kommentare": 0,
    "geteilt": 1,
    "gespeichert": 1,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -479,7 +493,14 @@
   "buffer_id": "6b315e25ff2c8162da803ca8",
   "geplant": "2026-12-28T19:45:00+01:00",
   "dauer": 19.5,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 405,
+   "likes": 25,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2959698980_1895",
@@ -506,12 +527,12 @@
   "geplant": "2026-12-28T03:30:00+01:00",
   "dauer": 17.8,
   "zahlen": {
-   "aufrufe": 1167,
-   "likes": 8,
+   "aufrufe": 1243,
+   "likes": 9,
    "kommentare": 0,
    "geteilt": 0,
    "gespeichert": 0,
-   "stand": "2026-12-28T10:41+00:00"
+   "stand": "2026-12-29T08:55+00:00"
   }
  },
  {
@@ -525,7 +546,14 @@
   "buffer_id": "6b3252080ccd8b28dfb74ac4",
   "geplant": "2026-12-28T21:00:00+01:00",
   "dauer": 17.9,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 281,
+   "likes": 9,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2970590878_7912",
@@ -538,7 +566,14 @@
   "buffer_id": "6b3251f608f19e7bb3f64401",
   "geplant": "2026-12-28T22:15:00+01:00",
   "dauer": 15.4,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 313,
+   "likes": 6,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2920442556_493",
@@ -551,7 +586,14 @@
   "buffer_id": "6b32520a20fdbc280004b00c",
   "geplant": "2026-12-28T23:30:00+01:00",
   "dauer": 16.2,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 322,
+   "likes": 12,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 1,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2966105307_4793",
@@ -564,7 +606,14 @@
   "buffer_id": "6b32520d2947d604205bdafe",
   "geplant": "2026-12-29T01:30:00+01:00",
   "dauer": 15.8,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 271,
+   "likes": 4,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2916135200_2553",
@@ -577,7 +626,14 @@
   "buffer_id": "6b32520f20fdbc280004b022",
   "geplant": "2026-12-29T03:30:00+01:00",
   "dauer": 16.9,
-  "zahlen": {}
+  "zahlen": {
+   "aufrufe": 278,
+   "likes": 7,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 0,
+   "stand": "2026-12-29T08:55+00:00"
+  }
  },
  {
   "quelle_id": "vod_2970590878_14290",
@@ -590,6 +646,26 @@
   "buffer_id": "6b325211f6a868c2c9316d57",
   "geplant": "2026-12-29T05:00:00+01:00",
   "dauer": 17.4,
+  "zahlen": {
+   "aufrufe": 669,
+   "likes": 13,
+   "kommentare": 0,
+   "geteilt": 0,
+   "gespeichert": 1,
+   "stand": "2026-12-29T08:55+00:00"
+  }
+ },
+ {
+  "quelle_id": "vod_2971388893_12420",
+  "streamer": "Jynxzi",
+  "hook": "JYNXZI TRUSTED HIKARU'S TRICK AND GOT CHECKMATED",
+  "caption": "He was so sure about this one 😭 Whose fault is it, Jynxzi or Hikaru? #jynxzi #hikaru #chess #checkmate #streamer",
+  "layout": "split",
+  "thema": "schach",
+  "quelle": "vod",
+  "buffer_id": "6b33759e7cf40506c88c77e3",
+  "geplant": "2026-12-30T01:30:00+01:00",
+  "dauer": 15.6,
   "zahlen": {}
  }
 ]
