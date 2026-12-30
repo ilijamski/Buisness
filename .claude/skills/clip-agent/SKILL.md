@@ -34,6 +34,8 @@ davon nur abweichen, wenn mindestens fuenf Beitraege je Gruppe es belegen, und e
 So werden die neun Plaetze verteilt:
 - Sechs an das, was laeuft: Streamer und Themen mit dem hoechsten Gewicht aus `state.py gewichte`. Speed bekommt fuenf mal sein Gewicht,
   gerundet, mindestens zwei, hoechstens sechs Plaetze. Andere mit Gewicht ab 1.3 und fuenf Beitraegen duerfen drei statt zwei Plaetze bekommen.
+- "Poste Sachen, die gut laufen" (Nutzer, 30.12.2026): Von der staerksten Gruppe (30.12.: Jynxzi beim Schach) taeglich drei Clips, solange ihr Median mindestens
+  das Anderthalbfache des uebrigen Kanals ist. Dafuer fallen die schwaechsten Plaetze weg, nicht Speed ganz.
 - Zwei an Events oder das groesste Streamer-Thema des Tages.
   Laeuft gerade ein grosses Ereignis, das alle verfolgen (Beispiel: StableRonaldo 72 Stunden im weissen Raum), bekommt es am selben Tag bis zu drei Plaetze:
   drei verschiedene Szenen in der Reihenfolge, wie sie passiert sind, nie direkt hintereinander, und jede ist auch ohne die anderen verstaendlich.
@@ -135,7 +137,9 @@ starke Clips der letzten Woche pruefen. Findet sich dann immer noch nichts ab 8 
 `spec.json` schreiben (Felder stehen im Kopf von `render.py`), dann `python3 render.py $W/<name>/spec.json`.
 Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - **Beste Qualitaet** (Wunsch des Nutzers): 1080x1920, Bildrate der Quelle bis 60, hoechste Rate unter 100 MB. Nicht fuer Tempo senken.
-  Quellen unter 1080p nur nehmen, wenn der Moment es wert ist.
+  Mindestens 1080p ist Pflicht (Nutzer, 30.12.2026): Quellen unter 1080p nicht mehr nehmen. Mit `ffprobe` Quelle und Ergebnis pruefen.
+  `zoom` bis 1.75 bleibt pixelgenau, darueber wird das Bild weich: nur, wenn sonst Chat oder fremde Daten zu sehen waeren.
+  Dunkle Szenen mit `hell` 1.2 bis 1.5 je Segment aufhellen (`render.py`), danach in `clip.jpg` pruefen, dass Gesichter natuerlich aussehen.
 - Teaser zuerst (nur bei langen Clips): der staerkste Satz als 2 bis 3 Sekunden vorweg, ohne die Pointe zu verraten.
 - **Keine eigene Musik** (Vorgabe des Nutzers, 26.12.2026): nie Musik, Soundeffekte oder TikTok-Sounds dazulegen, nur der Originalton des Streams.
   Laeuft im Stream selbst durchgehend laute Musik, eine andere Stelle nehmen.
@@ -146,6 +150,8 @@ Dauert einige Minuten je Clip. Nacheinander und im Hintergrund rendern.
 - Chat-Einblendungen und fremde Wasserzeichen aus dem Bild schneiden (bei `blur` mit `x`, `zoom` und `oben_weg` 0 bis 0.4).
 - **Keine Sprecherstimme.** Der Nutzer will nur den Stream mit Originalton und Text (25.12.2026).
 - `hook`: der Text oben, steht den ganzen Clip. Kurz, sagt worum es geht, verraet die Pointe nicht, muss stimmen.
+  Je Clip drei Fassungen aufschreiben und die staerkste nehmen. Am besten liefen bisher Name + was er tut + Widerspruch in 7 bis 10 Woertern
+  ("JYNXZI TALKED HIS OPPONENT INTO RUNNING OUT OF TIME", "ROBERT DOWNEY JR. ACCIDENTALLY ENDED KAI CENAT'S STREAM"). Schwach: reine Zustaende ohne Handlung.
   Liegt oben im `split` eine Facecam, `"facecam": true` setzen: Hook und Untertitel ruecken unter das Gesicht. Soll unten Text lesbar
   bleiben, `"facecam": "naht"`. Verdeckt der Hook sonst ein Gesicht, mit `hook_sekunden` auf rund 5 Sekunden begrenzen.
 - `credit` immer setzen, etwa `N3on on Kick`.

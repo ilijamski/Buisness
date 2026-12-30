@@ -10,6 +10,13 @@ NOW = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
 W = lambda w, s, e, seg=0: {"w": w, "s": s, "e": e, "seg": seg}
 
 
+class Bild(unittest.TestCase):
+    def test_nur_dunkle_szenen_werden_aufgehellt(self):
+        self.assertEqual(render.brighten({}), "")
+        self.assertIn("gamma=1.4", render.brighten({"hell": 1.4}))
+        self.assertIn("gamma=1.8", render.brighten({"hell": 9}))
+
+
 class Scout(unittest.TestCase):
     def test_missing_source_is_no_advantage(self):
         full = {"name": "voll", "roh": {"tiktok": 1e6, "youtube": 1e6, "clips": 1e4, "vod": 1e4}}

@@ -94,6 +94,12 @@ def layout(seg, i, sw, sh):
             f"[b{i}]crop={cw:.0f}:{sh * (1 - weg):.0f}:{x:.0f}:{sh * weg:.0f},scale={W}:-2:flags=lanczos[d{i}];[c{i}][d{i}]overlay=0:(H-h)/2,setsar=1[o{i}]")
 
 
+def brighten(seg):
+    """`hell` 1.0 bis 1.8: Nachtszenen aufhellen, Schatten zuerst, helle Stellen bleiben. Erst entrauschen, sonst wird das Rauschen mit heller."""
+    g = min(max(float(seg.get("hell", 1)), 1), 1.8)
+    return f",hqdn3d=2:1.5:3:3,eq=gamma={g}:contrast={1 + (g - 1) * 0.25:.2f}:saturation={1 + (g - 1) * 0.25:.2f}" if g > 1 else ""
+
+
 def remap(words, segments, fixes):
     """Woerter der Quelle auf die Zeitachse des fertigen Clips umrechnen."""
     fixes, out, t = {k.lower(): v for k, v in fixes.items()}, [], 0.0
@@ -205,7 +211,7 @@ def main():
     # Jedes Segment ist ein eigener Eingang mit Sprungmarke: ffmpeg dekodiert nur, was gebraucht wird.
     for i, s in enumerate(segs):
         d = s["bis"] - s["von"]
-        fc.append(f"[{i}:v]fps={fps},setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[{i}:v]fps={fps},setpts=PTS-STARTPTS{brighten(s)}[v{i}]")
         fc.append(layout(s, i, sw, sh))
         fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={d - 0.03:.3f}:d=0.03[p{i}]")
     fc.append("".join(f"[o{i}][p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]")
@@ -215,7 +221,7 @@ def main():
     fc.append(f"[ac]{','.join(chain + ['loudnorm=I=-15:TP=-1.5:LRA=9', 'aresample=48000'])}[aout]")
     cuts = [x for s in segs for x in ("-ss", str(s["von"]), "-t", f"{s['bis'] - s['von']:.3f}", "-i", src)]
     run("ffmpeg", "-y", "-v", "error", *cuts, "-filter_complex", ";".join(fc),
-        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-g", "120", "-maxrate", f"{peak}k", "-bufsize", f"{peak}k",
+        "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-g", "120", "-maxrate", f"{peak}k", "-bufsize", f"{peak}k",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{total:.3f}", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out, cwd=base)
 
     real, w, h, audio = probe(out)

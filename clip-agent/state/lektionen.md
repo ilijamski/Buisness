@@ -90,3 +90,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Ersatz nie vor dem neuen Clip verschieben und immer alle Plaetze voll planen.
   Noch ungeschnitten aus demselben VOD 2971823171: 74330 bis 74425 ("murderer on the loose ... that's what I just got told", unterm Bett), 48905 bis 48965 ("You good mutt?", Zuschauer-Clip 11.600),
   77645 ("In the beginning I was trolling, but this is not funny anymore"). Jynxzi VOD 2972459424 bei 8878 und 9775 (Chat x12, noch nicht angesehen).
+- 2026-12-30 frueh, Nutzer: "poste Sachen, die gut laufen", jeden Tag bessere Qualitaet (mindestens 1080p), bessere Clips und Texte. Befund: Clips gingen schon mit 1080x1920 bei 60 Bildern
+  raus, Quelle 1080p60 ("Source", mehr bietet Twitch hier nicht). Geaendert: `-crf` 17 auf 14 (weniger Kompression) und neues Feld `hell` fuer Nachtszenen.
+  Schach-Pruefung vom 30.12.: 1.256, 702, 570, 552, 480, 367 und zwei um 300, Median ueber 500, also taeglich drei Schach-Clips. Naechste Pruefung 02.01.
