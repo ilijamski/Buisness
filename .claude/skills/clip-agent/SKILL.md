@@ -124,6 +124,9 @@ Standbildern (`ffmpeg … fps=2,tile=…`) nachsehen, bevor ein Hook es behaupte
   Musik- oder Sportstars. `EVENT` in der Liste, Woerter unter `events` in der Config. Jeden Tag mindestens zwei Event- oder Stargast-Clips, wenn es starke gibt.
   Auch bis zu einem Monat alte Stellen zaehlen, wenn Zuschauer-Clips dort ueber 20.000 Aufrufe haben. Nie Film- oder Kampfuebertragungen selbst zeigen, nur die Streamer dabei.
 - VODs mit Stargast im Titel (Musiker, Sportler, andere grosse Streamer) immer zuerst durchsehen.
+- Casino ist erlaubt, wenn der Streamer dabei ausrastet (Nutzer, 30.12.2026). Zu sehen ist nur die Facecam (`blur` mit `ausschnitt` [x, y, w, h]):
+  kein Casino-Name, keine Webseite, kein Automat, kein Bonuscode, kein Aufruf zum Spielen. TikTok sperrt Gluecksspiel-Werbung. Betrag nur, wenn er im Bild stand.
+  Laute Stellen findet man ueber die Lautstaerke des VODs (5 Sekunden mindestens vierfacher Median), Togi ist auf Kick und hat keine brauchbaren Zuschauer-Clips.
 - Kontrovers heisst: zugespitzter, wahrer Hook. Keine erfundenen Vorwuerfe, kein Satz aus dem Zusammenhang.
 
 Nicht nehmen, auch wenn es viele Aufrufe hat: Gluecksspiel und Promo-Codes, Nacktheit oder Sexualisiertes,

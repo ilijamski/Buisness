@@ -17,6 +17,11 @@ class Bild(unittest.TestCase):
         self.assertIn("gamma=1.8", render.brighten({"hell": 9}))
 
 
+    def test_ausschnitt_zeigt_nur_den_kasten(self):
+        f = render.layout({"layout": "blur", "ausschnitt": [0, 0, 0.3, 0.3]}, 0, 1920, 1080)
+        self.assertTrue(f.startswith("[v0]" + render.box([0, 0, 0.3, 0.3]) + ",split"))
+
+
 class Scout(unittest.TestCase):
     def test_missing_source_is_no_advantage(self):
         full = {"name": "voll", "roh": {"tiktok": 1e6, "youtube": 1e6, "clips": 1e4, "vod": 1e4}}

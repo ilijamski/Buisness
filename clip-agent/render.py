@@ -86,6 +86,10 @@ def layout(seg, i, sw, sh):
                 f"[b{i}]{box(seg['unten'])},{fill(H - top)}[d{i}];[c{i}][d{i}]vstack[o{i}]")
     if kind != "blur":
         raise SystemExit(f"Unbekanntes Layout: {kind}")
+    if seg.get("ausschnitt"):  # nur dieser Kasten [x, y, w, h], etwa die Facecam ohne die Webseite daneben; auch der Rand entsteht daraus
+        return (f"[v{i}]{box(seg['ausschnitt'])},split[a{i}][b{i}];[a{i}]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
+                f"gblur=sigma=12,eq=brightness=-0.18,scale={W}:{H}[c{i}];"
+                f"[b{i}]scale={W}:-2:flags=lanczos[d{i}];[c{i}][d{i}]overlay=0:(H-h)/2,setsar=1[o{i}]")
     cw = sw / z
     x = min(max(sw * float(seg.get("x", 0.5)) - cw / 2, 0), sw - cw)
     weg = float(seg.get("oben_weg", 0))  # Anteil, der oben abgeschnitten wird, etwa eine Chat-Einblendung

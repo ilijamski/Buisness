@@ -93,3 +93,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-30 frueh, Nutzer: "poste Sachen, die gut laufen", jeden Tag bessere Qualitaet (mindestens 1080p), bessere Clips und Texte. Befund: Clips gingen schon mit 1080x1920 bei 60 Bildern
   raus, Quelle 1080p60 ("Source", mehr bietet Twitch hier nicht). Geaendert: `-crf` 17 auf 14 (weniger Kompression) und neues Feld `hell` fuer Nachtszenen.
   Schach-Pruefung vom 30.12.: 1.256, 702, 570, 552, 480, 367 und zwei um 300, Median ueber 500, also taeglich drei Schach-Clips. Naechste Pruefung 02.01.
+- 2026-12-30 Vormittag, Nutzer fragt nach Togi: bisher kein Clip, weil alle VODs als Casino laufen und Zuschauer-Clips kaum Aufrufe haben. Das war zu frueh aufgegeben: VOD 01a2c466 beginnt mit 25 Minuten
+  ohne Casino. Zwei Clips fuer heute 21:00 und 23:30. Buffer steht seit heute auf immer erlauben, `create_post` und `edit_post` liefen in Sekunden durch.
+  Whisper hoerte "I'm an idiot", das groessere Modell "Immediate!": Traegt ein geschriener Satz den Hook, mit medium.en gegenpruefen.
