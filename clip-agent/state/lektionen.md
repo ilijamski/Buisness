@@ -84,3 +84,9 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Nicht genommen: CaseOh Nudeln-Ausraster (2971825540 bei 3774, sehr lustig, aber im Bild nur die leere Kueche), Clavicular mit John McEntee (Politik), Kai Big Mac und Tone (Werbung),
   Speed ueber links eingeblendete Anrufernummern (fuer den Clip herausgeschnitten, Lage der Nummern x 0 bis 0,36).
 - 2026-12-29 Mittag: Der Container startete waehrend des Laufs viermal neu, ein create_post ging verloren. Nach jedem Neustart `list_posts` pruefen, Stand nach den ersten Beitraegen committen.
+- 2026-12-30 Live-Lauf: Clip (Ron und die Kamera) war um 02:17 fertig hochgeladen, `create_post` blieb aber bis 09:54 haengen, Ersatz lief um 03:30. Steht jetzt am 30.12. um 17:00.
+  Gemessen: Alle langen Stillstaende seit dem 25.12. begannen bei `create_post` oder `edit_post` (5 bis 457 Minuten), in zwei Naechten je rund 7,5 Stunden. Vermutlich wartet eine
+  Freigabe-Abfrage in der App. Der Nutzer wurde gebeten, die Buffer-Werkzeuge unter claude.ai/customize/connectors auf immer erlauben zu stellen. Bis die Naechte durchlaufen:
+  Ersatz nie vor dem neuen Clip verschieben und immer alle Plaetze voll planen.
+  Noch ungeschnitten aus demselben VOD 2971823171: 74330 bis 74425 ("murderer on the loose ... that's what I just got told", unterm Bett), 48905 bis 48965 ("You good mutt?", Zuschauer-Clip 11.600),
+  77645 ("In the beginning I was trolling, but this is not funny anymore"). Jynxzi VOD 2972459424 bei 8878 und 9775 (Chat x12, noch nicht angesehen).
