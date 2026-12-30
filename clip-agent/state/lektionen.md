@@ -96,3 +96,9 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-30 Vormittag, Nutzer fragt nach Togi: bisher kein Clip, weil alle VODs als Casino laufen und Zuschauer-Clips kaum Aufrufe haben. Das war zu frueh aufgegeben: VOD 01a2c466 beginnt mit 25 Minuten
   ohne Casino. Zwei Clips fuer heute 21:00 und 23:30. Buffer steht seit heute auf immer erlauben, `create_post` und `edit_post` liefen in Sekunden durch.
   Whisper hoerte "I'm an idiot", das groessere Modell "Immediate!": Traegt ein geschriener Satz den Hook, mit medium.en gegenpruefen.
+- 2026-12-30 Mittag: neun Plaetze voll. Eine Aenderung: drei statt einem bis zwei Schach-Clips am Tag (18:30, 22:15, 03:30), dafuer nur zwei Speed. Pruefen am 02.01.: liegt der Median der
+  Schach-Clips vom 30.12. unter 400, zurueck auf zwei. Der Clip um 05:00 (Speed auf dem Dach) ist ein Versuch: starkes Bild, fast kein Spruch.
+  Schach: Der Hook verdeckt im `split` die oberste Reihe des Bretts. Faellt die Pointe dort, `hook_sekunden` kurz davor enden lassen. Springt der Streamer auf, vor dem Aufstehen schneiden.
+  Reserve, ungeschnitten: Ron VOD 2971823171 bei 95824 bis 95829 ("there might be no one even typing ... or you might not even be streaming", danach fragt der Chat "does he know?"),
+  Jynxzi 2972459424 bei 13376 bis 13433 ("pre-move like Hikaru Nakamura", gewinnt) und 2971388893 bei 13400 bis 13450. Speed 2916135200 bei 297 bis 330 (Spider-Man "rettet" jemanden, gespielt).
+  Verworfen: Kai/LeBron Big Mac und John Cena (Werbung), Kai Kueche 2555855644 (Gras), Speed Turnschuhe (Werbung).
