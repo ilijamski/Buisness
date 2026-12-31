@@ -102,3 +102,6 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Reserve, ungeschnitten: Ron VOD 2971823171 bei 95824 bis 95829 ("there might be no one even typing ... or you might not even be streaming", danach fragt der Chat "does he know?"),
   Jynxzi 2972459424 bei 13376 bis 13433 ("pre-move like Hikaru Nakamura", gewinnt) und 2971388893 bei 13400 bis 13450. Speed 2916135200 bei 297 bis 330 (Spider-Man "rettet" jemanden, gespielt).
   Verworfen: Kai/LeBron Big Mac und John Cena (Werbung), Kai Kueche 2555855644 (Gras), Speed Turnschuhe (Werbung).
+- 2026-12-31 Live-Lauf: Ron opfert Flasche "Carlos" (Chat x105, der staerkste Ausschlag im Stream) auf 05:00, Speed auf dem Dach auf 03:30 vorgezogen (sonst zweimal Ron hintereinander), Jynxzi "Maximum Aura" auf 31.12. 18:30.
+  18:30 am 31.12. ist damit schon belegt. Der Schach-Test vom 30.12. hat nur zwei Clips am 30. (18:30, 22:15), der dritte zaehlt am 31.
+  Verworfen: Ron bei 162580 (Selbstverletzung), Lacy bei 2248 ("they're trying to take me out", Burger geworfen; Kamerabild zu klein), Clavicular bei seinem Vortrag in New York (Pause).
