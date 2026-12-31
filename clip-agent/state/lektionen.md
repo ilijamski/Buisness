@@ -105,3 +105,15 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-31 Live-Lauf: Ron opfert Flasche "Carlos" (Chat x105, der staerkste Ausschlag im Stream) auf 05:00, Speed auf dem Dach auf 03:30 vorgezogen (sonst zweimal Ron hintereinander), Jynxzi "Maximum Aura" auf 31.12. 18:30.
   18:30 am 31.12. ist damit schon belegt. Der Schach-Test vom 30.12. hat nur zwei Clips am 30. (18:30, 22:15), der dritte zaehlt am 31.
   Verworfen: Ron bei 162580 (Selbstverletzung), Lacy bei 2248 ("they're trying to take me out", Burger geworfen; Kamerabild zu klein), Clavicular bei seinem Vortrag in New York (Pause).
+- 2026-12-31 Mittag, die eine Verbesserung: Kaltstart. Fast alles bleibt bei rund 300 Aufrufen stehen, also in der ersten Testgruppe. Drei Clips beginnen deshalb mit 1,3 bis 3,5 Sekunden
+  aus dem staerksten Moment (Speed verliert auf dem Rad das Gleichgewicht, Lacys "the day I stop breathing", Dele Allis "are you really gonna do me like that"), danach laeuft die Szene von vorn.
+  In `posts.json` als `versuch: kaltstart` markiert. Pruefen am 02.01.: liegt der Median der drei ueber 350 (Median 30.12.: 294)? Wenn ja, bei jedem Clip ausser Schach. Wenn nein, wieder lassen.
+  Das allererste Bild muss hell sein und die Person zeigen; der erste Schnitt begann mit einem schwarzen Schatten vor dem Himmel und wurde neu gerendert.
+- 2026-12-31 Mittag, Pruefungen: Ereignis-Regel nicht bestanden (Ron Median 294, gefordert 316), also wieder hoechstens zwei Plaetze je Ereignis. Versuch "Bild statt Spruch" (Speed auf dem Dach): 222 Aufrufe,
+  aber 14 Likes, bringt keine Reichweite. Schach Median 462 gegen 294 beim Rest, heute deshalb fuenf Schach-Clips, vier davon aus dem Stream mit GothamChess (VOD 2973405040).
+- 2026-12-31 Mittag: Speed auf Twitch gibt mehr her als gedacht. `moments.classics("ishowspeed")` listet die meistgesehenen Stellen, z. B. Dele Alli (2921253522), New York (2797566468). Beide VODs weiter durchsuchen.
+  Im `split` verdeckt der Hook ein Gesicht oben im Spielbild: `hook_sekunden` um 4,6 loest das.
+  `pgrep -f` in einer Warteschleife findet sich selbst und haengt ewig: auf die Zeile "Bytes" in r.log warten.
+- 2026-12-31 Mittag, fuer den Live-Lauf: 05:00 am 01.01. ist absichtlich frei. Jynxzi spielt laut eigener Aussage am 31.12. um 21:00 Berlin gegen Hikaru, der nur Koenig und Dame hat. Danach schauen, dazu Rons Tuer.
+  Verworfen: Jynxzi Fried Liver (2973405040 bei 13535, Kamera faellt um, AnyDesk-Kennung im Bild), Speed GTA-6-Ende (Spoiler, Blut, Musik), Speed Ballon-Rede (Werbung), Kai GTA 6 bei 30914 (sexuell),
+  Kai 2820831944 und 2821557824 (Gras, Werbung), Lacy "naked" (2972493901 bei 3190). Reserve: Jynxzi 2973405040 bei 12610 bis 12643, Ron 2971823171 bei 95820.
