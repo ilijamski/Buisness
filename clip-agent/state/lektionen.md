@@ -117,3 +117,8 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
 - 2026-12-31 Mittag, fuer den Live-Lauf: 05:00 am 01.01. ist absichtlich frei. Jynxzi spielt laut eigener Aussage am 31.12. um 21:00 Berlin gegen Hikaru, der nur Koenig und Dame hat. Danach schauen, dazu Rons Tuer.
   Verworfen: Jynxzi Fried Liver (2973405040 bei 13535, Kamera faellt um, AnyDesk-Kennung im Bild), Speed GTA-6-Ende (Spoiler, Blut, Musik), Speed Ballon-Rede (Werbung), Kai GTA 6 bei 30914 (sexuell),
   Kai 2820831944 und 2821557824 (Gras, Werbung), Lacy "naked" (2972493901 bei 3190). Reserve: Jynxzi 2973405040 bei 12610 bis 12643, Ron 2971823171 bei 95820.
+- 2027-01-01 Live-Lauf: Jynxzi gegen Hikaru mit Damen-Vorgabe (VOD 2974260911) ist die beste Quelle des Abends. Gepostet: acht Damen, Matt (Aufbau bei 4606, Ende bei 5297).
+  Reserve fuer den Mittagslauf, Brett vorher pruefen: 6330 (Damentausch angeboten, dann selbst mattgesetzt, "Oh no, that was intentional"), 5675 ("Oh my god", Vorsprung verspielt), 8275, 13805, 15285 (Patt-Frage), 12650, 13500.
+  Ausschnitt der Kamera in diesem Stream: oben [0.725,0.613,0.272,0.344], sonst fehlen beim Heranruecken die Augen. Bei 10590 traegt er ein Wett-Trikot: nicht verwenden.
+  Zwei Stellen aus demselben VOD lassen sich vorher mit ffmpeg concat zu einer Quelle verbinden (Aufbau, dann Hoehepunkt).
+  Lacy (2974413243): Scouting-Bericht bei 3410 nennt ihn uebergewichtig, verworfen (nichts Negatives ueber Lacy).
