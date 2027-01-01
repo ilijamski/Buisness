@@ -122,3 +122,12 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Ausschnitt der Kamera in diesem Stream: oben [0.725,0.613,0.272,0.344], sonst fehlen beim Heranruecken die Augen. Bei 10590 traegt er ein Wett-Trikot: nicht verwenden.
   Zwei Stellen aus demselben VOD lassen sich vorher mit ffmpeg concat zu einer Quelle verbinden (Aufbau, dann Hoehepunkt).
   Lacy (2974413243): Scouting-Bericht bei 3410 nennt ihn uebergewichtig, verworfen (nichts Negatives ueber Lacy).
+- 2027-01-01 Mittag, die eine Verbesserung: sechs statt fuenf oder drei Schach-Clips am Tag, in `posts.json` als `versuch: sechs_schach`. Letzte fuenf Schach-Clips: 599, 448, 862, 645, 662 (Median 645),
+  der Rest vom 31.12. 225 bis 300. Dafuer nur ein Speed-Clip (gegen Cole Palmer) und zwei mit Ron (Tuer geht auf, Handy gehoert). Pruefen am 04.01.: Bleibt der Median der sechs ueber 450?
+  Wenn nein, sind es zu viele, zurueck auf vier. Alle sechs stammen aus demselben Stream, sinkt er, kann es auch daran liegen.
+- 2027-01-01 Mittag, Kaltstart nicht bestanden: 282, 225, 292 (gefordert 350). Wieder lassen, die Szene laeuft von vorn. Kanal: 21.839 Aufrufe auf 57 Beitraegen, 545 Likes.
+- 2027-01-01 Mittag, Quellen: Jynxzi 2974260911 hat noch 8275 und 13805, 2973405040 noch 12580 bis 12645 (Brett pruefen), 2972459424 noch 13340. Ron 2973729717 ab 94500 (Tuer bei 94642).
+  Speed gegen Cole Palmer 2901681630: Palmer oben rechts [0.83,0,0.17,0.42]. Die Hinweisbox oben bei x 0.65 bis 0.83 zeigt fremde Nachrichten, teils Beleidigungen: jede Stelle einzeln pruefen.
+  Noch offen dort: 690 bis 880 (Speed lacht bei 860, Spielstand 3:8). Lacy 2974413243 bei 24817 ("valid crashout") und DeenTheGreat bei 11289 (Chat x18) noch nicht angesehen.
+  Verworfen: Speed Ronaldo-Ruecktritt (rassistische Spende im Bild), Speed Fortnite-Skin (Werbung), Ron-Stellen mit Koerperlichem.
+  Erstes Bild muss die Person aus dem Hook zeigen: Der Handy-Clip begann mit einem anderen und wurde zwei Sekunden spaeter angesetzt.
