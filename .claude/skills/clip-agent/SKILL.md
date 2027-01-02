@@ -38,6 +38,8 @@ So werden die neun Plaetze verteilt:
   das Anderthalbfache des uebrigen Kanals ist. Dafuer fallen die schwaechsten Plaetze weg, nicht Speed ganz.
   Liegt er mindestens beim Doppelten (01.01.2027: 643 gegen rund 280), bekommt sie sechs der neun Plaetze und Speed einen bis zwei. Abwechseln, nie drei aus einer Gruppe hintereinander,
   ausser nachts ab 01:30. Die Pruefung steht in lektionen.md.
+  Seit 02.01.2027 gilt dazu: Schach nur noch ab 23:30, hoechstens vier am Tag, auch der Ersatz auf 03:30 ist Schach. Die Abendplaetze bis 22:15 gehoeren allem anderen.
+  Verdraengt der Live-Clip den Ersatz, kommt dieser in die naechste Nacht, nicht auf 17:00.
 - Zwei an Events oder das groesste Streamer-Thema des Tages.
   Laeuft gerade ein grosses Ereignis, das alle verfolgen (Beispiel: StableRonaldo 72 Stunden im weissen Raum), bekommt es am selben Tag bis zu drei Plaetze:
   drei verschiedene Szenen in der Reihenfolge, wie sie passiert sind, nie direkt hintereinander, und jede ist auch ohne die anderen verstaendlich.

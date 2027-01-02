@@ -135,3 +135,13 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Jynxzi "locked down" steht jetzt am 02.01. um 17:00, dieser Platz ist belegt. Lacys Kamera in diesem Stream: oben [0,0,0.278,0.275].
   Liegt die Pointe unten im Bild, darf der Untertitel sie nicht verdecken: Ausschnitt so legen, dass das Gesicht ueber der Untertitelzeile liegt (die sitzt bei rund 71 Prozent der Hoehe), und den Hook vorher enden lassen.
   Nicht genommen: Lacy Blackjack und Baccarat mit KI (2975243409 bei 5260, 5620, 7690, 10670), ueberall Casinoseite im Bild, keine Gewinn-Ausraster. Deen live: Streit mit und ueber Gaeste, derbe Sprache.
+- 2027-01-02 Mittag, die eine Verbesserung: Schach nur noch nachts (23:30, 01:30, 03:30, 05:00), vier statt sechs, in `posts.json` als `versuch: schach_nachts`.
+  Grund: Schach-Median nach Uhrzeit: 01:00 bis 05:30 594 (10 Clips), 21:00 bis 00:30 402 (8), bis 20:30 285 (3). Der Rest liegt zu jeder Zeit bei rund 290 bis 310.
+  Der Tag mit sechs Schach-Clips aus einem Stream brachte 271, 333, 343, 345, 450 (Median 343, gefordert 450), am Tag davor lag der Median bei 666. Die Clips waren erst 6 bis 16 Stunden alt
+  und es war Neujahr, der Vergleich ist also nicht sauber. Pruefen am 05.01.: Liegt der Median der vier Nacht-Clips ueber 500? Wenn nein, war die Uhrzeit Zufall, dann frei verteilen.
+- 2027-01-02 Mittag, Quellen: GothamChess-Stream 2973405040 traegt weiter. Gepostet: 3975 ("Goodnight!"), 6740 (Brett ohne Hinsehen), 12580. Offen: 1980, 3280, 6800, 13560, Bauern-Zitat bei 6290 (2973405040).
+  Kamera dort: oben [0.725,0.625,0.272,0.344]. Nach dem Matt steht er auf, dann fehlt das Gesicht: vorher enden.
+  Hoerprobe lohnt: "Goodnight!" stand in keinem Transkript des Quellvideos, erst im fertigen Clip. Die lauteste Stelle immer untertiteln.
+  Speed 2921253522 und 2797566468: `peaks.py` findet Stellen, die kein Zuschauer geclippt hat (Kind in Fortnite, Taenzer am Times Square).
+  Verworfen: Jynxzi KI-Bild (2968823827 bei 2740, anzuegliches Motiv), Lacy x Clix (2966152181 bei 3600, Witz ueber Behinderung), Kai Paintball und Duke (Waffen, derbe Sprache),
+  Kai 2821557824 und LeBron 23 (Werbung), Speed Fortnite-Jugendliche bei 7010. 17:00 blieb leer, weil kein neunter Clip gut genug war.
