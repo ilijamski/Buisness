@@ -131,3 +131,7 @@ Eine Zeile je Erkenntnis: Datum, was die Zahlen zeigen, wie sicher das ist, was 
   Noch offen dort: 690 bis 880 (Speed lacht bei 860, Spielstand 3:8). Lacy 2974413243 bei 24817 ("valid crashout") und DeenTheGreat bei 11289 (Chat x18) noch nicht angesehen.
   Verworfen: Speed Ronaldo-Ruecktritt (rassistische Spende im Bild), Speed Fortnite-Skin (Werbung), Ron-Stellen mit Koerperlichem.
   Erstes Bild muss die Person aus dem Hook zeigen: Der Handy-Clip begann mit einem anderen und wurde zwei Sekunden spaeter angesetzt.
+- 2027-01-02 Live-Lauf: Lacy laesst sich von einer KI ein Outro bauen und bekommt sein eigenes Standbild zurueck (VOD 2975243409 bei 12846, Pointe "exact screenshot" bei 12918, zu einem Clip verbunden) auf 03:30.
+  Jynxzi "locked down" steht jetzt am 02.01. um 17:00, dieser Platz ist belegt. Lacys Kamera in diesem Stream: oben [0,0,0.278,0.275].
+  Liegt die Pointe unten im Bild, darf der Untertitel sie nicht verdecken: Ausschnitt so legen, dass das Gesicht ueber der Untertitelzeile liegt (die sitzt bei rund 71 Prozent der Hoehe), und den Hook vorher enden lassen.
+  Nicht genommen: Lacy Blackjack und Baccarat mit KI (2975243409 bei 5260, 5620, 7690, 10670), ueberall Casinoseite im Bild, keine Gewinn-Ausraster. Deen live: Streit mit und ueber Gaeste, derbe Sprache.

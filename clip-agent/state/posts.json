@@ -1232,7 +1232,7 @@
   "thema": "schach",
   "quelle": "vod",
   "buffer_id": "6b3786a9392b2fb2d3a38cb7",
-  "geplant": "2027-01-02T03:30:00+01:00",
+  "geplant": "2027-01-02T17:00:00+01:00",
   "dauer": 15.9,
   "versuch": "sechs_schach",
   "zahlen": {}
@@ -1288,6 +1288,19 @@
   "buffer_id": "6b3786fc4ded4d9c91e42101",
   "geplant": "2027-01-01T22:15:00+01:00",
   "dauer": 15.2,
+  "zahlen": {}
+ },
+ {
+  "quelle_id": "vod_2975243409_12846",
+  "streamer": "Lacy",
+  "hook": "LACY ASKED AI TO RECREATE HIM PHOTOREALISTIC AND GOT THIS",
+  "caption": "AI really just sent his own screenshot back",
+  "layout": "split",
+  "thema": "ki",
+  "quelle": "live",
+  "buffer_id": "6b38509f392b2fb2d30266ce",
+  "geplant": "2027-01-02T03:30:00+01:00",
+  "dauer": 18.8,
   "zahlen": {}
  }
 ]
